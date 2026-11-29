@@ -194,6 +194,20 @@ All 3 sections are sent to Mnemo with the card, on its back.
 - After the update, the app shows "What's new" once.
 - If the download fails or is cut off, nothing changes, and you can try again.
 
+### 26. Home-screen widgets
+Four widgets, each in a small (2×2) and a medium (4×2) size:
+- **Continue reading** (version 1): the current script on the theme's picture, with its
+  chapter and a progress bar. Tapping it opens the reader where you stopped. The medium
+  size adds a **Read** button.
+- **Listening player** (with Listen, phase 5): play/pause and −10s. The medium size adds
+  the chapter name, next sentence and a progress line. It changes as playback changes.
+- **Reading streak** (with stats, phase 5): days in a row. The medium size adds a bar chart
+  of minutes read each day this week.
+- **Library shelf** (version 1): your last 3 or 4 scripts as colour tiles with progress. The
+  small size has a + tile to add a script.
+
+Widgets follow the theme you chose in Settings.
+
 ## Screens
 
 1. **Library**: topic chips, the Continue reading card, the script list, and the bottom nav

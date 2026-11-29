@@ -1,0 +1,105 @@
+<title>Fasaha widgets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Merriweather:ital,wght@0,400;1,400&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* Fasaha widgets: 10 home-screen widget ideas, each as small (2x2) and medium (4x2), on a Tidepool wallpaper. */
+:root{color-scheme:dark;--bg:#06222b;--screen:#0a2e38;--card:#0f3a46;--ink:#e6f7f7;--mute:#8fbcc2;--line:#1d5562;--acc:#62e3e0;--onacc:#06222b;--deep:#127a8c;--mid:#2aa7b5;--sun:#ffd166;--onsun:#06222b;--hl:#62e3e033;--onhl:#c9fbfa;--wall1:#1f5563;--wall2:#071a21;--focus:#ffd166;--f-disp:"Bricolage Grotesque",system-ui,sans-serif;--f-read:"Merriweather",Georgia,serif;--f-body:"Manrope",system-ui,sans-serif;--cell:150px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);margin:0;line-height:1.4}
+.wrap{max-width:1240px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-disp);font-weight:700;margin:0;text-wrap:balance}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:28px}
+.intro h1{font-size:clamp(2rem,5vw,3rem);line-height:1}
+.intro p{margin:0;max-width:52ch;color:var(--mute)}
+.list{display:grid;gap:22px}
+.item{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;padding:22px;border-radius:30px;background:radial-gradient(120% 120% at 0% 0%,var(--wall1),var(--wall2) 70%)}
+.label h2{font-size:1.35rem;display:flex;gap:10px;align-items:baseline}
+.label h2 span{font-family:var(--f-body);font-size:.85rem;color:var(--mute);font-weight:600}
+.label p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
+.sizes{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.size{display:grid;gap:8px;justify-items:start}
+.size small{color:var(--mute);font-size:.78rem}
+.w{border-radius:26px;overflow:hidden;position:relative;color:var(--ink);background:var(--screen);padding:14px;display:flex;flex-direction:column;gap:6px;max-width:100%}
+.s{width:var(--cell);height:var(--cell)}
+.m{width:calc(var(--cell) * 2 + 12px);height:var(--cell)}
+.t{font-size:.72rem;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:4px;background:var(--acc);flex:none}
+.big{font-family:var(--f-disp);font-weight:700;line-height:1.05}
+.read{font-family:var(--f-read);line-height:1.45}
+.btn{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:.75rem;font-weight:700;background:var(--acc);color:var(--onacc);cursor:pointer}
+.btn:focus-visible,.ic:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ic{border:0;background:none;color:inherit;padding:4px;cursor:pointer;border-radius:50%}
+.ic svg{width:22px;height:22px;fill:currentColor;display:block}
+.bar{height:5px;border-radius:5px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative;margin-top:auto}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:currentColor}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.z{position:relative}
+.row{display:flex;gap:10px;align-items:center}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl{background:var(--hl);color:var(--onhl);border-radius:3px;padding:0 2px}
+.dots{text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}:root{--cell:140px}}
+@media (max-width:360px){:root{--cell:128px}}
+</style>
+<div class="wrap">
+ <div class="intro"><h1>Fasaha widgets</h1><p>Ten home-screen widget ideas in Tidepool colours. Each one comes in a small size (2×2) and a medium size (4×2). The buttons in them work.</p></div>
+ <div class="list" id="list"></div>
+</div>
+<script>
+const SVG={
+ play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>',
+ next:'<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M11 4h2v16h-2zM4 11h16v2H4z"/></svg>',
+ refresh:'<svg viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h7V4z"/></svg>'};
+const wave=`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#127a8c"/><path d="M0 80 Q50 55 100 80 T200 80 T300 80 V150 H0Z" fill="#2aa7b5"/><path d="M0 108 Q50 88 100 108 T200 108 T300 108 V150 H0Z" fill="#0e5d6b"/><circle cx="250" cy="34" r="16" fill="#ffd166"/></svg>`;
+const head=(t)=>`<div class="t"><span class="dot"></span>${t}</div>`;
+const W=[
+ {n:'Continue reading',d:'Your current script with its wave picture and progress. Tap to open it where you stopped.',
+  s:`<div class="w s" style="padding:0">${wave}<div class="z col" style="padding:14px;height:100%;justify-content:flex-end;color:#e6f7f7"><span class="t" style="color:#e6f7f7;opacity:.85">Chapter 2 of 6</span><b class="big" style="font-size:1rem">The Long Road to Thinking Machines</b><div class="bar" style="margin-top:4px"><i style="width:33%"></i></div></div></div>`,
+  m:`<div class="w m" style="padding:0">${wave}<div class="z row" style="padding:16px;height:100%;align-items:flex-end;color:#e6f7f7"><div class="col"><span class="t" style="color:#e6f7f7;opacity:.85">Continue · Chapter 2, Hype and the first winter</span><b class="big" style="font-size:1.2rem">The Long Road to Thinking Machines</b><div class="bar"><i style="width:33%"></i></div></div><button class="btn" type="button" style="background:#ffd166;color:#06222b">Read</button></div></div>`},
+ {n:'Daily sentence',d:'One of your highlights each day, in the reading font. Tap the arrow for another one.',
+  s:`<div class="w s">${head('Today')}<p class="read js-q" style="margin:0;font-size:.82rem">“The dream was alive, fueled by unbridled ambition.”</p><span class="t" style="margin-top:auto">Thinking Machines</span></div>`,
+  m:`<div class="w m">${head('Your sentence for today')}<p class="read js-q" style="margin:0;font-size:.95rem">“The long road to thinking machines has always been built by those who keep working through the winter.”</p><div class="row" style="margin-top:auto"><span class="t" style="flex:1">The Long Road to Thinking Machines, conclusion</span><button class="ic js-next" type="button" aria-label="Another sentence">${SVG.refresh}</button></div></div>`},
+ {n:'Word of the day',d:'A saved word with its meaning. The Arabic stays hidden until you tap عربي, like in the app.',
+  s:`<div class="w s" style="background:var(--acc);color:var(--onacc)"><span class="t" style="color:var(--onacc);opacity:.75">Word of the day</span><b class="big" style="font-size:1.5rem">scathing</b><span style="font-size:.8rem">Severely critical; harsh and cutting.</span></div>`,
+  m:`<div class="w m" style="background:var(--acc);color:var(--onacc)"><div class="row"><span class="t" style="color:var(--onacc);opacity:.75;flex:1">Word of the day · adjective</span><button class="btn js-ar" type="button" style="background:var(--onacc);color:var(--acc)">عربي</button></div><b class="big" style="font-size:1.7rem">scathing</b><span style="font-size:.85rem">Severely critical; harsh and cutting.</span><span class="js-arabic" style="font-size:.95rem;font-weight:700" hidden>لاذع، قاسٍ في النقد</span><span class="read" style="font-size:.78rem;font-style:italic;opacity:.8">“a scathing verdict”</span></div>`},
+ {n:'Listening player',d:'Play and pause the reading voice from the home screen, with −10s and next sentence.',
+  s:`<div class="w s">${head('Listening')}<b class="big ell" style="font-size:.95rem">Chapter 2</b><span class="t ell">Thinking Machines</span><div class="row" style="margin-top:auto;justify-content:space-between"><button class="ic" type="button" aria-label="Back 10 seconds">${SVG.back}</button><button class="btn js-pp" type="button" aria-label="Pause" style="width:44px;height:44px;padding:0;display:grid;place-items:center">${SVG.pause}</button></div></div>`,
+  m:`<div class="w m"><div class="row" style="height:100%"><div style="width:96px;height:100%;border-radius:18px;overflow:hidden;position:relative;flex:none">${wave}</div><div class="col" style="height:100%">${head('Listening · 1.0×')}<b class="big ell" style="font-size:1.05rem">Chapter 2: Hype and the first winter</b><span class="t ell">The Long Road to Thinking Machines</span><div class="row" style="margin-top:auto;gap:4px"><button class="ic" type="button" aria-label="Back 10 seconds">${SVG.back}</button><button class="btn js-pp" type="button" aria-label="Pause" style="width:44px;height:44px;padding:0;display:grid;place-items:center">${SVG.pause}</button><button class="ic" type="button" aria-label="Next sentence">${SVG.next}</button><div class="bar" style="flex:1;margin:0 0 0 6px;color:var(--acc)"><i style="width:38%"></i></div></div></div></div></div>`},
+ {n:'Reading streak',d:'Days in a row and this week’s reading, as a row of days.',
+  s:`<div class="w s">${head('Streak')}<b class="big" style="font-size:2.6rem;color:var(--sun)">12</b><span class="t">days in a row</span><div class="row js-week" style="gap:4px;margin-top:auto"></div></div>`,
+  m:`<div class="w m"><div class="row" style="height:100%;align-items:stretch"><div class="col" style="flex:0 0 auto;justify-content:center">${head('Streak')}<b class="big" style="font-size:3rem;color:var(--sun)">12</b><span class="t">days in a row</span></div><div class="col" style="justify-content:center"><span class="t">This week · 94 min</span><div class="row js-bars" style="align-items:flex-end;gap:6px;height:64px"></div><div class="row" style="gap:6px;font-size:.65rem;color:var(--mute)"><span style="flex:1">M</span><span style="flex:1">T</span><span style="flex:1">W</span><span style="flex:1">T</span><span style="flex:1">F</span><span style="flex:1">S</span><span style="flex:1">S</span></div></div></div></div>`},
+ {n:'Mnemo queue',d:'How many saved words are waiting, with one button to send them all to Mnemo.',
+  s:`<div class="w s">${head('For Mnemo')}<b class="big js-qn" style="font-size:2.6rem">4</b><span class="t">new words waiting</span><button class="btn js-send" type="button" style="margin-top:auto">Send all</button></div>`,
+  m:`<div class="w m">${head('Waiting for Mnemo')}<div class="row js-chips" style="flex-wrap:wrap;gap:6px"><span class="btn" style="background:var(--card);color:var(--ink)">scathing</span><span class="btn" style="background:var(--card);color:var(--ink)">unbridled</span><span class="btn" style="background:var(--card);color:var(--ink)">boisterous</span><span class="btn" style="background:var(--card);color:var(--ink)">ran headlong into</span></div><div class="row" style="margin-top:auto"><span class="t js-qt" style="flex:1">4 words and phrases</span><button class="btn js-send" type="button">Send all to Mnemo</button></div></div>`},
+ {n:'Quick add',d:'Paste a script, write one with AI, or import a file, straight from the home screen.',
+  s:`<div class="w s" style="background:var(--deep)">${head('<span style="color:#e6f7f7">New script</span>')}<button class="btn" type="button" style="margin-top:auto;background:#e6f7f7;color:var(--onacc)">Paste</button><button class="btn" type="button" style="background:var(--sun);color:var(--onsun)">Write with AI</button></div>`,
+  m:`<div class="w m" style="background:var(--deep)"><div class="row"><span class="big" style="font-size:1.15rem;flex:1;color:#e6f7f7">Add a script</span><span class="ic" style="color:#e6f7f7">${SVG.plus}</span></div><div class="row" style="margin-top:auto;gap:8px"><button class="btn" type="button" style="flex:1;padding:12px;background:#e6f7f7;color:var(--onacc)">Paste</button><button class="btn" type="button" style="flex:1;padding:12px;background:var(--sun);color:var(--onsun)">Write with AI</button><button class="btn" type="button" style="flex:1;padding:12px;background:var(--card);color:var(--ink)">Import</button></div></div>`},
+ {n:'Hard word in context',d:'A sentence from your script with one hard word underlined. Tap to see its meaning.',
+  s:`<div class="w s">${head('Do you know it?')}<p class="read" style="margin:0;font-size:.82rem">The once-<span class="dots">boisterous</span> dreamers fell silent.</p><button class="btn js-reveal" type="button" style="margin-top:auto">Show meaning</button><span class="js-mean" style="font-size:.75rem" hidden>Noisy and full of energy.</span></div>`,
+  m:`<div class="w m">${head('Do you know it?')}<p class="read" style="margin:0;font-size:.95rem">The laboratory corridors grew cold, and the once-<span class="dots">boisterous</span> dreamers fell silent.</p><div class="row" style="margin-top:auto"><span class="js-mean" style="font-size:.85rem;flex:1" hidden><b>boisterous</b>: noisy, energetic and full of life.</span><span class="js-hint t" style="flex:1">Thinking Machines, chapter 2</span><button class="btn js-reveal" type="button">Show meaning</button></div></div>`},
+ {n:'Library shelf',d:'Your last scripts as colour tiles with progress. Tap one to open it.',
+  s:`<div class="w s">${head('Library')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1"><span style="border-radius:12px;background:var(--deep)"></span><span style="border-radius:12px;background:var(--sun)"></span><span style="border-radius:12px;background:var(--mid)"></span><span style="border-radius:12px;background:var(--card);display:grid;place-items:center">${SVG.plus.replace('<svg','<svg width="18" height="18" fill="#8fbcc2"')}</span></div></div>`,
+  m:`<div class="w m">${head('Library')}<div class="row" style="gap:8px;flex:1;align-items:stretch">
+   <div class="col" style="border-radius:14px;background:var(--deep);padding:10px;justify-content:flex-end;color:#e6f7f7"><b style="font-size:.78rem">Thinking Machines</b><div class="bar" style="margin-top:4px"><i style="width:33%"></i></div></div>
+   <div class="col" style="border-radius:14px;background:var(--sun);padding:10px;justify-content:flex-end;color:var(--onsun)"><b style="font-size:.78rem">Internet Wired</b><div class="bar" style="margin-top:4px"><i style="width:0%"></i></div></div>
+   <div class="col" style="border-radius:14px;background:var(--mid);padding:10px;justify-content:flex-end;color:var(--onacc)"><b style="font-size:.78rem">The Mind That Forgets</b><div class="bar" style="margin-top:4px"><i style="width:70%"></i></div></div></div></div>`},
+ {n:'This week',d:'A small dashboard: minutes read, new words, highlights, and words learned in Mnemo.',
+  s:`<div class="w s">${head('This week')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto"><div><b class="big" style="font-size:1.4rem">94</b><div class="t">min</div></div><div><b class="big" style="font-size:1.4rem;color:var(--acc)">17</b><div class="t">words</div></div><div><b class="big" style="font-size:1.4rem">6</b><div class="t">highlights</div></div><div><b class="big" style="font-size:1.4rem;color:var(--sun)">9</b><div class="t">learned</div></div></div></div>`,
+  m:`<div class="w m">${head('This week')}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto"><div><b class="big" style="font-size:1.8rem">94</b><div class="t">minutes read</div></div><div><b class="big" style="font-size:1.8rem;color:var(--acc)">17</b><div class="t">new words</div></div><div><b class="big" style="font-size:1.8rem">6</b><div class="t">highlights</div></div><div><b class="big" style="font-size:1.8rem;color:var(--sun)">9</b><div class="t">learned in Mnemo</div></div></div></div>`},
+];
+document.getElementById('list').innerHTML=W.map((x,i)=>`<section class="item" aria-label="${x.n}"><div class="label"><h2>${x.n}<span>${i+1}</span></h2><p>${x.d}</p></div><div class="sizes"><div class="size">${x.s}<small>Small, 2×2</small></div><div class="size">${x.m}<small>Medium, 4×2</small></div></div></section>`).join('');
+// interactions
+let playing=true;document.querySelectorAll('.js-pp').forEach(b=>b.onclick=()=>{playing=!playing;document.querySelectorAll('.js-pp').forEach(x=>{x.innerHTML=playing?SVG.pause:SVG.play;x.setAttribute('aria-label',playing?'Pause':'Play')})});
+const Q=['“The long road to thinking machines has always been built by those who keep working through the winter.”','“Hype overpromises what technology can currently deliver.”','“Can a machine be built to think?”'];let qi=0;
+document.querySelectorAll('.js-next').forEach(b=>b.onclick=()=>{qi=(qi+1)%Q.length;document.querySelectorAll('.w.m .js-q').forEach(p=>p.textContent=Q[qi])});
+document.querySelectorAll('.js-ar').forEach(b=>b.onclick=()=>{const a=b.closest('.w').querySelector('.js-arabic');a.hidden=!a.hidden});
+document.querySelectorAll('.js-send').forEach(b=>b.onclick=()=>{document.querySelectorAll('.js-qn').forEach(n=>n.textContent='0');document.querySelectorAll('.js-chips').forEach(c=>c.innerHTML='<span class="t">All sent. Nothing waiting.</span>');document.querySelectorAll('.js-qt').forEach(t=>t.textContent='0 waiting');document.querySelectorAll('.js-send').forEach(x=>{x.textContent='Sent';x.disabled=true})});
+document.querySelectorAll('.js-reveal').forEach(b=>b.onclick=()=>{const w=b.closest('.w');w.querySelector('.js-mean').hidden=false;const h=w.querySelector('.js-hint');if(h)h.hidden=true;b.hidden=true});
+const days=[1,1,1,1,1,0,0];document.querySelectorAll('.js-week').forEach(r=>r.innerHTML=days.map((d,i)=>`<span style="flex:1;height:8px;border-radius:4px;background:${i<5?'var(--sun)':'var(--line)'}"></span>`).join(''));
+const mins=[18,12,25,9,30,0,0];document.querySelectorAll('.js-bars').forEach(r=>r.innerHTML=mins.map(m=>`<span style="flex:1;border-radius:5px;background:${m?'var(--acc)':'var(--line)'};height:${Math.max(6,m*2)}px"></span>`).join(''));
+</script>

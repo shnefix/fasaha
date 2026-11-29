@@ -21,6 +21,7 @@
 - Chapter summaries
 - Explain sentence; word family, synonyms and collocations on the word sheet
 - Reading level and "new words for you"; focus mode; bookmarks; daily sentence
+- Widgets: Continue reading and Library shelf
 - Offline queue for AI calls
 
 ## Phase 3: Mnemo
@@ -36,6 +37,7 @@
   lock-screen controls and the sleep timer
 - Re-read with your words (learned colour)
 - Quick check after a chapter
+- Widgets: Listening player and Reading streak
 - Make a card from a highlight
 - Write with your words (weekly practice)
 - Reading stats and streak (plus the Mnemo inbox `status` path)

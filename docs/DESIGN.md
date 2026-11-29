@@ -70,6 +70,13 @@ Each one is a simple vector drawing (Compose Canvas), not an image file.
   is no motion.
 - Touch targets are at least 48dp, and every button has a visible focus state.
 
+## Widgets
+
+The mock-ups are in `design ideas/reader-designs/widgets.html`: numbers 1 (Continue
+reading), 4 (Listening player), 5 (Reading streak) and 9 (Library shelf) were chosen. They
+use rounded corners of about 26dp, the theme's screen colour as the background, the
+illustration on Continue reading, and the accent and sun colours for numbers and progress.
+
 ## Listening
 
 The listening player appears in 4 places. In the mock-up, the theme buttons switch all of

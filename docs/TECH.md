@@ -174,6 +174,15 @@ The same method as Mnemo (`Ankii/composeApp/src/*/platform/Updater*.kt`), copied
 - **Signing key:** use the same keystore as Mnemo. It's also needed for the Mnemo inbox's
   signature permission.
 
+## Widgets
+- Built with **Jetpack Glance** (Compose-style widgets), with one `GlanceAppWidget` per
+  widget and responsive sizes for 2×2 and 4×2.
+- The widgets read from the same database. They're refreshed when reading progress, the
+  streak or the library changes, and the listening widget is refreshed from the
+  `MediaSession`.
+- Buttons use Glance actions: open the reader at a script, or send play/pause/−10s to the
+  media service.
+
 ## Backup
 - A JSON export and import of everything (topics, scripts, highlights and words).
 - Optional Firebase sync later, under `users/{uid}/…` with the same rules as Mnemo.
