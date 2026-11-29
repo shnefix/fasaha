@@ -1,0 +1,79 @@
+<title>Marquee</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Serif+4:ital,wght@0,400;1,400&family=Outfit:wght@400;600&display=swap">
+<style>
+/* Marquee: burgundy cinema from Reel; gold, coral and cream blocks; each script is a feature film */
+:root{color-scheme:dark;--bg:#2a0c14;--screen:#3a111c;--frame:#4b1826;--ink:#fbeee2;--mute:#d6a6a6;--line:#6b2a3a;--chipbg:#56202f;--acc:#f2b33d;--onacc:#2a0c14;--focus:#f2b33d;--card1:#e9a33c;--oncard1:#2a0c14;--card2:#4a1724;--card3:#e0574a;--oncard3:#fbeee2;--hl:#e0574a55;--onhl:#ffe4d8;--sheet:#fbeee2;--onsheet:#2a0c14;--ok:#4f9a6a;--disp-w:700;--f-disp:"Playfair Display",Georgia,serif;--f-read:"Source Serif 4",Georgia,serif;--f-body:"Outfit",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);margin:0;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);font-weight:var(--disp-w);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hl{background:var(--hl);color:var(--onhl);padding:1px 2px;border-radius:3px}
+.word{color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.word.on{background:var(--acc);color:var(--onacc);border-radius:4px;text-decoration:none;padding:0 3px}
+.btn{border:0;border-radius:99px;padding:10px 16px;font-weight:600;background:var(--acc);color:var(--onacc)}
+.btn.done{background:var(--ok)}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+
+
+.lights{height:14px;background:radial-gradient(circle,var(--acc) 3px,transparent 4px) 0 0/22px 14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head h1{font-size:clamp(3rem,9vw,6rem);font-style:italic;line-height:.9;color:var(--acc)}
+.prog{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.prog span{color:var(--mute)}
+.sec{font-size:1.3rem;margin-bottom:14px}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-bottom:48px}
+.poster{background:var(--card2);border:0;border-radius:6px;padding:0 0 12px;color:var(--ink);text-align:left;display:grid;gap:4px;overflow:hidden}
+.poster svg{width:100%;height:auto;display:block}
+.poster b{font-family:var(--f-disp);padding:6px 12px 0;line-height:1.15}
+.poster span{font-size:.75rem;color:var(--mute);padding:0 12px}
+.poster.on{box-shadow:0 0 0 3px var(--acc)}
+.theatre{display:grid;gap:18px}
+.screen{background:var(--bg);border:10px solid var(--card2);border-radius:14px;min-height:300px;display:grid;place-items:center;padding:clamp(20px,5vw,60px);box-shadow:0 0 80px color-mix(in srgb,var(--acc) 18%,transparent)}
+.scene{display:none;margin:0;font-family:var(--f-read);font-size:clamp(1.2rem,2.6vw,1.75rem);line-height:1.6;max-width:44ch;text-align:center}
+.scene.on{display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-variant-numeric:tabular-nums}
+.ctrl span{min-width:110px;text-align:center;color:var(--mute)}
+.stubs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.stub{background:var(--sheet);color:var(--onsheet);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) 120px;overflow:hidden}
+.stub .main{padding:20px;display:grid;gap:6px;min-width:0}
+.stub .main b{font-family:var(--f-disp);font-size:2rem;font-style:italic}
+.stub .main p{margin:0}
+.stub .side{border-left:3px dashed var(--bg);background:var(--acc);display:grid;place-items:center;padding:12px;text-align:center;gap:8px}
+.stub .side .btn{background:var(--onsheet);color:var(--sheet);font-size:.8rem;padding:8px 10px}
+.kept ol{padding-left:20px;margin:8px 0 0;display:grid;gap:8px;font-family:var(--f-read)}
+@media (max-width:700px){.stubs{grid-template-columns:minmax(0,1fr)}.stub{grid-template-columns:minmax(0,1fr)}.stub .side{border-left:0;border-top:3px dashed var(--bg)}}
+
+</style>
+<div class="lights" aria-hidden="true"></div>
+<div class="wrap">
+<header class="head"><h1>Marquee</h1><ul class="prog"><li>History of tech <span>12</span></li><li>Science <span>8</span></li><li>Psychology <span>6</span></li><li>Space <span>5</span></li><li>Business <span>9</span></li><li>Philosophy <span>4</span></li></ul></header>
+<section><h2 class="sec">Now showing in History of tech</h2><div class="posters"><button class="poster on" type="button" style="--p1:#e9a33c;--p2:#c0392b"><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#e9a33c"/><circle cx="60" cy="55" r="34" fill="#c0392b"/><rect x="0" y="100" width="120" height="60" fill="#2a0c14" opacity=".35"/></svg><b>The Long Road to Thinking Machines</b><span>History of tech</span></button><button class="poster" type="button" style="--p1:#e0574a;--p2:#f2b33d"><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#e0574a"/><circle cx="68" cy="61" r="31" fill="#f2b33d"/><rect x="0" y="104" width="120" height="60" fill="#2a0c14" opacity=".35"/></svg><b>How the Internet Was Wired</b><span>History of tech</span></button><button class="poster" type="button" style="--p1:#f2b33d;--p2:#4a1724"><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#f2b33d"/><circle cx="76" cy="67" r="28" fill="#4a1724"/><rect x="0" y="108" width="120" height="60" fill="#2a0c14" opacity=".35"/></svg><b>The Mind That Forgets</b><span>Psychology</span></button><button class="poster" type="button" style="--p1:#c0392b;--p2:#fbeee2"><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#c0392b"/><circle cx="84" cy="73" r="25" fill="#fbeee2"/><rect x="0" y="112" width="120" height="60" fill="#2a0c14" opacity=".35"/></svg><b>Light Years Away</b><span>Space</span></button></div></section>
+<section class="theatre">
+ <div class="screen" id="screen"><p class="scene" data-i="0">In the shadow of the Second World War, a quiet revolution began not with steel or fire, but with a question: <mark class="hl">Can a machine be built to think?</mark></p><p class="scene" data-i="1">In 1943, Warren McCulloch and Walter Pitts introduced the first mathematical model of an artificial neuron. It was a simple mechanism: weighted inputs, a <button class="word" data-k="threshold" type="button">threshold</button>, and a binary on-or-off output. Yet from this single <button class="word" data-k="humble" type="button">humble</button> equation, every artificial neural network across history would <button class="word" data-k="descend" type="button">descend</button>.</p><p class="scene" data-i="2">Then came the summer of 1956. That gathering marks the official birth of AI as an academic discipline. Optimism <button class="word" data-k="surge" type="button">surged</button>, and the press erupted with sweeping promises. <mark class="hl">The dream was alive, fueled by <button class="word" data-k="unbridled" type="button">unbridled</button> ambition and the dawn of computing.</mark></p><p class="scene" data-i="3">Yet as the 1960s unfolded, the <button class="word" data-k="intoxicating" type="button">intoxicating</button> early promises ran headlong into the harsh limits of reality. The Lighthill Report delivered a <button class="word" data-k="scathing" type="button">scathing</button> verdict, and the once-<button class="word" data-k="boisterous" type="button">boisterous</button> dreamers fell silent.</p></div>
+ <div class="ctrl"><button class="btn ghost" id="prev" type="button">Previous scene</button><span id="count">Scene 1 of 4</span><button class="btn" id="keep" type="button">Keep this line</button><button class="btn ghost" id="next" type="button">Next scene</button></div>
+ <div class="stubs"><div class="stub pop" id="stub"></div><div class="kept"><h3>Lines you kept</h3><ol id="kept"></ol></div></div>
+</section>
+</div>
+<script>
+const W={"threshold": ["noun", "/\u02c8\u03b8re\u0283.ho\u028ald/", "The level a value must reach before something happens.", "The alarm only rings once the noise passes a certain threshold."], "humble": ["adjective", "/\u02c8h\u028cm.b\u0259l/", "Simple and modest; not large or important-looking.", "The company grew from humble beginnings in a garage."], "descend": ["verb", "/d\u026a\u02c8send/", "To come from an earlier ancestor or origin.", "All modern dogs descend from wolves."], "surge": ["verb", "/s\u025c\u02d0rd\u0292/", "To rise suddenly and strongly.", "Ticket sales surged after the first review came out."], "unbridled": ["adjective", "/\u028cn\u02c8bra\u026a.d\u0259ld/", "Wild and uncontrolled, with nothing holding it back.", "She spoke about the project with unbridled enthusiasm."], "intoxicating": ["adjective", "/\u026an\u02c8t\u0251\u02d0k.s\u026a.ke\u026a.t\u026a\u014b/", "So exciting that it affects your judgement.", "The intoxicating smell of fresh bread filled the street."], "scathing": ["adjective", "/\u02c8ske\u026a.\u00f0\u026a\u014b/", "Severely critical; harsh and cutting.", "The film received a scathing review in the morning paper."], "boisterous": ["adjective", "/\u02c8b\u0254\u026a.st\u0259r.\u0259s/", "Noisy, energetic and full of life.", "A boisterous crowd cheered outside the stadium."]};const saved=new Set(['ephemeral','brittle']);
+function wordsIn(root,fn){root.querySelectorAll('.word').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.word').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.k,b)}))}
+function addBtn(btn,k,after){const set=()=>{btn.textContent=saved.has(k)?'Added to Mnemo':'Add to Mnemo';btn.classList.toggle('done',saved.has(k))};set();btn.onclick=()=>{saved.add(k);set();after&&after()}}
+function highlightSelection(root){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return false;const r=s.getRangeAt(0);if(!root.contains(r.commonAncestorContainer))return false;const m=document.createElement('mark');m.className='hl';try{r.surroundContents(m)}catch(e){return false}s.removeAllRanges();return true}
+</script>
+<script>
+const sc=[...document.querySelectorAll('.scene')];let i=1;const kept=['The dream was alive, fueled by unbridled ambition and the dawn of computing.'];
+function go(n){i=(n+sc.length)%sc.length;sc.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('count').textContent=`Scene ${i+1} of ${sc.length}`}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+function renderKept(){document.getElementById('kept').innerHTML=kept.map(k=>`<li>${k}</li>`).join('')}
+document.getElementById('keep').onclick=()=>{const tx=sc[i].textContent.trim().split(/(?<=[.?!])\s/)[0];if(!kept.includes(tx))kept.push(tx);renderKept()};
+const stub=document.getElementById('stub');
+wordsIn(document.getElementById('screen'),k=>{const w=W[k];stub.innerHTML=`<div class="main"><span>${w[0]}, ${w[1]}</span><b>${k}</b><p>${w[2]}</p><p><i>“${w[3]}”</i></p></div><div class="side"><span>Admit one word</span><button class="btn" type="button"></button></div>`;stub.classList.remove('pop');void stub.offsetWidth;stub.classList.add('pop');addBtn(stub.querySelector('button'),k)});
+document.querySelectorAll('.poster').forEach(p=>p.onclick=()=>document.querySelectorAll('.poster').forEach(x=>x.classList.toggle('on',x===p)));
+go(1);renderKept();document.querySelector('.scene.on [data-k="surge"]').click();
+</script>

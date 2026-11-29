@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+*/build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# App data
+/data/
+
+# Secrets
+.env
+
+# Release signing (same keystore as Mnemo; back it up)
+keystore.properties
+*.jks
+*.keystore
+composeApp/google-services.json
+
+# Not ours to publish
+design ideas/SKILL.md

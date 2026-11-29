@@ -1,0 +1,85 @@
+<title>Nocturne</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Literata:ital,wght@0,400;1,400&family=DM+Sans:wght@400;600&display=swap">
+<style>
+/* Nocturne: night-sky navy from Anchor and Fable; a crescent moon over hills; serif reading */
+:root{color-scheme:dark;--bg:#0b1424;--screen:#11203a;--frame:#1a2a47;--ink:#e9eef8;--mute:#8fa1c2;--line:#2c4166;--chipbg:#1c2f52;--acc:#f3c96a;--onacc:#1a1406;--focus:#f3c96a;--card1:#16324a;--oncard1:#f6e7c1;--card2:#18294a;--card3:#5fa8e8;--oncard3:#0b1424;--hl:#f3c96a33;--onhl:#fbe3a6;--sheet:#f3c96a;--onsheet:#1a1406;--ok:#7ed6a6;--disp-w:500;--f-disp:"Fraunces",Georgia,serif;--f-read:"Literata",Georgia,serif;--f-body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);margin:0;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);font-weight:var(--disp-w);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hl{background:var(--hl);color:var(--onhl);padding:1px 2px;border-radius:3px}
+.word{color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.word.on{background:var(--acc);color:var(--onacc);border-radius:4px;text-decoration:none;padding:0 3px}
+.btn{border:0;border-radius:99px;padding:10px 16px;font-weight:600;background:var(--acc);color:var(--onacc)}
+.btn.done{background:var(--ok)}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+
+
+.mast{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;margin-bottom:28px}
+.mast h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1}
+.mast p{max-width:46ch;margin:0}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-bottom:40px}
+.shelf{display:grid;gap:4px;text-align:left;background:none;border:0;color:var(--ink);padding:0}
+.books{display:flex;align-items:end;gap:3px;height:112px;padding:0 10px;border-bottom:6px solid var(--line)}
+.spine{width:16px;border-radius:3px 3px 0 0;opacity:.75}
+.shelf.on .spine{opacity:1}
+.shelf.on .sname{color:var(--acc)}
+.sname{font-family:var(--f-disp);font-size:1.15rem;margin-top:6px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgb(0 0 0 / .4)}
+.leaf{background:var(--screen);padding:40px clamp(20px,5vw,64px);font-family:var(--f-read);font-size:1.12rem;line-height:1.8;display:grid;gap:18px;max-width:none}
+.leaf p{margin:0;max-width:62ch}
+.leaf h2{font-size:2.4rem}
+.runhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-body);font-size:.8rem;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px}
+.folio{font-family:var(--f-body);font-size:.8rem;color:var(--mute);text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-family:var(--f-body);font-size:.85rem}
+.margin{background:var(--card2);padding:32px 24px;display:grid;gap:16px;align-content:start;border-left:1px dashed var(--line)}
+.note{background:var(--sheet);color:var(--onsheet);padding:18px;border-radius:4px;transform:rotate(-1.2deg);display:grid;gap:8px;box-shadow:0 10px 24px rgb(0 0 0 / .3)}
+.note b{font-family:var(--f-disp);font-size:1.6rem;font-weight:500}
+.note p{margin:0;font-size:.92rem}
+.note i{font-family:var(--f-read);font-size:.9rem}
+.note .btn{background:var(--onsheet);color:var(--sheet);justify-self:start}
+.margin h3{font-size:1.1rem}
+.pinned{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.pinned li{border-bottom:1px solid var(--line);padding-bottom:8px}
+@media (max-width:820px){.book{grid-template-columns:minmax(0,1fr)}.margin{border-left:0;border-top:1px dashed var(--line)}}
+
+</style>
+<div class="wrap">
+<header class="mast"><h1>Nocturne</h1><p class="mute">A night library for scripts you love. Choose a shelf, open a script, and keep notes in the margin.</p></header>
+<section class="shelves" aria-label="Topics"><button class="shelf on" type="button"><span class="books"><span class="spine" style="background:#f3c96a;height:70px"></span><span class="spine" style="background:#5fa8e8;height:83px"></span><span class="spine" style="background:#c97b63;height:96px"></span><span class="spine" style="background:#7ed6a6;height:109px"></span><span class="spine" style="background:#b39ddb;height:82px"></span><span class="spine" style="background:#e8e1cf;height:95px"></span><span class="spine" style="background:#f3c96a;height:108px"></span></span><span class="sname">History of tech</span><span class="mute">12 scripts</span></button><button class="shelf" type="button"><span class="books"><span class="spine" style="background:#5fa8e8;height:77px"></span><span class="spine" style="background:#c97b63;height:90px"></span><span class="spine" style="background:#7ed6a6;height:103px"></span><span class="spine" style="background:#b39ddb;height:76px"></span><span class="spine" style="background:#e8e1cf;height:89px"></span><span class="spine" style="background:#f3c96a;height:102px"></span><span class="spine" style="background:#5fa8e8;height:75px"></span></span><span class="sname">Science</span><span class="mute">8 scripts</span></button><button class="shelf" type="button"><span class="books"><span class="spine" style="background:#c97b63;height:84px"></span><span class="spine" style="background:#7ed6a6;height:97px"></span><span class="spine" style="background:#b39ddb;height:70px"></span><span class="spine" style="background:#e8e1cf;height:83px"></span><span class="spine" style="background:#f3c96a;height:96px"></span><span class="spine" style="background:#5fa8e8;height:109px"></span></span><span class="sname">Psychology</span><span class="mute">6 scripts</span></button><button class="shelf" type="button"><span class="books"><span class="spine" style="background:#7ed6a6;height:91px"></span><span class="spine" style="background:#b39ddb;height:104px"></span><span class="spine" style="background:#e8e1cf;height:77px"></span><span class="spine" style="background:#f3c96a;height:90px"></span><span class="spine" style="background:#5fa8e8;height:103px"></span></span><span class="sname">Space</span><span class="mute">5 scripts</span></button><button class="shelf" type="button"><span class="books"><span class="spine" style="background:#b39ddb;height:98px"></span><span class="spine" style="background:#e8e1cf;height:71px"></span><span class="spine" style="background:#f3c96a;height:84px"></span><span class="spine" style="background:#5fa8e8;height:97px"></span><span class="spine" style="background:#c97b63;height:70px"></span><span class="spine" style="background:#7ed6a6;height:83px"></span><span class="spine" style="background:#b39ddb;height:96px"></span></span><span class="sname">Business</span><span class="mute">9 scripts</span></button><button class="shelf" type="button"><span class="books"><span class="spine" style="background:#e8e1cf;height:105px"></span><span class="spine" style="background:#f3c96a;height:78px"></span><span class="spine" style="background:#5fa8e8;height:91px"></span><span class="spine" style="background:#c97b63;height:104px"></span></span><span class="sname">Philosophy</span><span class="mute">4 scripts</span></button></section>
+<section class="book">
+ <article class="leaf" id="leaf">
+  <div class="runhead"><span>The Long Road to Thinking Machines</span><span>Chapter 1, The dream</span></div>
+  <h2>The dream</h2>
+  <p class="" data-i="0">In the shadow of the Second World War, a quiet revolution began not with steel or fire, but with a question: <mark class="hl">Can a machine be built to think?</mark></p><p class="" data-i="1">In 1943, Warren McCulloch and Walter Pitts introduced the first mathematical model of an artificial neuron. It was a simple mechanism: weighted inputs, a <button class="word" data-k="threshold" type="button">threshold</button>, and a binary on-or-off output. Yet from this single <button class="word" data-k="humble" type="button">humble</button> equation, every artificial neural network across history would <button class="word" data-k="descend" type="button">descend</button>.</p><p class="" data-i="2">Then came the summer of 1956. That gathering marks the official birth of AI as an academic discipline. Optimism <button class="word" data-k="surge" type="button">surged</button>, and the press erupted with sweeping promises. <mark class="hl">The dream was alive, fueled by <button class="word" data-k="unbridled" type="button">unbridled</button> ambition and the dawn of computing.</mark></p><p class="" data-i="3">Yet as the 1960s unfolded, the <button class="word" data-k="intoxicating" type="button">intoxicating</button> early promises ran headlong into the harsh limits of reality. The Lighthill Report delivered a <button class="word" data-k="scathing" type="button">scathing</button> verdict, and the once-<button class="word" data-k="boisterous" type="button">boisterous</button> dreamers fell silent.</p>
+  <div class="tools"><button class="btn" id="hlbtn" type="button">Highlight selected text</button><span class="mute" id="hlmsg">Select words on the page, then press the button.</span></div>
+  <div class="folio">p. 3 of 41</div>
+ </article>
+ <aside class="margin" aria-label="Margin notes">
+  <div class="note pop" id="note"></div>
+  <h3>In this margin</h3>
+  <ul class="pinned" id="pinned"></ul>
+ </aside>
+</section>
+</div>
+<script>
+const W={"threshold": ["noun", "/\u02c8\u03b8re\u0283.ho\u028ald/", "The level a value must reach before something happens.", "The alarm only rings once the noise passes a certain threshold."], "humble": ["adjective", "/\u02c8h\u028cm.b\u0259l/", "Simple and modest; not large or important-looking.", "The company grew from humble beginnings in a garage."], "descend": ["verb", "/d\u026a\u02c8send/", "To come from an earlier ancestor or origin.", "All modern dogs descend from wolves."], "surge": ["verb", "/s\u025c\u02d0rd\u0292/", "To rise suddenly and strongly.", "Ticket sales surged after the first review came out."], "unbridled": ["adjective", "/\u028cn\u02c8bra\u026a.d\u0259ld/", "Wild and uncontrolled, with nothing holding it back.", "She spoke about the project with unbridled enthusiasm."], "intoxicating": ["adjective", "/\u026an\u02c8t\u0251\u02d0k.s\u026a.ke\u026a.t\u026a\u014b/", "So exciting that it affects your judgement.", "The intoxicating smell of fresh bread filled the street."], "scathing": ["adjective", "/\u02c8ske\u026a.\u00f0\u026a\u014b/", "Severely critical; harsh and cutting.", "The film received a scathing review in the morning paper."], "boisterous": ["adjective", "/\u02c8b\u0254\u026a.st\u0259r.\u0259s/", "Noisy, energetic and full of life.", "A boisterous crowd cheered outside the stadium."]};const saved=new Set(['ephemeral','brittle']);
+function wordsIn(root,fn){root.querySelectorAll('.word').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.word').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.k,b)}))}
+function addBtn(btn,k,after){const set=()=>{btn.textContent=saved.has(k)?'Added to Mnemo':'Add to Mnemo';btn.classList.toggle('done',saved.has(k))};set();btn.onclick=()=>{saved.add(k);set();after&&after()}}
+function highlightSelection(root){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return false;const r=s.getRangeAt(0);if(!root.contains(r.commonAncestorContainer))return false;const m=document.createElement('mark');m.className='hl';try{r.surroundContents(m)}catch(e){return false}s.removeAllRanges();return true}
+</script>
+<script>
+const note=document.getElementById('note'),pin=document.getElementById('pinned');
+function renderPins(){pin.innerHTML=[...saved].map(k=>`<li><b>${k}</b><br><span class="mute">${W[k]?W[k][2]:'Saved earlier'}</span></li>`).join('')}
+function show(k){const w=W[k];note.innerHTML=`<b>${k}</b><span>${w[0]}, ${w[1]}</span><p>${w[2]}</p><i>“${w[3]}”</i><button class="btn" type="button"></button>`;note.classList.remove('pop');void note.offsetWidth;note.classList.add('pop');addBtn(note.querySelector('button'),k,renderPins)}
+wordsIn(document.getElementById('leaf'),show);
+document.getElementById('hlbtn').onclick=()=>{document.getElementById('hlmsg').textContent=highlightSelection(document.getElementById('leaf'))?'Highlighted.':'Select a few words inside one sentence first.'};
+document.querySelectorAll('.shelf').forEach(s=>s.onclick=()=>{document.querySelectorAll('.shelf').forEach(x=>x.classList.toggle('on',x===s))});
+document.querySelector('[data-k="humble"]').click();renderPins();
+</script>

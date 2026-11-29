@@ -1,0 +1,91 @@
+<title>Spotlight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,wght@0,400;1,400&family=Space+Grotesk:wght@400;600&display=swap">
+<style>
+/* Spotlight: Stage-style night poster; ink violet with hot pink and lemon; condensed headline type */
+:root{color-scheme:dark;--bg:#100a24;--screen:#170f33;--frame:#241a4a;--ink:#f4f0ff;--mute:#a79cd0;--line:#3a2d70;--chipbg:#2a1f57;--acc:#ff4f9a;--onacc:#170f33;--focus:#ffe14d;--card1:#ff4f9a;--oncard1:#170f33;--card2:#231848;--card3:#ffe14d;--oncard3:#170f33;--hl:#ffe14d;--onhl:#170f33;--sheet:#ffe14d;--onsheet:#170f33;--ok:#4be0b0;--disp-w:400;--f-disp:"Anton",Impact,sans-serif;--f-read:"Newsreader",Georgia,serif;--f-body:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);margin:0;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);font-weight:var(--disp-w);margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hl{background:var(--hl);color:var(--onhl);padding:1px 2px;border-radius:3px}
+.word{color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.word.on{background:var(--acc);color:var(--onacc);border-radius:4px;text-decoration:none;padding:0 3px}
+.btn{border:0;border-radius:99px;padding:10px 16px;font-weight:600;background:var(--acc);color:var(--onacc)}
+.btn.done{background:var(--ok)}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+
+
+.grid{display:grid;grid-template-columns:220px minmax(0,380px) minmax(0,1fr);gap:36px;align-items:start}
+.topics h1{font-size:3.4rem;line-height:.9;color:var(--acc);margin-bottom:18px}
+.topics ul{list-style:none;margin:0;padding:0;display:grid}
+.tbtn{background:none;border:0;color:var(--mute);font-family:var(--f-disp);font-size:2rem;text-transform:uppercase;line-height:1.1;padding:0;text-align:left}
+.tbtn sup{font-family:var(--f-body);font-size:.8rem;margin-left:4px}
+.tbtn.on{color:var(--card3)}
+.phone{position:relative;background:var(--screen);border-radius:34px;box-shadow:0 0 0 8px var(--frame);aspect-ratio:9/17;max-width:100%;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--ink)}
+.who{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.who span:last-child{color:var(--mute)}
+.av{width:26px;height:26px;border-radius:50%;background:var(--card3)}
+.deck{flex:1;display:grid;position:relative;z-index:2}
+.card{display:none;border-radius:22px;padding:24px;align-content:center;font-family:var(--f-read);font-size:1.35rem;line-height:1.5}
+.card.on{display:grid}
+.c0{background:var(--card1);color:var(--oncard1)}.c1{background:var(--card3);color:var(--oncard3)}.c2{background:var(--card2);color:var(--ink)}
+.card .word{text-decoration-color:currentColor}
+.card .hl{background:var(--bg);color:var(--card3)}
+.card.starred{box-shadow:inset 0 0 0 4px var(--ink)}
+.taps{position:absolute;inset:80px 0 80px;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+.taps button{background:none;border:0}
+.deck .card *{position:relative;z-index:3}
+.dock{display:flex;justify-content:center;gap:8px}
+.sticker{position:absolute;left:24px;right:24px;bottom:84px;z-index:5;background:var(--sheet);color:var(--onsheet);padding:16px;border-radius:16px;transform:rotate(-3deg);display:grid;gap:6px;box-shadow:6px 6px 0 var(--acc)}
+.sticker b{font-family:var(--f-disp);font-size:2rem;text-transform:uppercase;line-height:1}
+.sticker p{margin:0;font-size:.9rem}
+.sticker .row{display:flex;gap:8px}
+.sticker .btn{background:var(--onsheet);color:var(--sheet)}
+.wall h2{font-size:3rem;text-transform:uppercase}
+.stk{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.stk span{padding:12px 16px;border-radius:12px;font-family:var(--f-disp);font-size:1.4rem;text-transform:uppercase}
+.stk span:nth-child(3n){background:var(--card1);color:var(--oncard1);transform:rotate(2deg)}
+.stk span:nth-child(3n+1){background:var(--card3);color:var(--oncard3);transform:rotate(-2deg)}
+.stk span:nth-child(3n+2){background:var(--card2);color:var(--ink)}
+.stk span.line{font-family:var(--f-read);text-transform:none;font-size:1rem;max-width:34ch}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.phone{max-width:380px;margin:0 auto;width:100%}.topics ul{display:flex;flex-wrap:wrap;gap:4px 16px}.tbtn{font-size:1.4rem}}
+
+</style>
+<div class="wrap grid">
+<nav class="topics" aria-label="Topics"><h1>Spotlight</h1><ul><li><button type="button" class="tbtn on">History of tech<sup>12</sup></button></li><li><button type="button" class="tbtn">Science<sup>8</sup></button></li><li><button type="button" class="tbtn">Psychology<sup>6</sup></button></li><li><button type="button" class="tbtn">Space<sup>5</sup></button></li><li><button type="button" class="tbtn">Business<sup>9</sup></button></li><li><button type="button" class="tbtn">Philosophy<sup>4</sup></button></li></ul></nav>
+<section class="phone" aria-label="Story reader">
+ <div class="bars" id="bars"></div>
+ <div class="who"><span class="av"></span><b>Thinking Machines</b><span>ch. 1</span></div>
+ <div class="deck" id="deck"><div class="card c0"><div class="txt" data-i="0">In the shadow of the Second World War, a quiet revolution began not with steel or fire, but with a question: <mark class="hl">Can a machine be built to think?</mark></div></div><div class="card c1"><div class="txt" data-i="1">In 1943, Warren McCulloch and Walter Pitts introduced the first mathematical model of an artificial neuron. It was a simple mechanism: weighted inputs, a <button class="word" data-k="threshold" type="button">threshold</button>, and a binary on-or-off output. Yet from this single <button class="word" data-k="humble" type="button">humble</button> equation, every artificial neural network across history would <button class="word" data-k="descend" type="button">descend</button>.</div></div><div class="card c2"><div class="txt" data-i="2">Then came the summer of 1956. That gathering marks the official birth of AI as an academic discipline. Optimism <button class="word" data-k="surge" type="button">surged</button>, and the press erupted with sweeping promises. <mark class="hl">The dream was alive, fueled by <button class="word" data-k="unbridled" type="button">unbridled</button> ambition and the dawn of computing.</mark></div></div><div class="card c0"><div class="txt" data-i="3">Yet as the 1960s unfolded, the <button class="word" data-k="intoxicating" type="button">intoxicating</button> early promises ran headlong into the harsh limits of reality. The Lighthill Report delivered a <button class="word" data-k="scathing" type="button">scathing</button> verdict, and the once-<button class="word" data-k="boisterous" type="button">boisterous</button> dreamers fell silent.</div></div></div>
+ <div class="sticker" id="sticker" hidden></div>
+ <div class="dock"><button class="btn ghost" id="back" type="button" aria-label="Previous card">Back</button><button class="btn" id="star" type="button">Highlight this card</button><button class="btn ghost" id="fwd" type="button" aria-label="Next card">Next</button></div>
+</section>
+<section class="wall" aria-label="Collected"><h2>Your wall</h2><p class="mute">Words and lines you collect stick here. Tap a dotted word on a card.</p><div class="stk" id="wall"></div></section>
+</div>
+<script>
+const W={"threshold": ["noun", "/\u02c8\u03b8re\u0283.ho\u028ald/", "The level a value must reach before something happens.", "The alarm only rings once the noise passes a certain threshold."], "humble": ["adjective", "/\u02c8h\u028cm.b\u0259l/", "Simple and modest; not large or important-looking.", "The company grew from humble beginnings in a garage."], "descend": ["verb", "/d\u026a\u02c8send/", "To come from an earlier ancestor or origin.", "All modern dogs descend from wolves."], "surge": ["verb", "/s\u025c\u02d0rd\u0292/", "To rise suddenly and strongly.", "Ticket sales surged after the first review came out."], "unbridled": ["adjective", "/\u028cn\u02c8bra\u026a.d\u0259ld/", "Wild and uncontrolled, with nothing holding it back.", "She spoke about the project with unbridled enthusiasm."], "intoxicating": ["adjective", "/\u026an\u02c8t\u0251\u02d0k.s\u026a.ke\u026a.t\u026a\u014b/", "So exciting that it affects your judgement.", "The intoxicating smell of fresh bread filled the street."], "scathing": ["adjective", "/\u02c8ske\u026a.\u00f0\u026a\u014b/", "Severely critical; harsh and cutting.", "The film received a scathing review in the morning paper."], "boisterous": ["adjective", "/\u02c8b\u0254\u026a.st\u0259r.\u0259s/", "Noisy, energetic and full of life.", "A boisterous crowd cheered outside the stadium."]};const saved=new Set(['ephemeral','brittle']);
+function wordsIn(root,fn){root.querySelectorAll('.word').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.word').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.k,b)}))}
+function addBtn(btn,k,after){const set=()=>{btn.textContent=saved.has(k)?'Added to Mnemo':'Add to Mnemo';btn.classList.toggle('done',saved.has(k))};set();btn.onclick=()=>{saved.add(k);set();after&&after()}}
+function highlightSelection(root){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return false;const r=s.getRangeAt(0);if(!root.contains(r.commonAncestorContainer))return false;const m=document.createElement('mark');m.className='hl';try{r.surroundContents(m)}catch(e){return false}s.removeAllRanges();return true}
+</script>
+<script>
+const cs=[...document.querySelectorAll('.card')];let i=0;const bars=document.getElementById('bars');bars.innerHTML=cs.map(()=>'<i></i>').join('');
+const wall=document.getElementById('wall');const items=[{t:'ephemeral'},{t:'brittle'},{t:'Can a machine be built to think?',l:1}];
+function renderWall(){wall.innerHTML=items.map(x=>`<span class="${x.l?'line':''}">${x.t}</span>`).join('')}
+function go(n){i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,j)=>c.classList.toggle('on',j===i));[...bars.children].forEach((b,j)=>b.classList.toggle('on',j<=i));document.getElementById('sticker').hidden=true}
+document.getElementById('back').onclick=()=>go(i-1);document.getElementById('fwd').onclick=()=>go(i+1);
+document.getElementById('star').onclick=()=>{cs[i].classList.add('starred');const tx=cs[i].textContent.trim().split(/(?<=[.?!])\s/)[0];if(!items.some(x=>x.t===tx))items.push({t:tx,l:1});renderWall()};
+const st=document.getElementById('sticker');
+wordsIn(document.getElementById('deck'),k=>{const w=W[k];st.innerHTML=`<b>${k}</b><span>${w[0]}</span><p>${w[2]}</p><p><i>${w[3]}</i></p><div class="row"><button class="btn" type="button"></button><button class="btn ghost" type="button">Close</button></div>`;st.hidden=false;const [a,c]=st.querySelectorAll('button');addBtn(a,k,()=>{if(!items.some(x=>x.t===k))items.push({t:k});renderWall()});c.onclick=()=>st.hidden=true});
+document.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>document.querySelectorAll('.tbtn').forEach(x=>x.classList.toggle('on',x===b)));
+go(1);renderWall();document.querySelector('.card.on [data-k="threshold"]').click();
+</script>
