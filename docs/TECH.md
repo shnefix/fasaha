@@ -193,6 +193,16 @@ The same method as Mnemo (`Ankii/composeApp/src/*/platform/Updater*.kt`), copied
 - A JSON export and import of everything (topics, scripts, highlights and words).
 - Optional Firebase sync later, under `users/{uid}/…` with the same rules as Mnemo.
 
+## Sync
+Optional, Android only, release build only (the debug build never signs in). Google sign-in
+through Credential Manager, then Firebase Auth. The whole backup JSON (see Backup) is gzipped and
+stored in chunks at `users/{uid}/fasaha/{meta, chunk_i}` in Mnemo's Firebase project.
+Each phone remembers the hashes from its last sync. If only one side changed, that side wins
+whole (so deletions travel). If both changed, `SyncMerge` joins them by natural keys (a script by
+title and text length, a chapter by script and number, a word by lemma) and the newest reading
+place wins. Sync runs on start, when the app goes to the background, and from Settings.
+Needs `composeApp/google-services.json`; without it the Sync item says it isn't set up.
+
 ## Tests
 - Unit tests: the splitter, cue removal, highlight offset re-matching, and duplicate checks.
 - A fake `AiClient` for tests, so they never call the real API.

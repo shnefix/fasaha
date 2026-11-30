@@ -44,7 +44,10 @@
 
 ## Phase 6: Polish
 - Search, JSON backup, empty states, and on-device tests
-- Optional Firebase sync, including the saved place across devices
+
+## Phase 7: Sync
+- Optional Firebase sync with Google sign-in, in Mnemo's Firebase project
+- The library, highlights, words, stats and the saved place, merged across devices
 
 ## Open questions
 1. ~~**Name**~~: decided. The app is called **Fasaha** (فصاحة).

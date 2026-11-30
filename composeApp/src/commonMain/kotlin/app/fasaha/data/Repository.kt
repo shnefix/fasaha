@@ -30,6 +30,9 @@ class Repository(
 
     /** Phase 6: JSON export and restore of everything. */
     val backup by lazy { Backup(driver, db) }
+
+    /** Phase 7: sync across phones through the Google account. */
+    val sync by lazy { Sync(backup) }
     private val q = db.fasahaQueries
     private val io = Dispatchers.IO
 

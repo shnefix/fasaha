@@ -15,6 +15,7 @@ import app.fasaha.platform.appContext
 import app.fasaha.platform.refreshWidgets
 import app.fasaha.ui.theme.ThemeState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
@@ -24,6 +25,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         appContext = applicationContext
+        app.fasaha.platform.currentActivity = java.lang.ref.WeakReference(this)
         if (savedInstanceState == null) open(intent)
         val theme = ThemeState.fromPrefs()
         setContent {
@@ -65,6 +67,13 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         // Reading progress or the library may have changed.
         refreshWidgets()
+        // Leaving the app: send this phone's changes (your reading place too) to the cloud.
+        RepoHolder.repo?.let { r -> kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch { r.sync.sync() } }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        app.fasaha.platform.currentActivity = java.lang.ref.WeakReference(this)
     }
 
     /** Widget taps: open a script where you stopped, or the Add screen. */

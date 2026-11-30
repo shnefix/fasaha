@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
+import app.fasaha.data.Sync
 import app.fasaha.data.TOPIC_COLORS
 import app.fasaha.db.Topic
 import app.fasaha.platform.Updater
@@ -155,6 +156,8 @@ fun SettingsScreen(
                 }
                 Text("Words you know are listed on the Words screen, where you can undo them.", style = uiStyle(13, color = c.muted))
             }
+            item { Section("Sync") }
+            item { SyncItem(repo) }
             item { Section("Backup") }
             item { BackupItem(repo) }
             item { Section("Updates") }
@@ -316,4 +319,57 @@ private fun BackupItem(repo: Repository) {
             dismissButton = { TextButton(onClick = { picked = null }) { Text("Cancel") } },
         )
     }
+}
+
+/** Sign in with Google to keep the library, words and reading place the same on every phone. */
+@Composable
+private fun SyncItem(repo: Repository) {
+    val c = LocalColors.current
+    val scope = rememberCoroutineScope()
+    val sync = repo.sync
+    val status by sync.status.collectAsState()
+    var email by remember { mutableStateOf(sync.email()) }
+    var error by remember { mutableStateOf<String?>(null) }
+    if (!sync.supported) {
+        Text(
+            "Sync isn't set up in this version of the app.",
+            style = uiStyle(14, color = c.muted),
+        )
+        return
+    }
+    if (email == null) {
+        Text(
+            "Sign in with Google to keep your scripts, highlights, words and reading place the same on every phone.",
+            style = uiStyle(14, color = c.muted),
+        )
+        Spacer(Modifier.height(8.dp))
+        AccentButton("Sign in with Google") {
+            error = null
+            scope.launch {
+                sync.signIn().onSuccess { email = it }.onFailure { error = it.message ?: "Sign-in didn't work." }
+            }
+        }
+    } else {
+        Text("Signed in as $email", style = uiStyle(15, FontWeight.Bold))
+        Text(
+            when (val s = status) {
+                Sync.Status.Syncing -> "Syncing…"
+                is Sync.Status.Done -> "Up to date"
+                is Sync.Status.Failed -> "Last sync failed: ${s.message}"
+                Sync.Status.Off -> "Syncs when you open and leave the app."
+            },
+            style = uiStyle(13, color = if (status is Sync.Status.Failed) c.card3 else c.muted),
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AccentButton("Sync now", enabled = status != Sync.Status.Syncing) { scope.launch { sync.sync() } }
+            Pill("Sign out") {
+                scope.launch {
+                    sync.signOut()
+                    email = null
+                }
+            }
+        }
+    }
+    error?.let { Text(it, style = uiStyle(13, color = c.muted), modifier = Modifier.padding(top = 6.dp)) }
 }

@@ -139,6 +139,8 @@ fun App(
             }
         }
     }
+    // Sync on start: bring in what other phones changed.
+    LaunchedEffect(Unit) { repo.sync.sync() }
     // Learned words come back from Mnemo (for the learned colour and stats).
     LaunchedEffect(Unit) { repo.learn.refreshLearned() }
     // Hard-word marking runs in the background: on start, after a script is added or a key is
