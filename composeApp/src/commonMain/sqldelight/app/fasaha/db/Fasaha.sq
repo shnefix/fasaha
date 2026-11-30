@@ -1,0 +1,103 @@
+CREATE TABLE topic (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    color INTEGER NOT NULL,
+    sort INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE script (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    topic_id INTEGER NOT NULL REFERENCES topic(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    source TEXT NOT NULL,
+    raw_text TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    opened_at INTEGER,
+    last_chapter INTEGER NOT NULL DEFAULT 0,
+    last_paragraph INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE chapter (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    script_id INTEGER NOT NULL REFERENCES script(id) ON DELETE CASCADE,
+    idx INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL
+);
+
+CREATE INDEX chapter_script ON chapter(script_id, idx);
+
+CREATE TABLE highlight (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    note TEXT,
+    created_at INTEGER NOT NULL
+);
+
+CREATE INDEX highlight_chapter ON highlight(chapter_id);
+
+allTopics:
+SELECT * FROM topic ORDER BY sort, id;
+
+insertTopic:
+INSERT INTO topic(name, color, sort, created_at) VALUES (?, ?, ?, ?);
+
+updateTopic:
+UPDATE topic SET name = ?, color = ? WHERE id = ?;
+
+deleteTopic:
+DELETE FROM topic WHERE id = ?;
+
+allScripts:
+SELECT s.id, s.topic_id, s.title, s.opened_at, s.last_chapter, s.created_at,
+       t.name AS topic_name, t.color AS topic_color,
+       (SELECT count(*) FROM chapter c WHERE c.script_id = s.id) AS chapters
+FROM script s JOIN topic t ON t.id = s.topic_id
+ORDER BY coalesce(s.opened_at, s.created_at) DESC;
+
+scriptById:
+SELECT * FROM script WHERE id = ?;
+
+insertScript:
+INSERT INTO script(topic_id, title, source, raw_text, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?);
+
+lastId:
+SELECT last_insert_rowid();
+
+savePosition:
+UPDATE script SET last_chapter = ?, last_paragraph = ?, opened_at = ? WHERE id = ?;
+
+deleteScript:
+DELETE FROM script WHERE id = ?;
+
+chaptersOf:
+SELECT * FROM chapter WHERE script_id = ? ORDER BY idx;
+
+insertChapter:
+INSERT INTO chapter(script_id, idx, title, body) VALUES (?, ?, ?, ?);
+
+highlightsOfChapter:
+SELECT * FROM highlight WHERE chapter_id = ? ORDER BY start;
+
+insertHighlight:
+INSERT INTO highlight(chapter_id, start, end, text, note, created_at) VALUES (?, ?, ?, ?, ?, ?);
+
+updateNote:
+UPDATE highlight SET note = ? WHERE id = ?;
+
+deleteHighlight:
+DELETE FROM highlight WHERE id = ?;
+
+allHighlights:
+SELECT h.id, h.text, h.note, h.created_at, c.idx AS chapter_idx, c.title AS chapter_title,
+       s.id AS script_id, s.title AS script_title, t.id AS topic_id, t.name AS topic_name, t.color AS topic_color
+FROM highlight h
+JOIN chapter c ON c.id = h.chapter_id
+JOIN script s ON s.id = c.script_id
+JOIN topic t ON t.id = s.topic_id
+ORDER BY h.created_at DESC;

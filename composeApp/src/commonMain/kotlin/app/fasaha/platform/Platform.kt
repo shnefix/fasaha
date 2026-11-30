@@ -1,0 +1,64 @@
+package app.fasaha.platform
+
+import androidx.compose.runtime.Composable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.time.Clock
+
+fun nowMillis(): Long = Clock.System.now().toEpochMilliseconds()
+
+/** Folder for the SQLite file and preferences, created if needed. */
+expect fun appDataDir(): String
+
+expect fun readAppFile(name: String): String?
+
+expect fun writeAppFile(
+    name: String,
+    text: String,
+)
+
+/** A text file the user picked. */
+class PickedFile(
+    val name: String,
+    val text: String,
+)
+
+/** Returns a function that opens the file picker; [onPicked] gets null on cancel. Call in composition. */
+@Composable
+expect fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit
+
+/** Tiny key/value preferences in `prefs.json`. */
+object Prefs {
+    private const val FILE = "prefs.json"
+    private var cache: MutableMap<String, String>? = null
+
+    private fun load(): MutableMap<String, String> =
+        cache ?: (
+            runCatching {
+                readAppFile(FILE)?.let { Json.parseToJsonElement(it).jsonObject.mapValues { (_, v) -> v.jsonPrimitive.content } }
+            }.getOrNull()?.toMutableMap() ?: mutableMapOf()
+        ).also { cache = it }
+
+    @kotlin.jvm.Synchronized
+    fun get(key: String): String? = load()[key]
+
+    @kotlin.jvm.Synchronized
+    fun set(
+        key: String,
+        value: String,
+    ) {
+        val map = load()
+        map[key] = value
+        runCatching { writeAppFile(FILE, Json.encodeToString(JsonObject(map.mapValues { JsonPrimitive(it.value) }))) }
+    }
+
+    const val THEME = "theme"
+    const val TEXT_SIZE = "text.size"
+    const val LINE_HEIGHT = "line.height"
+    const val SEEDED = "seeded"
+    const val UPDATE_CHECKED_AT = "update.checkedAt"
+    const val LAST_VERSION = "lastVersion"
+}

@@ -1,0 +1,194 @@
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.sqldelight)
+    alias(libs.plugins.ktlint)
+}
+
+// Without an Android SDK we build desktop only, so the project still runs with just a JDK.
+val androidSdkPresent: Boolean =
+    run {
+        val fromEnv = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
+        val localProps = rootProject.file("local.properties")
+        val fromProps =
+            if (localProps.exists()) {
+                localProps.readLines().firstOrNull { it.startsWith("sdk.dir=") }?.substringAfter("=")
+            } else {
+                null
+            }
+        (fromEnv ?: fromProps)?.let { file(it).isDirectory } ?: false
+    }
+
+if (androidSdkPresent) {
+    apply(
+        plugin =
+            libs.plugins.androidApplication
+                .get()
+                .pluginId,
+    )
+}
+
+kotlin {
+    jvmToolchain(21)
+
+    jvm("desktop")
+
+    if (androidSdkPresent) {
+        androidTarget {
+            compilerOptions { jvmTarget.set(JvmTarget.JVM_21) }
+        }
+    }
+
+    sourceSets {
+        val desktopMain by getting
+
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.material3)
+            implementation(compose.materialIconsExtended)
+            implementation(compose.ui)
+            implementation(compose.components.resources)
+
+            implementation(libs.androidx.lifecycle.viewmodel.compose)
+            implementation(libs.androidx.lifecycle.runtime.compose)
+
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.kotlinx.datetime)
+
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        desktopMain.dependencies {
+            implementation(compose.desktop.currentOs)
+            implementation(libs.kotlinx.coroutines.swing)
+            implementation(libs.sqldelight.sqlite.driver)
+        }
+        val desktopTest by getting
+        desktopTest.dependencies {
+            implementation(libs.sqldelight.sqlite.driver)
+        }
+        if (androidSdkPresent) {
+            androidMain.dependencies {
+                implementation(libs.androidx.activity.compose)
+                implementation(libs.sqldelight.android.driver)
+            }
+        }
+    }
+}
+
+/** Commits on the current branch: the Android version code, so every build is newer than the last. */
+val gitCommitCount: Int =
+    runCatching {
+        providers
+            .exec { commandLine("git", "rev-list", "--count", "HEAD") }
+            .standardOutput.asText
+            .get()
+            .trim()
+            .toInt()
+    }.getOrDefault(1)
+
+if (androidSdkPresent) {
+    extensions.configure<com.android.build.api.dsl.ApplicationExtension>("android") {
+        namespace = "app.fasaha"
+        compileSdk = 37
+        defaultConfig {
+            applicationId = "app.fasaha"
+            minSdk = 26
+            targetSdk = 36
+            versionCode = gitCommitCount
+            versionName = "0.1.$gitCommitCount"
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            manifestPlaceholders["appLabel"] = "Fasaha"
+        }
+        packaging {
+            resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        }
+        // Release key: keystore.properties (gitignored), or the debug key with -Pfasaha.signing=debug
+        // (what scripts/release.sh uses, matching Mnemo's releases).
+        val forceDebugKey = providers.gradleProperty("fasaha.signing").orNull == "debug"
+        val keystoreProps =
+            rootProject.file("keystore.properties").takeIf { it.exists() && !forceDebugKey }?.let { f ->
+                Properties().also { p -> f.inputStream().use { p.load(it) } }
+            }
+        signingConfigs {
+            if (keystoreProps != null) {
+                create("release") {
+                    storeFile = file(keystoreProps.getProperty("storeFile"))
+                    storePassword = keystoreProps.getProperty("storePassword")
+                    keyAlias = keystoreProps.getProperty("keyAlias")
+                    keyPassword = keystoreProps.getProperty("keyPassword")
+                }
+            }
+        }
+        buildTypes {
+            // Its own app next to the real one, with its own database; never offers updates.
+            getByName("debug") {
+                applicationIdSuffix = ".debug"
+                manifestPlaceholders["appLabel"] = "Fasaha (test)"
+            }
+            getByName("release") {
+                isMinifyEnabled = true
+                isShrinkResources = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+                signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            }
+        }
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_21
+            targetCompatibility = JavaVersion.VERSION_21
+        }
+    }
+}
+
+sqldelight {
+    databases {
+        create("FasahaDatabase") {
+            packageName.set("app.fasaha.db")
+            schemaOutputDirectory.set(file("src/commonMain/sqldelight/databases"))
+            verifyMigrations.set(true)
+        }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "app.fasaha.MainKt"
+        javaHome =
+            javaToolchains
+                .launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) }
+                .get()
+                .metadata.installationPath.asFile.absolutePath
+        nativeDistributions {
+            targetFormats(TargetFormat.Deb)
+            packageName = "Fasaha"
+            packageVersion = "0.1.0"
+        }
+    }
+}
+
+ktlint {
+    android.set(false)
+    filter { exclude { it.file.path.contains("/build/") } }
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty(
+        "fasaha.dataDir",
+        layout.buildDirectory
+            .dir("test-data")
+            .get()
+            .asFile.absolutePath,
+    )
+}

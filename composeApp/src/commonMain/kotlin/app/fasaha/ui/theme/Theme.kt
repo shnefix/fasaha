@@ -1,0 +1,258 @@
+package app.fasaha.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import app.fasaha.platform.Prefs
+import fasaha.composeapp.generated.resources.Res
+import fasaha.composeapp.generated.resources.bricolage_700
+import fasaha.composeapp.generated.resources.bricolage_800
+import fasaha.composeapp.generated.resources.dmsans_400
+import fasaha.composeapp.generated.resources.dmsans_500
+import fasaha.composeapp.generated.resources.dmsans_700
+import org.jetbrains.compose.resources.Font
+
+enum class ThemeId(
+    val label: String,
+) {
+    Tidepool("Tidepool"),
+    OledTidepool("OLED Tidepool"),
+    Nocturne("Nocturne"),
+    Grove("Grove"),
+    Marquee("Marquee"),
+}
+
+/** Colour roles from docs/DESIGN.md. Every colour in the app comes from one of these. */
+@Immutable
+data class FasahaColors(
+    val id: ThemeId,
+    val background: Color,
+    val screen: Color,
+    val text: Color,
+    val muted: Color,
+    val lines: Color,
+    val accent: Color,
+    val onAccent: Color,
+    val card1: Color,
+    val card2: Color,
+    val card3: Color,
+    val highlight: Color,
+    val sheet: Color,
+    val onSheet: Color,
+    val success: Color,
+    /** OLED: cards have no fill, only an outline. */
+    val card1Outline: Color? = null,
+    val card2Outline: Color? = null,
+    val sheetOutline: Color? = null,
+    /** Text on Card 1 (the Continue card). */
+    val onCard1: Color = text,
+)
+
+private fun hex(v: Long) = Color(v)
+
+val Tidepool =
+    FasahaColors(
+        ThemeId.Tidepool,
+        hex(0xFF06222B),
+        hex(0xFF0A2E38),
+        hex(0xFFE6F7F7),
+        hex(0xFF8FBCC2),
+        hex(0xFF1D5562),
+        hex(0xFF62E3E0),
+        hex(0xFF06222B),
+        hex(0xFF127A8C),
+        hex(0xFF0F3A46),
+        hex(0xFFFFD166),
+        hex(0xFF62E3E0).copy(alpha = 0.20f),
+        hex(0xFF62E3E0),
+        hex(0xFF06222B),
+        hex(0xFFFFD166),
+    )
+
+val OledTidepool =
+    FasahaColors(
+        ThemeId.OledTidepool,
+        hex(0xFF000000),
+        hex(0xFF000000),
+        hex(0xFFE9E9E9),
+        hex(0xFF8A8A8A),
+        hex(0xFF222222),
+        hex(0xFF62E3E0),
+        hex(0xFF000000),
+        hex(0xFF000000),
+        hex(0xFF0B0B0B),
+        hex(0xFFFFD166),
+        hex(0xFF62E3E0).copy(alpha = 0.18f),
+        hex(0xFF0F0F0F),
+        hex(0xFFE9E9E9),
+        hex(0xFFFFD166),
+        card1Outline = hex(0xFF222222),
+        card2Outline = hex(0xFF1A1A1A),
+        sheetOutline = hex(0xFF2A2A2A),
+    )
+
+val Nocturne =
+    FasahaColors(
+        ThemeId.Nocturne,
+        hex(0xFF0B1424),
+        hex(0xFF11203A),
+        hex(0xFFE9EEF8),
+        hex(0xFF8FA1C2),
+        hex(0xFF2C4166),
+        hex(0xFFF3C96A),
+        hex(0xFF1A1406),
+        hex(0xFF16324A),
+        hex(0xFF18294A),
+        hex(0xFF5FA8E8),
+        hex(0xFFF3C96A).copy(alpha = 0.20f),
+        hex(0xFFF3C96A),
+        hex(0xFF1A1406),
+        hex(0xFF7ED6A6),
+    )
+
+val Grove =
+    FasahaColors(
+        ThemeId.Grove,
+        hex(0xFF0E1D17),
+        hex(0xFF13271F),
+        hex(0xFFEEF4E8),
+        hex(0xFF9DB8A6),
+        hex(0xFF2D4A3D),
+        hex(0xFFD8EC7A),
+        hex(0xFF13271F),
+        hex(0xFFF4A582),
+        hex(0xFF1B3328),
+        hex(0xFFB8B5F0),
+        hex(0xFFD8EC7A).copy(alpha = 0.25f),
+        hex(0xFFEEF4E8),
+        hex(0xFF13271F),
+        hex(0xFF7CC6A4),
+        onCard1 = hex(0xFF13271F),
+    )
+
+val Marquee =
+    FasahaColors(
+        ThemeId.Marquee,
+        hex(0xFF2A0C14),
+        hex(0xFF3A111C),
+        hex(0xFFFBEEE2),
+        hex(0xFFD6A6A6),
+        hex(0xFF6B2A3A),
+        hex(0xFFF2B33D),
+        hex(0xFF2A0C14),
+        hex(0xFFE9A33C),
+        hex(0xFF4A1724),
+        hex(0xFFE0574A),
+        hex(0xFFE0574A).copy(alpha = 0.33f),
+        hex(0xFFFBEEE2),
+        hex(0xFF2A0C14),
+        hex(0xFF4F9A6A),
+        onCard1 = hex(0xFF2A0C14),
+    )
+
+fun colorsFor(id: ThemeId) =
+    when (id) {
+        ThemeId.Tidepool -> Tidepool
+        ThemeId.OledTidepool -> OledTidepool
+        ThemeId.Nocturne -> Nocturne
+        ThemeId.Grove -> Grove
+        ThemeId.Marquee -> Marquee
+    }
+
+/** The three type roles: headings, reading text and interface. */
+@Immutable
+data class FasahaFonts(
+    val heading: FontFamily,
+    val reading: FontFamily,
+    val ui: FontFamily,
+)
+
+/** Reader settings kept in prefs. */
+class ThemeState(
+    id: ThemeId,
+    textSize: Float,
+    lineHeight: Float,
+) {
+    var id by mutableStateOf(id)
+    var textSize by mutableStateOf(textSize)
+    var lineHeight by mutableStateOf(lineHeight)
+
+    fun setTheme(t: ThemeId) {
+        id = t
+        Prefs.set(Prefs.THEME, t.name)
+    }
+
+    fun setText(
+        size: Float,
+        height: Float,
+    ) {
+        textSize = size
+        lineHeight = height
+        Prefs.set(Prefs.TEXT_SIZE, size.toString())
+        Prefs.set(Prefs.LINE_HEIGHT, height.toString())
+    }
+
+    companion object {
+        fun fromPrefs() =
+            ThemeState(
+                Prefs.get(Prefs.THEME)?.let { n -> ThemeId.entries.firstOrNull { it.name == n } } ?: ThemeId.Tidepool,
+                Prefs.get(Prefs.TEXT_SIZE)?.toFloatOrNull() ?: 17f,
+                Prefs.get(Prefs.LINE_HEIGHT)?.toFloatOrNull() ?: 1.65f,
+            )
+    }
+}
+
+val LocalColors = staticCompositionLocalOf { Tidepool }
+val LocalFonts = staticCompositionLocalOf { FasahaFonts(FontFamily.Default, FontFamily.Serif, FontFamily.Default) }
+val LocalThemeState = staticCompositionLocalOf<ThemeState> { error("no theme") }
+
+@Composable
+fun FasahaTheme(
+    state: ThemeState,
+    content: @Composable () -> Unit,
+) {
+    val c = colorsFor(state.id)
+    val fonts =
+        FasahaFonts(
+            heading = FontFamily(Font(Res.font.bricolage_700, FontWeight.Bold), Font(Res.font.bricolage_800, FontWeight.ExtraBold)),
+            // The serif reading fonts (Merriweather, Literata, Lora, Source Serif 4) are not bundled yet.
+            reading = FontFamily.Serif,
+            ui =
+                FontFamily(
+                    Font(Res.font.dmsans_400, FontWeight.Normal),
+                    Font(Res.font.dmsans_500, FontWeight.Medium),
+                    Font(Res.font.dmsans_700, FontWeight.Bold),
+                ),
+        )
+    val scheme =
+        darkColorScheme(
+            primary = c.accent,
+            onPrimary = c.onAccent,
+            background = c.background,
+            onBackground = c.text,
+            surface = c.screen,
+            onSurface = c.text,
+            surfaceVariant = c.card2,
+            onSurfaceVariant = c.muted,
+            surfaceContainer = c.card2,
+            surfaceContainerHigh = c.card2,
+            surfaceContainerHighest = c.card2,
+            surfaceContainerLow = c.screen,
+            outline = c.lines,
+            outlineVariant = c.lines,
+            secondary = c.card3,
+            error = Color(0xFFFF8A80),
+        )
+    CompositionLocalProvider(LocalColors provides c, LocalFonts provides fonts, LocalThemeState provides state) {
+        MaterialTheme(colorScheme = scheme, content = content)
+    }
+}

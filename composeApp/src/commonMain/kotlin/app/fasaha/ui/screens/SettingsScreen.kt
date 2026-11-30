@@ -1,0 +1,158 @@
+package app.fasaha.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import app.fasaha.Nav
+import app.fasaha.data.Repository
+import app.fasaha.data.TOPIC_COLORS
+import app.fasaha.db.Topic
+import app.fasaha.platform.Updater
+import app.fasaha.ui.AccentButton
+import app.fasaha.ui.ColorTile
+import app.fasaha.ui.FCard
+import app.fasaha.ui.Pill
+import app.fasaha.ui.TopBar
+import app.fasaha.ui.theme.LocalColors
+import app.fasaha.ui.theme.ThemeState
+import app.fasaha.ui.uiStyle
+import kotlinx.coroutines.launch
+
+@Composable
+fun SettingsScreen(
+    repo: Repository,
+    nav: Nav,
+    theme: ThemeState,
+) {
+    val c = LocalColors.current
+    val scope = rememberCoroutineScope()
+    val topics by repo.topics().collectAsState(emptyList())
+    var editing by remember { mutableStateOf<Topic?>(null) }
+    var deleting by remember { mutableStateOf<Topic?>(null) }
+    var updateStatus by remember { mutableStateOf<String?>(null) }
+
+    Column(Modifier.fillMaxSize()) {
+        TopBar("Settings", onBack = { nav.back() })
+        LazyColumn(
+            Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.CenterHorizontally),
+            contentPadding = PaddingValues(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item { Section("Theme") }
+            item { ThemePicker(theme) }
+            item { Section("Topics") }
+            items(topics, key = { it.id }) { t ->
+                FCard(Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(start = 14.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        ColorTile(Color(t.color), 28.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Text(t.name, style = uiStyle(15), modifier = Modifier.weight(1f))
+                        IconButton(onClick = { editing = t }) { Icon(Icons.Rounded.Edit, "Rename ${t.name}", tint = c.muted) }
+                        IconButton(onClick = { deleting = t }) { Icon(Icons.Rounded.Delete, "Delete ${t.name}", tint = c.muted) }
+                    }
+                }
+            }
+            item { Section("Updates") }
+            item {
+                Text("Version ${Updater.currentVersionName()}", style = uiStyle(14, color = c.muted))
+                Spacer(Modifier.height(8.dp))
+                if (Updater.supported) {
+                    AccentButton("Check for updates") {
+                        updateStatus = "Checking…"
+                        scope.launch {
+                            val u = Updater.check()
+                            nav.update = u
+                            updateStatus = if (u == null) "You have the latest version." else "${u.versionName} is ready."
+                        }
+                    }
+                    nav.update?.let { u ->
+                        Spacer(Modifier.height(8.dp))
+                        AccentButton("Install ${u.versionName}") {
+                            scope.launch { Updater.install(u).onFailure { updateStatus = it.message } }
+                        }
+                    }
+                } else {
+                    Text("Updates are offered only in the installed phone app.", style = uiStyle(14, color = c.muted))
+                }
+                updateStatus?.let { Text(it, style = uiStyle(14, color = c.text), modifier = Modifier.padding(top = 8.dp)) }
+            }
+        }
+    }
+
+    editing?.let { t ->
+        var name by remember(t.id) { mutableStateOf(t.name) }
+        var color by remember(t.id) { mutableStateOf(t.color) }
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text("Edit topic") },
+            text = {
+                Column {
+                    OutlinedTextField(name, { name = it }, singleLine = true, colors = fieldColors())
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        TOPIC_COLORS.forEach { col ->
+                            Pill(if (col == color) "●" else " ", selected = col == color, dot = Color(col)) { color = col }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = name.isNotBlank(), onClick = {
+                    scope.launch { repo.updateTopic(t.id, name, color) }
+                    editing = null
+                }) { Text("Save") }
+            },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text("Cancel") } },
+        )
+    }
+    deleting?.let { t ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text("Delete “${t.name}”?") },
+            text = { Text("Every script in this topic, with its highlights, is deleted too. This can't be undone.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch { repo.deleteTopic(t.id) }
+                    deleting = null
+                }) { Text("Delete") }
+            },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun Section(title: String) {
+    Text(title, style = uiStyle(13, FontWeight.Bold, LocalColors.current.muted), modifier = Modifier.padding(top = 12.dp))
+}
