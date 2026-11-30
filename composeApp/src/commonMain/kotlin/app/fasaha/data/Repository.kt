@@ -109,6 +109,11 @@ class Repository(
             if (all.isEmpty()) null else all.sortedBy { it.id }[(day % all.size).toInt()]
         }
 
+    suspend fun moveScript(
+        id: Long,
+        topicId: Long,
+    ) = withContext(io) { q.moveScript(topicId, nowMillis(), id) }
+
     suspend fun deleteScript(id: Long) = withContext(io) { q.deleteScript(id) }
 
     suspend fun savePosition(
@@ -135,7 +140,7 @@ class Repository(
     suspend fun seedIfNeeded() =
         withContext(io) {
             val seeded = Prefs.get(Prefs.SEEDED)?.toIntOrNull() ?: 0
-            if (seeded >= 2) return@withContext
+            if (seeded >= 3) return@withContext
             if (seeded == 0) {
                 val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
                 val split = Splitter.split(SeedScript.TEXT)
@@ -149,7 +154,9 @@ class Repository(
                     .executeAsList()
                     .map { it.title }
                     .toSet()
-            for (s in MoreScripts.all) {
+            // Each update adds only its own batch, so a story you deleted never comes back.
+            val batch = (if (seeded < 2) MoreScripts.all else emptyList()) + Stories1.all + Stories2.all
+            for (s in batch) {
                 if (s.title in titles) continue
                 val topicId =
                     q
@@ -160,7 +167,7 @@ class Repository(
                         ?: addTopic(s.topic)
                 addScript(topicId, s.title, "paste", s.text, Splitter.split(s.text).chapters)
             }
-            Prefs.set(Prefs.SEEDED, "2")
+            Prefs.set(Prefs.SEEDED, "3")
         }
 }
 

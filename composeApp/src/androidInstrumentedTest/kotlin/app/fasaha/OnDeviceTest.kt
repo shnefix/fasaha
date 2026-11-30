@@ -47,9 +47,10 @@ class OnDeviceTest {
     @Test
     fun libraryOpensTheReaderAndSearchFindsText() {
         waitFor(hasText("Fasaha"))
-        waitFor(hasText(SeedScript.TITLE))
-        // Search: the text of every chapter.
-        rule.onNodeWithText("Search scripts, highlights, words").performClick()
+        // Search lives on the Manage page now, to keep the home page plain.
+        rule.onNode(hasContentDescription("Manage stories")).performClick()
+        waitFor(hasText("Home page order"))
+        rule.onNode(hasContentDescription("Search")).performClick()
         waitFor(hasSetTextAction())
         rule.onNode(hasSetTextAction()).performTextInput("AlphaGo")
         waitFor(hasText("In the text"))

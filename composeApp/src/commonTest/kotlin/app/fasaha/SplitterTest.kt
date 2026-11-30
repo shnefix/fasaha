@@ -121,4 +121,16 @@ class SentencesTest {
             assertTrue(r.chapters.none { it.body.contains("[NARRATOR") }, s.title)
         }
     }
+
+    @Test
+    fun storiesSplitIntoThreeChapters() {
+        val stories = app.fasaha.data.Stories1.all + app.fasaha.data.Stories2.all
+        assertTrue(stories.size >= 20)
+        assertEquals(stories.size, stories.map { it.title }.toSet().size)
+        for (s in stories) {
+            val r = Splitter.split(s.text)
+            assertEquals(3, r.chapters.size, s.title)
+            assertTrue(r.chapters.none { it.body.contains("[NARRATOR") }, s.title)
+        }
+    }
 }

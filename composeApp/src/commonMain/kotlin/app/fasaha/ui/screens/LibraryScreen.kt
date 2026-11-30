@@ -1,43 +1,29 @@
 package app.fasaha.ui.screens
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,13 +32,13 @@ import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
 import app.fasaha.db.AllScripts
+import app.fasaha.platform.Prefs
 import app.fasaha.platform.Updater
 import app.fasaha.ui.AccentButton
 import app.fasaha.ui.CardShape
-import app.fasaha.ui.ColorTile
 import app.fasaha.ui.FCard
-import app.fasaha.ui.Pill
 import app.fasaha.ui.ProgressLine
+import app.fasaha.ui.RoundIconButton
 import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.Illustration
@@ -61,7 +47,7 @@ import app.fasaha.ui.theme.ThemeId
 import app.fasaha.ui.uiStyle
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class)
+/** The home page: kept as plain as possible. Organising happens on the Manage page. */
 @Composable
 fun LibraryScreen(
     repo: Repository,
@@ -69,15 +55,12 @@ fun LibraryScreen(
 ) {
     val c = LocalColors.current
     val scope = rememberCoroutineScope()
-    val topics by repo.topics().collectAsState(emptyList())
-    val scripts by repo.scripts().collectAsState(null)
-    var filter by remember { mutableStateOf<Long?>(null) }
-    var addingTopic by remember { mutableStateOf(false) }
-    var deleting by remember { mutableStateOf<AllScripts?>(null) }
+    val all by repo.scripts().collectAsState(null)
+    val scripts = all?.let { homeOrder(it) }
 
     val cont = scripts.orEmpty().firstOrNull { it.opened_at != null } ?: scripts.orEmpty().firstOrNull()
-    // The script on the Continue card isn't listed again below it.
-    val shown = scripts.orEmpty().filter { (filter == null && it.id != cont?.id) || (filter != null && it.topic_id == filter) }
+    // The story on the Continue card isn't listed again below it.
+    val shown = scripts.orEmpty().filter { it.id != cont?.id }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -88,107 +71,54 @@ fun LibraryScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                ScreenHeader("Fasaha")
+                ScreenHeader("Fasaha") {
+                    RoundIconButton(Icons.Rounded.Tune, "Manage stories", filled = false) { nav.go(Screen.Manage) }
+                }
             }
-            item { SearchBar { nav.go(Screen.Search) } }
             nav.update?.let { u ->
                 item { UpdateCard(u.versionName, u.notes) { scope.launch { Updater.install(u) } } }
             }
-            item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item { Pill("All", selected = filter == null) { filter = null } }
-                    items(topics, key = { it.id }) { t ->
-                        Pill(t.name, selected = filter == t.id, dot = Color(t.color)) { filter = if (filter == t.id) null else t.id }
-                    }
-                    item { Pill("+ Topic") { addingTopic = true } }
-                }
-            }
-            if (cont != null && filter == null) {
+            if (cont != null) {
                 item { ContinueCard(cont) { nav.go(Screen.Reader(cont.id)) } }
             }
-            if (scripts != null && shown.isEmpty() && (filter != null || cont == null)) {
+            if (scripts != null && cont == null) {
                 item {
-                    if (filter == null) {
-                        app.fasaha.ui.EmptyState(
-                            androidx.compose.material.icons.Icons.Rounded.AutoStories,
-                            "Your library is empty",
-                            "Paste a script, import a file, or let the AI write one.",
-                            action = "Add a script",
-                        ) { nav.go(Screen.Add) }
-                    } else {
-                        app.fasaha.ui.EmptyState(
-                            androidx.compose.material.icons.Icons.Rounded.AutoStories,
-                            "No scripts in this topic",
-                            "Add one in Settings, or pick another topic.",
-                        )
-                    }
+                    app.fasaha.ui.EmptyState(
+                        Icons.Rounded.AutoStories,
+                        "No stories here",
+                        "Add a story, or change what the home page shows.",
+                        action = "Manage stories",
+                    ) { nav.go(Screen.Manage) }
                 }
             }
             items(shown, key = { it.id }) { s ->
-                FCard(
-                    Modifier.fillMaxWidth().combinedClickable(onLongClick = { deleting = s }, onClick = { nav.go(Screen.Reader(s.id)) }),
-                ) {
-                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ColorTile(Color(s.topic_color), letter = s.title.take(1))
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(s.title, style = uiStyle(15, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                listOfNotNull(s.topic_name, "${s.chapters} chapters").joinToString(" · "),
-                                style = uiStyle(13, color = c.muted),
-                                maxLines = 1,
-                            )
-                            if (s.opened_at != null && s.chapters > 0) {
-                                Spacer(Modifier.height(8.dp))
-                                ProgressLine((s.last_chapter + 1f) / s.chapters, c.lines, c.accent, Modifier.fillMaxWidth())
-                            }
-                        }
-                        s.level?.let {
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                it,
-                                style = uiStyle(12, FontWeight.Bold, c.muted),
-                                modifier =
-                                    Modifier
-                                        .border(1.dp, c.lines, CircleShape)
-                                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                            )
+                FCard(Modifier.fillMaxWidth(), onClick = { nav.go(Screen.Reader(s.id)) }) {
+                    Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
+                        Text(s.title, style = uiStyle(16, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            if (s.opened_at == null) "${s.chapters} chapters" else "Chapter ${s.last_chapter + 1} of ${s.chapters}",
+                            style = uiStyle(13, color = c.muted),
+                        )
+                        if (s.opened_at != null && s.chapters > 0) {
+                            Spacer(Modifier.height(8.dp))
+                            ProgressLine((s.last_chapter + 1f) / s.chapters, c.lines, c.accent, Modifier.fillMaxWidth())
                         }
                     }
                 }
             }
         }
     }
+}
 
-    if (addingTopic) {
-        var name by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { addingTopic = false },
-            title = { Text("New topic") },
-            text = { OutlinedTextField(name, { name = it }, singleLine = true, placeholder = { Text("Space, Business…") }) },
-            confirmButton = {
-                TextButton(enabled = name.isNotBlank(), onClick = {
-                    scope.launch { repo.addTopic(name) }
-                    addingTopic = false
-                }) { Text("Add") }
-            },
-            dismissButton = { TextButton(onClick = { addingTopic = false }) { Text("Cancel") } },
-        )
-    }
-    deleting?.let { s ->
-        AlertDialog(
-            onDismissRequest = { deleting = null },
-            title = { Text("Delete “${s.title}”?") },
-            text = { Text("Its chapters and highlights are deleted too. This can't be undone.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    scope.launch { repo.deleteScript(s.id) }
-                    deleting = null
-                }) { Text("Delete") }
-            },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } },
-        )
+/** The stories the home page shows, in the order chosen on the Manage page. */
+internal fun homeOrder(all: List<AllScripts>): List<AllScripts> {
+    val topic = Prefs.get(Prefs.HOME_TOPIC)?.toLongOrNull()
+    val list = if (topic == null) all else all.filter { it.topic_id == topic }
+    return when (Prefs.get(Prefs.HOME_ORDER)) {
+        "az" -> list.sortedBy { it.title.lowercase() }
+        "topic" -> list.sortedWith(compareBy<AllScripts> { it.topic_name.lowercase() }.thenBy { it.title.lowercase() })
+        else -> list
     }
 }
 
@@ -253,30 +183,5 @@ private fun UpdateCard(
             Spacer(Modifier.height(10.dp))
             AccentButton("Update", onClick = onUpdate)
         }
-    }
-}
-
-/** A quiet search bar that opens the Search screen. */
-@Composable
-private fun SearchBar(onClick: () -> Unit) {
-    val c = LocalColors.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(44.dp)
-            .clip(CircleShape)
-            .border(1.dp, c.lines, CircleShape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        androidx.compose.material3.Icon(
-            androidx.compose.material.icons.Icons.Rounded.Search,
-            null,
-            tint = c.muted,
-            modifier = Modifier.size(20.dp),
-        )
-        Spacer(Modifier.width(10.dp))
-        Text("Search scripts, highlights, words", style = uiStyle(14, color = c.muted))
     }
 }

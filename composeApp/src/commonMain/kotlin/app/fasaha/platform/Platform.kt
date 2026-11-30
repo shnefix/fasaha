@@ -66,6 +66,12 @@ object Prefs {
     const val TEXT_SIZE = "text.size"
     const val LINE_HEIGHT = "line.height"
     const val SEEDED = "seeded"
+
+    /** How the home page lists stories: "recent", "az" or "topic". */
+    const val HOME_ORDER = "home.order"
+
+    /** Show only this topic's stories on the home page (a topic id), or every story when unset. */
+    const val HOME_TOPIC = "home.topic"
     const val UPDATE_CHECKED_AT = "update.checkedAt"
     const val LAST_VERSION = "lastVersion"
     const val SUMMARIES = "summaries"

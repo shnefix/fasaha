@@ -169,6 +169,9 @@ SELECT last_insert_rowid();
 savePosition:
 UPDATE script SET last_chapter = ?, last_paragraph = ?, opened_at = ? WHERE id = ?;
 
+moveScript:
+UPDATE script SET topic_id = ?, updated_at = ? WHERE id = ?;
+
 deleteScript:
 DELETE FROM script WHERE id = ?;
 

@@ -40,6 +40,7 @@ import app.fasaha.ui.BottomNav
 import app.fasaha.ui.screens.AddScriptScreen
 import app.fasaha.ui.screens.HighlightsScreen
 import app.fasaha.ui.screens.LibraryScreen
+import app.fasaha.ui.screens.ManageScreen
 import app.fasaha.ui.screens.ReaderScreen
 import app.fasaha.ui.screens.SearchScreen
 import app.fasaha.ui.screens.SettingsScreen
@@ -66,6 +67,8 @@ sealed interface Screen {
     data object Stats : Screen
 
     data object Search : Screen
+
+    data object Manage : Screen
 
     data class Reader(
         val scriptId: Long,
@@ -169,6 +172,7 @@ fun App(
                         Screen.Add -> AddScriptScreen(repo, nav)
                         Screen.Stats -> StatsScreen(repo, nav)
                         Screen.Search -> SearchScreen(repo, nav)
+                        Screen.Manage -> ManageScreen(repo, nav)
                         is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter, s.paragraph)
                     }
                 }
