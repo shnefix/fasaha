@@ -91,6 +91,9 @@ database" needs one of these 2 options:
   signed with your keystore (the same `keystore.properties`) can write to it. Fasaha inserts
   each word into it, and Mnemo turns it into a card in its own database, so the card lands
   straight in Mnemo's database. This needs a small change in Mnemo.
+  Built in phase 3 as `InboxProvider` in Mnemo, reached with `ContentResolver.call` on
+  `content://<mnemo appId>.inbox` (methods `add`, `status`, `renameTopic`). The permission is
+  `<mnemo appId>.permission.INBOX`, so the release and test builds of Mnemo can sit side by side.
 - ~~**Option B: build Fasaha inside Mnemo**~~ (not chosen) as a new "Read" tab. Then it's truly one database,
   but it's no longer a separate app.
 
@@ -148,7 +151,7 @@ that comes back from Mnemo.
   minus words already sent to Mnemo, recomputed when those lists change.
 - **Offline:** all reading data is local. AI requests made offline go into a small queue
   and are retried once the phone is online (WorkManager with a network constraint).
-- **Learned count:** the Mnemo inbox gets a read-only `status` path that returns each sent
+- **Learned count:** the Mnemo inbox gets a read-only `status` call that returns each sent
   note's state (new, learning or mature), using `mnemo_note_id`.
 
 ## In-app updates
@@ -180,6 +183,9 @@ The same method as Mnemo (`Ankii/composeApp/src/*/platform/Updater*.kt`), copied
 - The widgets read from the same database. They're refreshed when reading progress, the
   streak or the library changes, and the listening widget is refreshed from the
   `MediaSession`.
+- **Theme sync:** widgets read the same theme tokens as the app (one shared `FasahaTheme`
+  object, never their own colours). Changing the theme calls `updateAll()` on every widget, so
+  they redraw at once. After an app update, `ACTION_MY_PACKAGE_REPLACED` redraws them too.
 - Buttons use Glance actions: open the reader at a script, or send play/pause/−10s to the
   media service.
 

@@ -58,7 +58,11 @@ class Repository(
         id: Long,
         name: String,
         color: Long,
-    ) = withContext(io) { q.updateTopic(name.trim(), color, id) }
+    ) = withContext(io) {
+        val old = q.topicName(id).executeAsOneOrNull()
+        q.updateTopic(name.trim(), color, id)
+        if (old != null) words.renameTopicInMnemo(old, name.trim())
+    }
 
     suspend fun deleteTopic(id: Long) = withContext(io) { q.deleteTopic(id) }
 

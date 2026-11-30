@@ -258,3 +258,21 @@ chaptersContaining:
 SELECT c.id, c.idx, c.title, c.body, s.id AS script_id, s.title AS script_title
 FROM chapter c JOIN script s ON s.id = c.script_id
 WHERE c.body LIKE '%' || ? || '%';
+
+-- Phase 3: Mnemo
+savedWordForMnemo:
+SELECT w.*, t.name AS topic_name, e.meaning, e.example, e.ipa
+FROM saved_word w
+LEFT JOIN script s ON s.id = w.script_id
+LEFT JOIN topic t ON t.id = s.topic_id
+LEFT JOIN word_entry e ON e.lemma = w.lemma
+WHERE w.lemma = ?;
+
+notInMnemo:
+SELECT lemma FROM saved_word WHERE mnemo_note_id IS NULL ORDER BY saved_at;
+
+setMnemoNote:
+UPDATE saved_word SET mnemo_note_id = ? WHERE lemma = ?;
+
+topicName:
+SELECT name FROM topic WHERE id = ?;

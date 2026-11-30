@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -48,6 +50,9 @@ fun WordsScreen(
     val saved by repo.words.saved().collectAsState(emptyList())
     val known by repo.words.known().collectAsState(emptyList())
     var tab by remember { mutableStateOf(0) }
+    var sending by remember { mutableStateOf(false) }
+    var sendMsg by remember { mutableStateOf<String?>(null) }
+    val waiting = saved.count { it.mnemo_note_id == null }
     val shown = saved.filter { tab == 0 || (tab == 1 && it.kind == "word") || (tab == 2 && it.kind == "phrase") }
 
     Box(Modifier.fillMaxSize()) {
@@ -64,6 +69,34 @@ fun WordsScreen(
                     Pill("Phrases", tab == 2) { tab = 2 }
                 }
             }
+            if (waiting > 0) {
+                item {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "$waiting not in Mnemo yet",
+                            style = uiStyle(14, color = c.muted),
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (sending) {
+                            CircularProgressIndicator(Modifier.size(20.dp), color = c.accent, strokeWidth = 2.dp)
+                        } else {
+                            Pill("Send all to Mnemo", true) {
+                                scope.launch {
+                                    sending = true
+                                    val (n, err) = repo.words.sendAllToMnemo()
+                                    sendMsg =
+                                        buildString {
+                                            append("Sent $n ${if (n == 1) "word" else "words"} to Mnemo.")
+                                            if (err != null) append(" Some didn't go: $err")
+                                        }
+                                    sending = false
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            sendMsg?.let { m -> item { Text(m, style = uiStyle(13, color = c.muted)) } }
             if (shown.isEmpty()) {
                 item {
                     Text(

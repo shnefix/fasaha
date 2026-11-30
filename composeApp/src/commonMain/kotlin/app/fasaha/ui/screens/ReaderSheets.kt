@@ -130,8 +130,11 @@ internal fun WordSheet(
 ) {
     val words = repo.words
     val scope = rememberCoroutineScope()
-    val savedList by words.savedLemmas().collectAsState(emptyList())
-    val isSaved = req.lemma in savedList
+    val savedList by words.saved().collectAsState(emptyList())
+    val savedRow = savedList.firstOrNull { it.lemma == req.lemma }
+    val isSaved = savedRow != null
+    var mnemoMsg by remember { mutableStateOf<String?>(null) }
+    var sending by remember { mutableStateOf(false) }
     var entry by remember { mutableStateOf<Word_entry?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var more by remember { mutableStateOf(false) }
@@ -246,7 +249,35 @@ internal fun WordSheet(
                 }
             }
         }
-        Text("Saved words go to Mnemo once the Mnemo link is built (phase 3).", style = uiStyle(12, color = ink.copy(alpha = 0.6f)))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.weight(1f))
+            when {
+                savedRow?.mnemo_note_id != null -> SheetButton("Added to Mnemo ✓", ink) {}
+                sending -> CircularProgressIndicator(color = ink, modifier = Modifier.padding(8.dp).height(18.dp))
+                else ->
+                    SheetButton("Add to Mnemo", ink, bold = true) {
+                        scope.launch {
+                            sending = true
+                            mnemoMsg = null
+                            runCatching {
+                                if (!isSaved) {
+                                    val level =
+                                        when {
+                                            req.hard == null || req.hard.marked_by == "me" -> "mine"
+                                            else -> chapter.level?.lowercase() ?: "b2"
+                                        }
+                                    words.save(req.lemma, req.surface, req.kind, req.sentence, scriptId, chapter.id, level)
+                                    if (req.hard == null) words.mark(chapter.id, chapter.body, req.surface, req.kind)
+                                }
+                                words.sendToMnemo(req.lemma)
+                            }.onSuccess { dup -> if (dup) mnemoMsg = "It was already in Mnemo, so no second card was made." }
+                                .onFailure { mnemoMsg = it.message ?: "Couldn't reach Mnemo." }
+                            sending = false
+                        }
+                    }
+            }
+        }
+        mnemoMsg?.let { Text(it, style = uiStyle(12, color = ink.copy(alpha = 0.7f))) }
     }
 }
 

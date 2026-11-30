@@ -15,8 +15,11 @@ import app.fasaha.db.SavedWords
 import app.fasaha.db.Sentence_note
 import app.fasaha.db.Word_entry
 import app.fasaha.domain.Sentences
+import app.fasaha.platform.MnemoCard
+import app.fasaha.platform.MnemoLink
 import app.fasaha.platform.Prefs
 import app.fasaha.platform.Secrets
+import app.fasaha.platform.mnemoLink
 import app.fasaha.platform.nowMillis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -42,6 +45,7 @@ data class Sighting(
  */
 class Words(
     private val q: FasahaQueries,
+    private val mnemo: MnemoLink = mnemoLink(),
     private val aiFactory: (String) -> AiTasks = { AiTasks(createAi(it)) },
 ) {
     private val io = Dispatchers.IO
@@ -252,6 +256,65 @@ class Words(
     ) = withContext(io) { q.saveWord(lemma, surface, kind, sentence, scriptId, chapterId, level, nowMillis()) }
 
     suspend fun unsave(lemma: String) = withContext(io) { q.unsaveWord(lemma) }
+
+    // ---- Mnemo ----
+
+    fun mnemoAvailable(): Boolean = runCatching { mnemo.available() }.getOrDefault(false)
+
+    /**
+     * Sends a saved word to Mnemo as a vocab card (fetching its explanation first if needed).
+     * Returns true when Mnemo already had it. Throws when Mnemo or the AI can't be reached.
+     */
+    suspend fun sendToMnemo(lemma: String): Boolean =
+        withContext(io) {
+            var w = q.savedWordForMnemo(lemma).executeAsOneOrNull() ?: error("“$lemma” isn't saved.")
+            if (w.meaning == null) {
+                explain(w.lemma, w.surface, w.sentence)
+                w = q.savedWordForMnemo(lemma).executeAsOne()
+            }
+            val i = w.sentence.indexOf(w.surface, ignoreCase = true)
+            val bold =
+                if (i < 0) {
+                    w.sentence
+                } else {
+                    w.sentence.substring(0, i) + "**" + w.sentence.substring(i, i + w.surface.length) + "**" +
+                        w.sentence.substring(i + w.surface.length)
+                }
+            val added =
+                mnemo.add(
+                    MnemoCard(
+                        word = if (w.kind == "phrase") w.surface else w.lemma,
+                        lemma = w.lemma,
+                        meaning = w.meaning.orEmpty(),
+                        ipa = w.ipa.orEmpty().let { if (it.isBlank()) "" else "/$it/" },
+                        example = w.example.orEmpty(),
+                        sentence = bold,
+                        topic = w.topic_name.orEmpty(),
+                        level = w.level,
+                    ),
+                )
+            q.setMnemoNote(added.noteId, lemma)
+            added.duplicate
+        }
+
+    /** Sends every saved word not in Mnemo yet. Returns how many went, and the first error. */
+    suspend fun sendAllToMnemo(): Pair<Int, String?> =
+        withContext(io) {
+            var sent = 0
+            var firstError: String? = null
+            for (lemma in q.notInMnemo().executeAsList()) {
+                runCatching { sendToMnemo(lemma) }
+                    .onSuccess { sent++ }
+                    .onFailure { if (firstError == null) firstError = it.message ?: "Couldn't send “$lemma”." }
+            }
+            sent to firstError
+        }
+
+    /** Keeps the topic's sub-deck in Mnemo in step with a renamed topic. */
+    suspend fun renameTopicInMnemo(
+        from: String,
+        to: String,
+    ) = withContext(io) { if (from != to) runCatching { mnemo.renameTopic(from, to) } }
 
     // ---- Sentences ----
 
