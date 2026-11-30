@@ -43,10 +43,19 @@ class Repository(
     val learn = Learn(q)
 
     /** Listen (phase 5): one player for the whole app, shared with the Android media service. */
-    val listener by lazy {
-        app.fasaha.listen.Listener(this, app.fasaha.listen.speechEngine()).also { l ->
-            l.onActive = { app.fasaha.listen.listenActive(it) }
+    private val listenerLazy =
+        lazy {
+            app.fasaha.listen.Listener(this, app.fasaha.listen.speechEngine()).also { l ->
+                l.onActive = { app.fasaha.listen.listenActive(it) }
+            }
         }
+    val listener: app.fasaha.listen.Listener by listenerLazy
+
+    /** After a delete: stops Listen if the story it was reading is gone. */
+    private fun stopListenIfGone() {
+        if (!listenerLazy.isInitialized()) return
+        val st = listener.state.value
+        if (st.active && q.scriptById(st.scriptId).executeAsOneOrNull() == null) listener.closeLater()
     }
 
     suspend fun search(query: String): SearchResults = withContext(io) { q.search(query) }
@@ -82,7 +91,11 @@ class Repository(
         if (old != null) words.renameTopicInMnemo(old, name.trim())
     }
 
-    suspend fun deleteTopic(id: Long) = withContext(io) { q.deleteTopic(id) }
+    suspend fun deleteTopic(id: Long) =
+        withContext(io) {
+            q.deleteTopic(id)
+            stopListenIfGone()
+        }
 
     /** Saves a script with its chapters; returns the new script id. */
     suspend fun addScript(
@@ -114,7 +127,11 @@ class Repository(
         topicId: Long,
     ) = withContext(io) { q.moveScript(topicId, nowMillis(), id) }
 
-    suspend fun deleteScript(id: Long) = withContext(io) { q.deleteScript(id) }
+    suspend fun deleteScript(id: Long) =
+        withContext(io) {
+            q.deleteScript(id)
+            stopListenIfGone()
+        }
 
     suspend fun savePosition(
         scriptId: Long,
@@ -140,7 +157,7 @@ class Repository(
     suspend fun seedIfNeeded() =
         withContext(io) {
             val seeded = Prefs.get(Prefs.SEEDED)?.toIntOrNull() ?: 0
-            if (seeded >= 4) return@withContext
+            if (seeded >= 5) return@withContext
             if (seeded == 0) {
                 val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
                 val split = Splitter.split(SeedScript.TEXT)
@@ -158,7 +175,8 @@ class Repository(
             val batch =
                 (if (seeded < 2) MoreScripts.all else emptyList()) +
                     (if (seeded < 3) Stories1.all + Stories2.all else emptyList()) +
-                    Stories3.all
+                    (if (seeded < 4) Stories3.all else emptyList()) +
+                    Stories4.all
             for (s in batch) {
                 if (s.title in titles) continue
                 val topicId =
@@ -170,7 +188,7 @@ class Repository(
                         ?: addTopic(s.topic)
                 addScript(topicId, s.title, "paste", s.text, Splitter.split(s.text).chapters)
             }
-            Prefs.set(Prefs.SEEDED, "4")
+            Prefs.set(Prefs.SEEDED, "5")
         }
 }
 

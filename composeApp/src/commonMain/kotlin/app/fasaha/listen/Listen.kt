@@ -26,6 +26,7 @@ interface SpeechEngine {
     fun stop()
 
     /** The narrator voices you can pick from (none where the platform has no voices). */
+
     fun voices(onReady: (List<NarratorVoice>) -> Unit) = onReady(emptyList())
 
     /** Uses the voice named [name] from now on, or the system default when null. */
@@ -156,6 +157,11 @@ class Listener(
         pause()
         sleepJob?.cancel()
         _state.value = _state.value.copy(active = false, sleep = SleepTimer.Off, range = IntRange.EMPTY)
+    }
+
+    /** [close] from any thread (used when the story being read is deleted). */
+    fun closeLater() {
+        scope.launch { close() }
     }
 
     fun voices(onReady: (List<NarratorVoice>) -> Unit) = engine.voices(onReady)

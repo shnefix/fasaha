@@ -124,7 +124,8 @@ class SentencesTest {
 
     @Test
     fun storiesSplitIntoThreeChapters() {
-        val stories = app.fasaha.data.Stories1.all + app.fasaha.data.Stories2.all + app.fasaha.data.Stories3.all
+        val stories =
+            app.fasaha.data.Stories1.all + app.fasaha.data.Stories2.all + app.fasaha.data.Stories3.all + app.fasaha.data.Stories4.all
         assertTrue(stories.size >= 20)
         assertEquals(stories.size, stories.map { it.title }.toSet().size)
         for (s in stories) {

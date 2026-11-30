@@ -81,6 +81,16 @@ class ListenService : Service() {
                         override fun onSkipToPrevious() = listener.previous()
 
                         override fun onRewind() = listener.back10()
+
+                        override fun onCustomAction(
+                            action: String?,
+                            extras: android.os.Bundle?,
+                        ) {
+                            when (action) {
+                                ACTION_BACK -> listener.back10()
+                                ACTION_SLEEP -> cycleSleep()
+                            }
+                        }
                     },
                 )
                 isActive = true
@@ -119,23 +129,48 @@ class ListenService : Service() {
             ACTION_PREV -> listener.previous()
             ACTION_BACK -> listener.back10()
             ACTION_CLOSE -> listener.close()
-            ACTION_SLEEP ->
-                listener.sleep(
-                    when (val s = listener.state.value.sleep) {
-                        SleepTimer.Off -> 10
-                        is SleepTimer.Until -> {
-                            val left = ((s.atMillis - System.currentTimeMillis()) / 60_000L).toInt()
-                            when {
-                                left < 10 -> 20
-                                left < 20 -> 30
-                                else -> -1
-                            }
-                        }
-                        SleepTimer.EndOfChapter -> 0
-                    },
-                )
+            ACTION_SLEEP -> cycleSleep()
         }
         return START_NOT_STICKY
+    }
+
+    /** The moon button: off → 10 → 20 → 30 min → end of chapter → off. */
+    private fun cycleSleep() =
+        listener.sleep(
+            when (val s = listener.state.value.sleep) {
+                SleepTimer.Off -> 10
+                is SleepTimer.Until -> {
+                    val left = ((s.atMillis - System.currentTimeMillis()) / 60_000L).toInt()
+                    when {
+                        left < 10 -> 20
+                        left < 20 -> 30
+                        else -> -1
+                    }
+                }
+                SleepTimer.EndOfChapter -> 0
+            },
+        )
+
+    /** The theme's illustration, redrawn only when the theme changes. */
+    private var art: android.graphics.Bitmap? = null
+    private var artTheme: Any? = null
+
+    private fun art(): android.graphics.Bitmap {
+        val id =
+            app.fasaha.ui.theme.ThemeState
+                .fromPrefs()
+                .id
+        if (art == null || artTheme != id) {
+            art =
+                illustration(
+                    app.fasaha.ui.theme
+                        .colorsFor(id),
+                    256,
+                    256,
+                )
+            artTheme = id
+        }
+        return art!!
     }
 
     private fun update(s: ListenState) {
@@ -149,6 +184,8 @@ class ListenService : Service() {
                 .Builder()
                 .putString(MediaMetadataCompat.METADATA_KEY_TITLE, s.chapterTitle.ifBlank { s.scriptTitle })
                 .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, s.scriptTitle)
+                .putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_DESCRIPTION, s.sentenceText)
+                .putBitmap(MediaMetadataCompat.METADATA_KEY_ART, art())
                 .build(),
         )
         session.setPlaybackState(
@@ -158,7 +195,9 @@ class ListenService : Service() {
                     PlaybackStateCompat.ACTION_PLAY or PlaybackStateCompat.ACTION_PAUSE or PlaybackStateCompat.ACTION_PLAY_PAUSE or
                         PlaybackStateCompat.ACTION_SKIP_TO_NEXT or PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS or
                         PlaybackStateCompat.ACTION_REWIND or PlaybackStateCompat.ACTION_STOP,
-                ).setState(
+                ).addCustomAction(ACTION_BACK, "Back 10 seconds", R.drawable.ic_back10)
+                .addCustomAction(ACTION_SLEEP, "Sleep timer", R.drawable.ic_moon)
+                .setState(
                     if (s.playing) PlaybackStateCompat.STATE_PLAYING else PlaybackStateCompat.STATE_PAUSED,
                     PlaybackStateCompat.PLAYBACK_POSITION_UNKNOWN,
                     s.rate,
@@ -181,12 +220,13 @@ class ListenService : Service() {
     private fun notification(s: ListenState) =
         NotificationCompat
             .Builder(this, CHANNEL)
-            .setSmallIcon(android.R.drawable.ic_media_play)
-            .setContentTitle(s.chapterTitle.ifBlank { "Fasaha" })
-            .setContentText(s.sentenceText.ifBlank { s.scriptTitle })
+            .setSmallIcon(R.drawable.ic_stat_fasaha)
+            .setLargeIcon(art())
+            .setContentTitle(s.chapterTitle.ifBlank { s.scriptTitle.ifBlank { "Fasaha" } })
+            .setContentText(s.scriptTitle)
             .setSubText(
                 when (val t = s.sleep) {
-                    SleepTimer.Off -> s.scriptTitle
+                    SleepTimer.Off -> null
                     SleepTimer.EndOfChapter -> "Sleep: end of chapter"
                     is SleepTimer.Until -> "Sleep in ${((t.atMillis - System.currentTimeMillis()) / 60_000L + 1)} min"
                 },
@@ -201,14 +241,15 @@ class ListenService : Service() {
             .setOngoing(s.playing)
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .addAction(android.R.drawable.ic_media_rew, "Back 10 seconds", action(ACTION_BACK, 0))
-            .addAction(android.R.drawable.ic_media_previous, "Previous sentence", action(ACTION_PREV, 1))
+            // Android 12 and older draw these; 13+ draws the session's actions in the same order.
+            .addAction(R.drawable.ic_back10, "Back 10 seconds", action(ACTION_BACK, 0))
+            .addAction(R.drawable.ic_prev, "Previous sentence", action(ACTION_PREV, 1))
             .addAction(
-                if (s.playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play,
+                if (s.playing) R.drawable.ic_pause else R.drawable.ic_play,
                 if (s.playing) "Pause" else "Play",
                 action(ACTION_TOGGLE, 2),
-            ).addAction(android.R.drawable.ic_media_next, "Next sentence", action(ACTION_NEXT, 3))
-            .addAction(android.R.drawable.ic_lock_idle_alarm, "Sleep timer", action(ACTION_SLEEP, 4))
+            ).addAction(R.drawable.ic_next, "Next sentence", action(ACTION_NEXT, 3))
+            .addAction(R.drawable.ic_moon, "Sleep timer", action(ACTION_SLEEP, 4))
             .setStyle(
                 MediaStyle()
                     .setMediaSession(session.sessionToken)

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home story list</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06222B;--screen:#0A2E38;--text:#E6F7F7;--muted:#8FBCC2;--lines:#1D5562;--accent:#62E3E0;--card1:#127A8C;--card2:#0F3A46;--sun:#FFD166;--hi:rgba(98,227,224,.2)}
+*{box-sizing:border-box;margin:0}
+body{background:#031820;color:var(--text);font:14px/1.4 "DM Sans",sans-serif;padding:24px 16px}
+h1{font:800 28px "Bricolage Grotesque";margin-bottom:6px}
+.intro{max-width:900px;margin:0 auto 24px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;max-width:1700px;margin:0 auto}
+.phone{background:var(--screen);border-radius:32px;padding:14px 16px 20px;border:1px solid var(--lines);width:100%;max-width:340px;margin:0 auto}
+.cap{max-width:340px;margin:12px auto 0;color:var(--muted)}.cap b{color:var(--text)}
+.hero{background:var(--card1);border-radius:26px;padding:6px 6px 14px;margin-bottom:14px}
+.hero .art{height:84px;border-radius:18px;background:linear-gradient(#127a8c 40%,#2aa7b5 40% 65%,#0e5d6b 65%);position:relative}
+.hero .art:after{content:"";position:absolute;right:30px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--sun)}
+.hero p{padding:8px 12px 0;font:700 17px "Bricolage Grotesque"}
+.sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px;display:flex;justify-content:space-between}
+.bar{height:4px;border-radius:2px;background:var(--lines);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m{color:var(--muted);font-size:12.5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+/* 1 shelf */
+.shelf{display:flex;gap:10px;overflow:hidden}
+.book{flex:0 0 108px;height:150px;border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.book .t{white-space:normal;font:700 14px/1.15 "Bricolage Grotesque"}
+.book .ring{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--sun) var(--p),rgba(255,255,255,.2) 0)}
+.book .ring:after{content:"";position:absolute;inset:4px;border-radius:50%;background:inherit;background:rgba(0,0,0,.25)}
+/* 2 rows with spine */
+.row{display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--lines)}
+.spine{width:6px;align-self:stretch;border-radius:3px}
+.row .grow{flex:1;min-width:0}
+.chev{color:var(--muted);font-size:18px}
+.ringS{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:700;background:conic-gradient(var(--accent) var(--p),var(--lines) 0);position:relative}
+.ringS span{position:relative;z-index:1}.ringS:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--screen)}
+/* 3 tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card2);border-radius:20px;padding:12px;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.tile .t{white-space:normal;font:700 15px/1.2 "Bricolage Grotesque";flex:1}
+.chip{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--hi);color:var(--accent)}
+/* 4 grouped */
+.card{background:var(--card2);border-radius:20px;padding:4px 14px}
+.card .row:last-child{border:0}
+.new{font-size:11px;font-weight:700;color:var(--bg);background:var(--sun);border-radius:99px;padding:2px 7px}
+/* 5 up next */
+.next{background:var(--card2);border-radius:22px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.play{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:16px;flex:none}
+.pill{display:flex;gap:8px;margin-bottom:10px;overflow:hidden}
+.pill span{padding:6px 12px;border-radius:99px;border:1px solid var(--lines);color:var(--muted);font-size:12.5px;white-space:nowrap}
+.pill span.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+</style></head><body>
+<div class="intro"><h1>Home: the stories under the picture</h1><p>Five ideas for the list below the Continue card, in Tidepool. Each uses only what the home page already knows: the topic and its colour, chapters, progress and new words. The Continue card stays the same.</p></div>
+<div class="grid">
+
+<div><div class="phone"><div class="hero"><div class="art"></div><p>The Long Road to Thinking Machines</p></div>
+<div class="sec"><span>In progress</span></div>
+<div class="shelf">
+ <div class="book" style="background:#127A8C;--p:60%"><div class="ring"></div><div class="t">Silk Road Cities</div><div class="m" style="color:#cdeeee">Ch 3 of 5</div></div>
+ <div class="book" style="background:#7a4b8c;--p:25%"><div class="ring"></div><div class="t">The First Vaccines</div><div class="m" style="color:#e7d6ee">Ch 1 of 4</div></div>
+ <div class="book" style="background:#8c6a12;--p:80%"><div class="ring"></div><div class="t">Coral Reefs</div><div class="m" style="color:#f1e4c2">Ch 4 of 5</div></div>
+</div>
+<div class="sec"><span>Not started</span></div>
+<div class="shelf">
+ <div class="book" style="background:#1d5562;--p:0%"><div class="t">The Printing Press</div><div class="m">6 chapters</div></div>
+ <div class="book" style="background:#4b1d62;--p:0%"><div class="t">Sleep and Memory</div><div class="m">4 chapters</div></div>
+ <div class="book" style="background:#62421d;--p:0%"><div class="t">Volcanoes</div><div class="m">5 chapters</div></div>
+</div></div>
+<p class="cap"><b>1. Two shelves.</b> Sideways rows of book covers in the topic colour, split into "In progress" and "Not started". A small sun ring shows progress. Feels like a library, fits more stories on one screen.</p></div>
+
+<div><div class="phone"><div class="hero"><div class="art"></div><p>The Long Road to Thinking Machines</p></div>
+<div class="sec"><span>Your stories</span><span>8</span></div>
+<div class="row"><div class="spine" style="background:#62E3E0"></div><div class="grow"><div class="t">Silk Road Cities</div><div class="m">History · Chapter 3 of 5</div></div><div class="ringS" style="--p:60%"><span>60</span></div></div>
+<div class="row"><div class="spine" style="background:#c79ae0"></div><div class="grow"><div class="t">The First Vaccines</div><div class="m">Science · Chapter 1 of 4</div></div><div class="ringS" style="--p:25%"><span>25</span></div></div>
+<div class="row"><div class="spine" style="background:#FFD166"></div><div class="grow"><div class="t">Coral Reefs</div><div class="m">Nature · Chapter 4 of 5</div></div><div class="ringS" style="--p:80%"><span>80</span></div></div>
+<div class="row"><div class="spine" style="background:#62E3E0"></div><div class="grow"><div class="t">The Printing Press</div><div class="m">History · 6 chapters</div></div><div class="chev">›</div></div>
+<div class="row"><div class="spine" style="background:#c79ae0"></div><div class="grow"><div class="t">Sleep and Memory</div><div class="m">Science · 4 chapters</div></div><div class="chev">›</div></div>
+</div>
+<p class="cap"><b>2. Quiet list with spines.</b> No card boxes, just rows split by thin lines. A coloured spine shows the topic, a small ring on the right shows progress. The calmest option and the closest to today.</p></div>
+
+<div><div class="phone"><div class="hero"><div class="art"></div><p>The Long Road to Thinking Machines</p></div>
+<div class="sec"><span>Your stories</span></div>
+<div class="tiles">
+ <div class="tile"><span class="chip">History</span><div class="t">Silk Road Cities</div><div class="m">3 of 5</div><div class="bar"><i style="width:60%"></i></div></div>
+ <div class="tile"><span class="chip" style="color:#e2c2f2;background:rgba(199,154,224,.2)">Science</span><div class="t">The First Vaccines</div><div class="m">1 of 4</div><div class="bar"><i style="width:25%"></i></div></div>
+ <div class="tile"><span class="chip" style="color:var(--sun);background:rgba(255,209,102,.18)">Nature</span><div class="t">Coral Reefs</div><div class="m">4 of 5</div><div class="bar"><i style="width:80%"></i></div></div>
+ <div class="tile"><span class="chip">History</span><div class="t">The Printing Press</div><div class="m">6 chapters · new</div></div>
+</div></div>
+<p class="cap"><b>3. Two-column tiles.</b> A grid of rounded tiles with a topic chip, the title in the heading font and a progress line. Twice as many stories show at once, and long titles get two lines.</p></div>
+
+<div><div class="phone"><div class="hero"><div class="art"></div><p>The Long Road to Thinking Machines</p></div>
+<div class="sec"><span><span class="dot" style="background:#62E3E0"></span>History</span><span>3</span></div>
+<div class="card">
+ <div class="row"><div class="grow"><div class="t">Silk Road Cities</div><div class="m">Chapter 3 of 5</div></div><span class="new">12 new</span></div>
+ <div class="row"><div class="grow"><div class="t">The Printing Press</div><div class="m">6 chapters</div></div><div class="chev">›</div></div>
+</div>
+<div class="sec"><span><span class="dot" style="background:#c79ae0"></span>Science</span><span>2</span></div>
+<div class="card">
+ <div class="row"><div class="grow"><div class="t">The First Vaccines</div><div class="m">Chapter 1 of 4</div></div><span class="new">7 new</span></div>
+ <div class="row"><div class="grow"><div class="t">Sleep and Memory</div><div class="m">4 chapters</div></div><div class="chev">›</div></div>
+</div></div>
+<p class="cap"><b>4. Grouped by topic.</b> One card per topic with its stories inside, like a settings list. A sun badge shows how many new words a story has. Good when the library grows past 30 stories.</p></div>
+
+<div><div class="phone"><div class="hero"><div class="art"></div><p>The Long Road to Thinking Machines</p></div>
+<div class="pill"><span class="on">All</span><span>In progress</span><span>New</span><span>History</span><span>Science</span></div>
+<div class="next"><div class="play">▶</div><div style="flex:1;min-width:0"><div class="m">Up next · 6 min</div><div class="t">Silk Road Cities</div><div class="bar" style="margin-top:6px"><i style="width:60%"></i></div></div></div>
+<div class="row"><div class="grow"><div class="t">The First Vaccines</div><div class="m">Chapter 1 of 4 · 7 new words</div></div><div class="ringS" style="--p:25%"><span>25</span></div></div>
+<div class="row"><div class="grow"><div class="t">Coral Reefs</div><div class="m">Chapter 4 of 5 · 3 new words</div></div><div class="ringS" style="--p:80%"><span>80</span></div></div>
+<div class="row"><div class="grow"><div class="t">The Printing Press</div><div class="m">6 chapters</div></div><div class="chev">›</div></div>
+</div>
+<p class="cap"><b>5. Filters and Up next.</b> Chips to filter by progress or topic right on the home page, then one "Up next" card with a Listen button, then a simple list. Fastest way to start the next story.</p></div>
+
+</div></body></html>

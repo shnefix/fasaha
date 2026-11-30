@@ -79,6 +79,8 @@ fun AddScriptScreen(
     var title by remember { mutableStateOf("") }
     var source by remember { mutableStateOf("paste") }
     var topicId by remember { mutableStateOf<Long?>(null) }
+    // Stops a quick double tap on Save from adding the story twice.
+    var saving by remember { mutableStateOf(false) }
     var review by remember { mutableStateOf(false) }
     var writing by remember { mutableStateOf(false) }
     var writeError by remember { mutableStateOf<String?>(null) }
@@ -242,9 +244,28 @@ fun AddScriptScreen(
                         }
                     }
                     item {
-                        AccentButton("Save to library", enabled = chapters.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
+                        AccentButton("Save to library", enabled = chapters.isNotEmpty() && !saving, modifier = Modifier.fillMaxWidth()) {
+                            if (saving) return@AccentButton
+                            saving = true
                             scope.launch {
-                                val id = repo.addScript(topicId!!, title.ifBlank { "Untitled script" }, source, text, chapters.toList())
+                                val topic = topicId
+                                val id =
+                                    topic?.let {
+                                        runCatching {
+                                            repo.addScript(
+                                                it,
+                                                title.ifBlank { "Untitled script" },
+                                                source,
+                                                text,
+                                                chapters.toList(),
+                                            )
+                                        }.getOrNull()
+                                    }
+                                if (id == null) {
+                                    // The topic was deleted meanwhile, or the save failed: let them try again.
+                                    saving = false
+                                    return@launch
+                                }
                                 repo.words.requestScan()
                                 nav.back()
                                 nav.go(Screen.Reader(id))

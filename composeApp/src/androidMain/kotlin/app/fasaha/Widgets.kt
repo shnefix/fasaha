@@ -57,7 +57,7 @@ private val SMALL = DpSize(110.dp, 110.dp)
 private val MEDIUM = DpSize(250.dp, 110.dp)
 
 /** The theme's illustration painted into a bitmap (widgets can't run Compose drawing code). */
-private fun illustration(
+internal fun illustration(
     colors: FasahaColors,
     w: Int,
     h: Int,
