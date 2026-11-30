@@ -80,6 +80,9 @@ fun AddScriptScreen(
     var source by remember { mutableStateOf("paste") }
     var topicId by remember { mutableStateOf<Long?>(null) }
     var review by remember { mutableStateOf(false) }
+    var writing by remember { mutableStateOf(false) }
+    var writeError by remember { mutableStateOf<String?>(null) }
+    var writeJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val chapters = remember { mutableStateListOf<SplitChapter>() }
     LaunchedEffect(topics) { if (topicId == null) topicId = topics.firstOrNull()?.id }
 
@@ -107,13 +110,40 @@ fun AddScriptScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Pill("Paste", selected = source == "paste") { source = "paste" }
                             Pill("Import a file", selected = source == "file") { pick() }
-                            Pill("Write with AI") {}
+                            Pill("Write with AI", selected = source == "ai") { source = "ai" }
                         }
-                        Text(
-                            "Write with AI comes in a later version.",
-                            style = uiStyle(12, color = c.muted),
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
+                    }
+                    if (source == "ai") {
+                        item {
+                            WriteWithAi(
+                                repo = repo,
+                                writing = writing,
+                                onStart = { topic, style ->
+                                    writeError = null
+                                    text = ""
+                                    title = ""
+                                    writeJob =
+                                        scope.launch {
+                                            writing = true
+                                            runCatching { repo.words.writeScript(topic, style) { piece -> text += piece } }
+                                                .onSuccess { full ->
+                                                    Splitter.split(full).suggestedTitle?.let { title = it }
+                                                }.onFailure { e ->
+                                                    if (e !is kotlinx.coroutines.CancellationException) {
+                                                        writeError =
+                                                            e.message ?: "Writing failed."
+                                                    }
+                                                }
+                                            writing = false
+                                        }
+                                },
+                                onStop = {
+                                    writeJob?.cancel()
+                                    writing = false
+                                },
+                            )
+                            writeError?.let { Text(it, style = uiStyle(13, color = c.muted), modifier = Modifier.padding(top = 6.dp)) }
+                        }
                     }
                     item {
                         OutlinedTextField(
@@ -157,7 +187,7 @@ fun AddScriptScreen(
                     item {
                         AccentButton(
                             "Next: check chapters",
-                            enabled = text.isNotBlank() && topicId != null,
+                            enabled = text.isNotBlank() && topicId != null && !writing,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             val r = Splitter.split(text)

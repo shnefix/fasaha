@@ -75,6 +75,13 @@ class Words(
         return aiFactory(key).also { cached = key to it }
     }
 
+    /** Write with AI: a whole script on [topic] in [style], streamed to [onText]. */
+    suspend fun writeScript(
+        topic: String,
+        style: app.fasaha.ai.WriteStyle,
+        onText: (String) -> Unit,
+    ): String = tasks().writeScript(topic, style, onText)
+
     var summariesOn: Boolean
         get() = Prefs.get(Prefs.SUMMARIES) != "0"
         set(v) = Prefs.set(Prefs.SUMMARIES, if (v) "1" else "0")

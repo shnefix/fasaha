@@ -160,4 +160,11 @@ class AiTasks(
                 sentence,
                 800,
             ).trim()
+
+    /** Writes a whole script, streaming the text to [onText] as it comes. */
+    suspend fun writeScript(
+        topic: String,
+        style: WriteStyle,
+        onText: (String) -> Unit,
+    ): String = ai.stream(Models.WRITER, ScriptWriter.system(style), ScriptWriter.user(topic, style), ScriptWriter.maxTokens(style), onText)
 }
