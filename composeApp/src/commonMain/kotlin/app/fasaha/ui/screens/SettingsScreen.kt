@@ -83,6 +83,66 @@ fun SettingsScreen(
                     }
                 }
             }
+            item { Section("AI") }
+            item {
+                var key by remember { mutableStateOf("") }
+                var hasKey by remember { mutableStateOf(repo.words.hasKey()) }
+                var summaries by remember { mutableStateOf(repo.words.summariesOn) }
+                Text(
+                    if (hasKey) {
+                        "Your Claude API key is saved (encrypted on the phone)."
+                    } else {
+                        "Hard words, explanations and summaries need a Claude API key."
+                    },
+                    style = uiStyle(14, color = c.muted),
+                )
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    key,
+                    { key = it },
+                    singleLine = true,
+                    label = { Text(if (hasKey) "Replace the key" else "API key") },
+                    visualTransformation =
+                        androidx.compose.ui.text.input
+                            .PasswordVisualTransformation(),
+                    colors = fieldColors(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AccentButton("Save key", enabled = key.isNotBlank()) {
+                        app.fasaha.platform.Secrets
+                            .setApiKey(key)
+                        key = ""
+                        hasKey = true
+                        repo.words.requestScan()
+                    }
+                    if (hasKey) {
+                        Pill("Remove key") {
+                            app.fasaha.platform.Secrets
+                                .setApiKey(null)
+                            hasKey = false
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Chapter summaries", style = uiStyle(15), modifier = Modifier.weight(1f))
+                    androidx.compose.material3.Switch(
+                        summaries,
+                        {
+                            summaries = it
+                            repo.words.summariesOn = it
+                        },
+                        colors =
+                            androidx.compose.material3.SwitchDefaults.colors(
+                                checkedTrackColor = c.accent,
+                                checkedThumbColor = c.onAccent,
+                            ),
+                    )
+                }
+                Text("Words you know are listed on the Words screen, where you can undo them.", style = uiStyle(13, color = c.muted))
+            }
             item { Section("Updates") }
             item {
                 Text("Version ${Updater.currentVersionName()}", style = uiStyle(14, color = c.muted))

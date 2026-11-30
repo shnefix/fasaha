@@ -27,6 +27,8 @@ import app.fasaha.ui.screens.WordsScreen
 import app.fasaha.ui.theme.FasahaTheme
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 sealed interface Screen {
@@ -43,6 +45,7 @@ sealed interface Screen {
     data class Reader(
         val scriptId: Long,
         val chapter: Int? = null,
+        val paragraph: Int? = null,
     ) : Screen
 }
 
@@ -89,15 +92,25 @@ fun App(
             }
         }
     }
+    // Hard-word marking runs in the background: on start, after a script is added or a key is
+    // set, and every 10 minutes for chapters that failed offline.
+    LaunchedEffect(Unit) {
+        repo.words.scanRequests.collectLatest {
+            while (true) {
+                repo.words.scanPending()
+                delay(10 * 60_000L)
+            }
+        }
+    }
     FasahaTheme(theme) {
         Box(Modifier.fillMaxSize().background(LocalColors.current.background).safeDrawingPadding()) {
             when (val s = nav.current) {
                 Screen.Library -> LibraryScreen(repo, nav)
                 Screen.Highlights -> HighlightsScreen(repo, nav)
-                Screen.Words -> WordsScreen(nav)
+                Screen.Words -> WordsScreen(repo, nav)
                 Screen.Settings -> SettingsScreen(repo, nav, theme)
                 Screen.Add -> AddScriptScreen(repo, nav)
-                is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter)
+                is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter, s.paragraph)
             }
         }
     }

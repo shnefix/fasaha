@@ -28,6 +28,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
@@ -74,6 +76,9 @@ fun LibraryScreen(
     val topics by repo.topics().collectAsState(emptyList())
     val scripts by repo.scripts().collectAsState(null)
     val highlights by repo.highlights().collectAsState(emptyList())
+    val scanError by repo.words.lastError.collectAsState()
+    var daily by remember { mutableStateOf<app.fasaha.db.AllHighlights?>(null) }
+    LaunchedEffect(highlights.size) { daily = repo.dailySentence(app.fasaha.platform.nowMillis() / 86_400_000L) }
     var filter by remember { mutableStateOf<Long?>(null) }
     var addingTopic by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<AllScripts?>(null) }
@@ -120,6 +125,41 @@ fun LibraryScreen(
                     item { Pill("+ Topic") { addingTopic = true } }
                 }
             }
+            if (filter == null && !repo.words.hasKey()) {
+                item {
+                    FCard(Modifier.fillMaxWidth(), onClick = { nav.go(Screen.Settings) }) {
+                        Text(
+                            "Add your AI key in Settings to mark hard words and explain them.",
+                            style = uiStyle(14, color = c.muted),
+                            modifier = Modifier.padding(16.dp),
+                        )
+                    }
+                }
+            } else if (filter == null && scanError != null) {
+                item { Text(scanError!!, style = uiStyle(13, color = c.muted)) }
+            }
+            daily?.takeIf { filter == null }?.let { d ->
+                item {
+                    FCard(Modifier.fillMaxWidth(), onClick = { nav.go(Screen.Reader(d.script_id, d.chapter_idx.toInt())) }) {
+                        Column(Modifier.padding(18.dp)) {
+                            Text("Today's sentence", style = uiStyle(12, FontWeight.Bold, c.accent))
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                d.text,
+                                style =
+                                    androidx.compose.ui.text.TextStyle(
+                                        fontFamily = app.fasaha.ui.theme.LocalFonts.current.reading,
+                                        fontSize = 16.sp,
+                                        lineHeight = 25.sp,
+                                        color = c.text,
+                                    ),
+                                maxLines = 5,
+                            )
+                            Text(d.script_title, style = uiStyle(12, color = c.muted), modifier = Modifier.padding(top = 6.dp))
+                        }
+                    }
+                }
+            }
             if (cont != null && filter == null) {
                 item { ContinueCard(cont) { nav.go(Screen.Reader(cont.id)) } }
             }
@@ -142,7 +182,12 @@ fun LibraryScreen(
                         Column(Modifier.weight(1f)) {
                             Text(s.title, style = uiStyle(15, FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(
-                                "${s.topic_name} · ${s.chapters} chapters",
+                                listOfNotNull(
+                                    s.topic_name,
+                                    "${s.chapters} chapters",
+                                    s.level,
+                                    s.new_words.takeIf { it > 0 }?.let { "$it new words for you" },
+                                ).joinToString(" · "),
                                 style = uiStyle(13, color = c.muted),
                             )
                             if (s.opened_at != null && s.chapters > 0) {

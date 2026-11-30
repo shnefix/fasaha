@@ -1,0 +1,116 @@
+package app.fasaha.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import app.fasaha.Nav
+import app.fasaha.Screen
+import app.fasaha.data.Repository
+import app.fasaha.ui.BottomNav
+import app.fasaha.ui.FCard
+import app.fasaha.ui.Pill
+import app.fasaha.ui.headingStyle
+import app.fasaha.ui.theme.LocalColors
+import app.fasaha.ui.uiStyle
+import kotlinx.coroutines.launch
+
+/** Saved words and phrases, and the "I know this word" list. */
+@Composable
+fun WordsScreen(
+    repo: Repository,
+    nav: Nav,
+) {
+    val c = LocalColors.current
+    val scope = rememberCoroutineScope()
+    val saved by repo.words.saved().collectAsState(emptyList())
+    val known by repo.words.known().collectAsState(emptyList())
+    var tab by remember { mutableStateOf(0) }
+    val shown = saved.filter { tab == 0 || (tab == 1 && it.kind == "word") || (tab == 2 && it.kind == "phrase") }
+
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(
+            Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.TopCenter),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 120.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item { Text("Words", style = headingStyle(32)) }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("All ${saved.size}", tab == 0) { tab = 0 }
+                    Pill("Words", tab == 1) { tab = 1 }
+                    Pill("Phrases", tab == 2) { tab = 2 }
+                }
+            }
+            if (shown.isEmpty()) {
+                item {
+                    Text(
+                        "No saved words yet. Tap an underlined word in the reader, then Save word. " +
+                            "Press and hold any word to explain or mark it yourself.",
+                        style = uiStyle(15, color = c.muted),
+                        modifier = Modifier.padding(vertical = 16.dp),
+                    )
+                }
+            }
+            items(shown, key = { it.id }) { w ->
+                FCard(
+                    Modifier.fillMaxWidth(),
+                    onClick = { w.script_id?.let { sid -> nav.go(Screen.Reader(sid)) } },
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(w.surface, style = headingStyle(20), modifier = Modifier.weight(1f))
+                            Text(
+                                if (w.mnemo_note_id != null) "In Mnemo" else "Not in Mnemo yet",
+                                style = uiStyle(12, FontWeight.Medium, if (w.mnemo_note_id != null) c.success else c.muted),
+                            )
+                        }
+                        w.meaning?.let { Text(it, style = uiStyle(14, color = c.text), modifier = Modifier.padding(top = 4.dp)) }
+                        Spacer(Modifier.height(6.dp))
+                        Text("“${w.sentence}”", style = uiStyle(13, color = c.muted), maxLines = 2)
+                        w.script_title?.let { Text(it, style = uiStyle(12, color = c.muted), modifier = Modifier.padding(top = 4.dp)) }
+                    }
+                }
+            }
+            item {
+                Text("Words you know", style = headingStyle(20), modifier = Modifier.padding(top = 16.dp))
+                Text(
+                    if (known.isEmpty()) {
+                        "Words you mark with “I know this word” are listed here and never underlined again."
+                    } else {
+                        "Tap one to underline it again in new scans."
+                    },
+                    style = uiStyle(13, color = c.muted),
+                )
+            }
+            item {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    known.forEach { k -> Pill("${k.lemma}  ↺") { scope.launch { repo.words.unknow(k.lemma) } } }
+                }
+            }
+        }
+        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
+    }
+}

@@ -61,4 +61,5 @@ object Prefs {
     const val SEEDED = "seeded"
     const val UPDATE_CHECKED_AT = "update.checkedAt"
     const val LAST_VERSION = "lastVersion"
+    const val SUMMARIES = "summaries"
 }

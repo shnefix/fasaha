@@ -17,7 +17,12 @@ fun Illustration(
     id: ThemeId,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier) {
+    Canvas(modifier) { drawIllustration(id) }
+}
+
+/** Draws the illustration to fill this scope (also used to paint the home-screen widgets). */
+fun DrawScope.drawIllustration(id: ThemeId) {
+    run {
         val s = max(size.width / 300f, size.height / 200f)
         val dx = (size.width - 300f * s) / 2f
         val dy = (size.height - 200f * s) / 2f

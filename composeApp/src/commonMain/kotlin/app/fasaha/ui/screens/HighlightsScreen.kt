@@ -47,6 +47,7 @@ fun HighlightsScreen(
     val c = LocalColors.current
     val all by repo.highlights().collectAsState(emptyList())
     val scripts by repo.scripts().collectAsState(emptyList())
+    val saved by repo.words.saved().collectAsState(emptyList())
     var topic by remember { mutableStateOf<Long?>(null) }
     val topics = all.map { it.topic_id to (it.topic_name to it.topic_color) }.distinctBy { it.first }
     val shown = all.filter { topic == null || it.topic_id == topic }
@@ -61,7 +62,7 @@ fun HighlightsScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Stat("${all.size}", "highlights", Modifier.weight(1f))
-                    Stat("0", "saved words", Modifier.weight(1f))
+                    Stat("${saved.size}", "saved words", Modifier.weight(1f))
                     Stat("${scripts.size}", "scripts", Modifier.weight(1f))
                 }
             }
@@ -121,24 +122,5 @@ private fun Stat(
             Text(value, style = headingStyle(26).copy(color = c.card3))
             Text(label, style = uiStyle(12, color = c.muted))
         }
-    }
-}
-
-@Composable
-fun WordsScreen(nav: Nav) {
-    val c = LocalColors.current
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.widthIn(max = 720.dp).align(Alignment.TopCenter).padding(20.dp)) {
-            Text("Words", style = headingStyle(32))
-            Spacer(Modifier.height(16.dp))
-            FCard(Modifier.fillMaxWidth()) {
-                Text(
-                    "Hard words, the word sheet and sending words to Mnemo arrive in the next version (Phase 2 and 3).",
-                    style = uiStyle(15, color = c.muted),
-                    modifier = Modifier.padding(18.dp),
-                )
-            }
-        }
-        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
 }

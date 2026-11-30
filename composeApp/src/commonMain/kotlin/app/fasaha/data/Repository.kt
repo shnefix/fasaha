@@ -30,6 +30,9 @@ class Repository(
     private val q = db.fasahaQueries
     private val io = Dispatchers.IO
 
+    /** Phase 2 word features. */
+    val words = Words(q)
+
     fun topics(): Flow<List<Topic>> = q.allTopics().asFlow().mapToList(io)
 
     fun scripts(): Flow<List<AllScripts>> = q.allScripts().asFlow().mapToList(io)
@@ -75,6 +78,13 @@ class Repository(
                 chapters.forEachIndexed { i, c -> q.insertChapter(id, i.toLong(), c.title, c.body) }
                 id
             }
+        }
+
+    /** Today's sentence: one highlight, the same all day, a different one each day. */
+    suspend fun dailySentence(day: Long): AllHighlights? =
+        withContext(io) {
+            val all = q.allHighlights().executeAsList()
+            if (all.isEmpty()) null else all.sortedBy { it.id }[(day % all.size).toInt()]
         }
 
     suspend fun deleteScript(id: Long) = withContext(io) { q.deleteScript(id) }

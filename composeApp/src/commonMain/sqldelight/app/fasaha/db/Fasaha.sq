@@ -24,7 +24,9 @@ CREATE TABLE chapter (
     script_id INTEGER NOT NULL REFERENCES script(id) ON DELETE CASCADE,
     idx INTEGER NOT NULL,
     title TEXT NOT NULL,
-    body TEXT NOT NULL
+    body TEXT NOT NULL,
+    scanned INTEGER NOT NULL DEFAULT 0,
+    level TEXT
 );
 
 CREATE INDEX chapter_script ON chapter(script_id, idx);
@@ -41,6 +43,71 @@ CREATE TABLE highlight (
 
 CREATE INDEX highlight_chapter ON highlight(chapter_id);
 
+CREATE TABLE hard_word (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    surface TEXT NOT NULL,
+    lemma TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    marked_by TEXT NOT NULL
+);
+CREATE INDEX hard_word_chapter ON hard_word(chapter_id);
+
+CREATE TABLE known_word (
+    lemma TEXT PRIMARY KEY NOT NULL,
+    added_at INTEGER NOT NULL
+);
+
+CREATE TABLE word_entry (
+    lemma TEXT PRIMARY KEY NOT NULL,
+    pos TEXT NOT NULL,
+    ipa TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    example TEXT NOT NULL,
+    extra TEXT NOT NULL,
+    arabic TEXT,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE saved_word (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lemma TEXT NOT NULL UNIQUE,
+    surface TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    sentence TEXT NOT NULL,
+    script_id INTEGER REFERENCES script(id) ON DELETE SET NULL,
+    chapter_id INTEGER REFERENCES chapter(id) ON DELETE SET NULL,
+    level TEXT NOT NULL,
+    mnemo_note_id INTEGER,
+    saved_at INTEGER NOT NULL
+);
+
+CREATE TABLE summary (
+    chapter_id INTEGER PRIMARY KEY NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    text TEXT NOT NULL
+);
+
+CREATE TABLE sentence_note (
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    plain TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    arabic TEXT,
+    PRIMARY KEY (chapter_id, start, end)
+);
+
+CREATE TABLE bookmark (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    paragraph INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX bookmark_place ON bookmark(chapter_id, paragraph);
+
+
 allTopics:
 SELECT * FROM topic ORDER BY sort, id;
 
@@ -56,7 +123,12 @@ DELETE FROM topic WHERE id = ?;
 allScripts:
 SELECT s.id, s.topic_id, s.title, s.opened_at, s.last_chapter, s.created_at,
        t.name AS topic_name, t.color AS topic_color,
-       (SELECT count(*) FROM chapter c WHERE c.script_id = s.id) AS chapters
+       (SELECT count(*) FROM chapter c WHERE c.script_id = s.id) AS chapters,
+       (SELECT max(c.level) FROM chapter c WHERE c.script_id = s.id) AS level,
+       (SELECT count(DISTINCT h.lemma) FROM hard_word h JOIN chapter c ON c.id = h.chapter_id
+          WHERE c.script_id = s.id
+            AND h.lemma NOT IN (SELECT lemma FROM known_word)
+            AND h.lemma NOT IN (SELECT lemma FROM saved_word)) AS new_words
 FROM script s JOIN topic t ON t.id = s.topic_id
 ORDER BY coalesce(s.opened_at, s.created_at) DESC;
 
@@ -101,3 +173,88 @@ JOIN chapter c ON c.id = h.chapter_id
 JOIN script s ON s.id = c.script_id
 JOIN topic t ON t.id = s.topic_id
 ORDER BY h.created_at DESC;
+
+-- Phase 2
+
+chapterById:
+SELECT * FROM chapter WHERE id = ?;
+
+unscannedChapters:
+SELECT * FROM chapter WHERE scanned = 0 ORDER BY script_id, idx;
+
+setScanned:
+UPDATE chapter SET scanned = 1, level = ? WHERE id = ?;
+
+hardWordsOfChapter:
+SELECT * FROM hard_word WHERE chapter_id = ? ORDER BY start;
+
+insertHardWord:
+INSERT INTO hard_word(chapter_id, start, end, surface, lemma, kind, marked_by) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+deleteHardWordAt:
+DELETE FROM hard_word WHERE chapter_id = ? AND start < ? AND end > ?;
+
+deleteHardWordsByLemma:
+DELETE FROM hard_word WHERE lemma = ? AND marked_by = 'ai';
+
+knownWords:
+SELECT * FROM known_word ORDER BY added_at DESC;
+
+addKnown:
+INSERT OR REPLACE INTO known_word(lemma, added_at) VALUES (?, ?);
+
+removeKnown:
+DELETE FROM known_word WHERE lemma = ?;
+
+wordEntry:
+SELECT * FROM word_entry WHERE lemma = ?;
+
+putWordEntry:
+INSERT OR REPLACE INTO word_entry(lemma, pos, ipa, meaning, example, extra, arabic, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+setArabic:
+UPDATE word_entry SET arabic = ? WHERE lemma = ?;
+
+savedWords:
+SELECT w.*, e.meaning, s.title AS script_title
+FROM saved_word w
+LEFT JOIN word_entry e ON e.lemma = w.lemma
+LEFT JOIN script s ON s.id = w.script_id
+ORDER BY w.saved_at DESC;
+
+savedLemmas:
+SELECT lemma FROM saved_word;
+
+saveWord:
+INSERT OR IGNORE INTO saved_word(lemma, surface, kind, sentence, script_id, chapter_id, level, saved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+unsaveWord:
+DELETE FROM saved_word WHERE lemma = ?;
+
+summaryOf:
+SELECT text FROM summary WHERE chapter_id = ?;
+
+putSummary:
+INSERT OR REPLACE INTO summary(chapter_id, text) VALUES (?, ?);
+
+sentenceNote:
+SELECT * FROM sentence_note WHERE chapter_id = ? AND start = ? AND end = ?;
+
+putSentenceNote:
+INSERT OR REPLACE INTO sentence_note(chapter_id, start, end, plain, meaning, arabic) VALUES (?, ?, ?, ?, ?, ?);
+
+bookmarksOfScript:
+SELECT b.*, c.idx AS chapter_idx, c.title AS chapter_title, c.body
+FROM bookmark b JOIN chapter c ON c.id = b.chapter_id
+WHERE c.script_id = ? ORDER BY c.idx, b.paragraph;
+
+toggleBookmarkAdd:
+INSERT OR IGNORE INTO bookmark(chapter_id, paragraph, created_at) VALUES (?, ?, ?);
+
+deleteBookmark:
+DELETE FROM bookmark WHERE chapter_id = ? AND paragraph = ?;
+
+chaptersContaining:
+SELECT c.id, c.idx, c.title, c.body, s.id AS script_id, s.title AS script_title
+FROM chapter c JOIN script s ON s.id = c.script_id
+WHERE c.body LIKE '%' || ? || '%';

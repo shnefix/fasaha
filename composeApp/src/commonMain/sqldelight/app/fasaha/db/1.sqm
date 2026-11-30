@@ -1,0 +1,67 @@
+-- Phase 2: hard words, word sheet cache, saved and known words, summaries, sentence notes, bookmarks.
+ALTER TABLE chapter ADD COLUMN scanned INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE chapter ADD COLUMN level TEXT;
+
+CREATE TABLE hard_word (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    surface TEXT NOT NULL,
+    lemma TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    marked_by TEXT NOT NULL
+);
+CREATE INDEX hard_word_chapter ON hard_word(chapter_id);
+
+CREATE TABLE known_word (
+    lemma TEXT PRIMARY KEY NOT NULL,
+    added_at INTEGER NOT NULL
+);
+
+CREATE TABLE word_entry (
+    lemma TEXT PRIMARY KEY NOT NULL,
+    pos TEXT NOT NULL,
+    ipa TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    example TEXT NOT NULL,
+    extra TEXT NOT NULL,
+    arabic TEXT,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE saved_word (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lemma TEXT NOT NULL UNIQUE,
+    surface TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    sentence TEXT NOT NULL,
+    script_id INTEGER REFERENCES script(id) ON DELETE SET NULL,
+    chapter_id INTEGER REFERENCES chapter(id) ON DELETE SET NULL,
+    level TEXT NOT NULL,
+    mnemo_note_id INTEGER,
+    saved_at INTEGER NOT NULL
+);
+
+CREATE TABLE summary (
+    chapter_id INTEGER PRIMARY KEY NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    text TEXT NOT NULL
+);
+
+CREATE TABLE sentence_note (
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    start INTEGER NOT NULL,
+    end INTEGER NOT NULL,
+    plain TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    arabic TEXT,
+    PRIMARY KEY (chapter_id, start, end)
+);
+
+CREATE TABLE bookmark (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chapter_id INTEGER NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    paragraph INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX bookmark_place ON bookmark(chapter_id, paragraph);

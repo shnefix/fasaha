@@ -37,6 +37,15 @@ if (androidSdkPresent) {
 kotlin {
     jvmToolchain(21)
 
+    applyDefaultHierarchyTemplate {
+        common {
+            group("jvmShared") {
+                withJvm()
+                withAndroidTarget()
+            }
+        }
+    }
+
     jvm("desktop")
 
     if (androidSdkPresent) {
@@ -47,6 +56,10 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
+        // Code shared by desktop and Android (both JVM): the Claude API client.
+        val jvmSharedMain by getting {
+            dependencies { implementation(libs.anthropic.java) }
+        }
 
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -83,6 +96,7 @@ kotlin {
             androidMain.dependencies {
                 implementation(libs.androidx.activity.compose)
                 implementation(libs.sqldelight.android.driver)
+                implementation(libs.glance.appwidget)
             }
         }
     }

@@ -1,5 +1,6 @@
 package app.fasaha
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -10,20 +11,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import app.fasaha.data.DriverFactory
-import app.fasaha.data.Repository
 import app.fasaha.platform.appContext
+import app.fasaha.platform.refreshWidgets
 import app.fasaha.ui.theme.ThemeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-/** One database for the whole process, opened off the main thread. */
-private object RepoHolder {
-    @Volatile var repo: Repository? = null
-
-    @Synchronized
-    fun get(ctx: android.content.Context): Repository = repo ?: Repository(DriverFactory(ctx).create("fasaha.db")).also { repo = it }
-}
 
 class MainActivity : ComponentActivity() {
     private val nav = Nav()
@@ -32,19 +24,48 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         appContext = applicationContext
+        if (savedInstanceState == null) open(intent)
         val theme = ThemeState.fromPrefs()
         setContent {
             var repo by remember { mutableStateOf(RepoHolder.repo) }
             LaunchedEffect(Unit) {
                 if (repo == null) {
-                    repo =
-                        withContext(Dispatchers.IO) {
-                            RepoHolder.get(applicationContext).also { it.seedIfNeeded() }
-                        }
+                    repo = withContext(Dispatchers.IO) { RepoHolder.get(applicationContext).also { it.seedIfNeeded() } }
                 }
             }
             BackHandler(enabled = nav.stack.size > 1) { nav.back() }
             repo?.let { App(it, theme, nav) }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        open(intent)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Reading progress or the library may have changed.
+        refreshWidgets()
+    }
+
+    /** Widget taps: open a script where you stopped, or the Add screen. */
+    private fun open(intent: Intent?) {
+        val id = intent?.getLongExtra(EXTRA_SCRIPT, -1L) ?: -1L
+        when {
+            id > 0 -> {
+                nav.tab(Screen.Library)
+                nav.go(Screen.Reader(id))
+            }
+            intent?.getBooleanExtra(EXTRA_ADD, false) == true -> {
+                nav.tab(Screen.Library)
+                nav.go(Screen.Add)
+            }
+        }
+    }
+
+    companion object {
+        const val EXTRA_SCRIPT = "app.fasaha.SCRIPT"
+        const val EXTRA_ADD = "app.fasaha.ADD"
     }
 }

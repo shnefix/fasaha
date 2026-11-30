@@ -189,6 +189,8 @@ class ThemeState(
     fun setTheme(t: ThemeId) {
         id = t
         Prefs.set(Prefs.THEME, t.name)
+        // Widgets follow the app's theme at once.
+        app.fasaha.platform.refreshWidgets()
     }
 
     fun setText(

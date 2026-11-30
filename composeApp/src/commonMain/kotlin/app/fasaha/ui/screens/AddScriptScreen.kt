@@ -215,6 +215,7 @@ fun AddScriptScreen(
                         AccentButton("Save to library", enabled = chapters.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
                             scope.launch {
                                 val id = repo.addScript(topicId!!, title.ifBlank { "Untitled script" }, source, text, chapters.toList())
+                                repo.words.requestScan()
                                 nav.back()
                                 nav.go(Screen.Reader(id))
                             }
