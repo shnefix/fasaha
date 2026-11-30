@@ -71,13 +71,24 @@ private fun openIntent(
     ctx: Context,
     scriptId: Long? = null,
     add: Boolean = false,
+    stats: Boolean = false,
 ) = Intent(ctx, MainActivity::class.java)
     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     .apply {
         scriptId?.let { putExtra(MainActivity.EXTRA_SCRIPT, it) }
         if (add) putExtra(MainActivity.EXTRA_ADD, true)
+        if (stats) putExtra(MainActivity.EXTRA_STATS, true)
         // A distinct data URI keeps the pending intents of different tiles apart.
-        data = android.net.Uri.parse("fasaha://open/${scriptId ?: if (add) "add" else "home"}")
+        data =
+            android.net.Uri.parse(
+                "fasaha://open/${scriptId ?: if (add) {
+                    "add"
+                } else if (stats) {
+                    "stats"
+                } else {
+                    "home"
+                }}",
+            )
     }
 
 private fun cp(c: androidx.compose.ui.graphics.Color) = ColorProvider(c)
@@ -249,6 +260,186 @@ private fun ShelfContent(
     }
 }
 
+/** Reading streak: days in a row; the medium size adds minutes per day this week as bars. */
+class StreakWidget : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM))
+
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
+        val stats = withContext(Dispatchers.IO) { RepoHolder.get(context).learn.stats() }
+        val colors = colorsFor(ThemeState.fromPrefs().id)
+        provideContent { StreakContent(context, stats, colors) }
+    }
+}
+
+@Composable
+private fun StreakContent(
+    ctx: Context,
+    s: app.fasaha.data.ReadingStats,
+    c: FasahaColors,
+) {
+    val wide = LocalSize.current.width >= MEDIUM.width
+    val today = app.fasaha.data.localDay()
+    Row(
+        GlanceModifier
+            .fillMaxSize()
+            .cornerRadius(26.dp)
+            .background(c.screen)
+            .padding(14.dp)
+            .clickable(actionStartActivity(openIntent(ctx, stats = true))),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(GlanceModifier.defaultWeight()) {
+            Text("Streak", style = TextStyle(color = cp(c.muted), fontSize = 12.sp))
+            Text("${s.streak}", style = TextStyle(color = cp(c.card3), fontSize = 40.sp, fontWeight = FontWeight.Bold))
+            Text(
+                if (s.streak == 1) "day in a row" else "days in a row",
+                style = TextStyle(color = cp(c.text), fontSize = 12.sp),
+            )
+        }
+        if (wide) {
+            val max = (s.week.maxOrNull() ?: 0).coerceAtLeast(10)
+            Row(verticalAlignment = Alignment.Bottom) {
+                s.week.forEachIndexed { i, m ->
+                    Column(GlanceModifier.padding(horizontal = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            GlanceModifier
+                                .width(12.dp)
+                                .height((6 + 54 * m / max).dp)
+                                .cornerRadius(6.dp)
+                                .background(if (i == s.week.lastIndex) c.accent else c.lines),
+                        ) {}
+                        Spacer(GlanceModifier.height(4.dp))
+                        Text(
+                            app.fasaha.ui.screens
+                                .dayLetter(today - (s.week.lastIndex - i)),
+                            style = TextStyle(color = cp(c.muted), fontSize = 10.sp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Listening player: play/pause and back 10 seconds; the medium size adds the chapter and sentence. */
+class ListenWidget : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM))
+
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
+        val repo = RepoHolder.get(context)
+        val state = repo.listener.state.value
+        val cont = if (state.active) null else scripts(context).let { all -> all.firstOrNull { it.opened_at != null } ?: all.firstOrNull() }
+        val colors = colorsFor(ThemeState.fromPrefs().id)
+        val art = illustration(colors, 160, 160)
+        provideContent { ListenContent(context, state, cont, colors, art) }
+    }
+}
+
+private fun serviceAction(
+    ctx: Context,
+    a: String,
+) = androidx.glance.appwidget.action
+    .actionStartService(Intent(ctx, ListenService::class.java).setAction(a))
+
+@Composable
+private fun ListenContent(
+    ctx: Context,
+    s: app.fasaha.listen.ListenState,
+    cont: AllScripts?,
+    c: FasahaColors,
+    art: Bitmap,
+) {
+    val wide = LocalSize.current.width >= MEDIUM.width
+    Column(
+        GlanceModifier
+            .fillMaxSize()
+            .cornerRadius(26.dp)
+            .background(c.screen)
+            .padding(12.dp),
+    ) {
+        Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Image(ImageProvider(art), null, GlanceModifier.size(40.dp).cornerRadius(12.dp), contentScale = ContentScale.Crop)
+            Spacer(GlanceModifier.width(10.dp))
+            Column(GlanceModifier.defaultWeight()) {
+                Text(
+                    if (s.active) s.chapterTitle else (cont?.title ?: "Listen"),
+                    style = TextStyle(color = cp(c.text), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                    maxLines = 1,
+                )
+                Text(
+                    if (s.active) s.scriptTitle else "Tap play to open and listen",
+                    style = TextStyle(color = cp(c.muted), fontSize = 11.sp),
+                    maxLines = 1,
+                )
+            }
+        }
+        if (wide && s.active && s.sentenceText.isNotBlank()) {
+            Spacer(GlanceModifier.height(6.dp))
+            Text(s.sentenceText, style = TextStyle(color = cp(c.text), fontSize = 12.sp), maxLines = 2)
+        }
+        Spacer(GlanceModifier.defaultWeight())
+        Row(
+            GlanceModifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (s.active) {
+                Box(
+                    GlanceModifier
+                        .size(
+                            40.dp,
+                        ).cornerRadius(20.dp)
+                        .background(c.card2)
+                        .clickable(serviceAction(ctx, ListenService.ACTION_BACK)),
+                    contentAlignment = Alignment.Center,
+                ) { Text("−10s", style = TextStyle(color = cp(c.text), fontSize = 11.sp, fontWeight = FontWeight.Bold)) }
+                Spacer(GlanceModifier.width(12.dp))
+            }
+            Box(
+                GlanceModifier
+                    .size(48.dp)
+                    .cornerRadius(24.dp)
+                    .background(c.accent)
+                    .clickable(
+                        if (s.active) serviceAction(ctx, ListenService.ACTION_TOGGLE) else actionStartActivity(openIntent(ctx, cont?.id)),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (s.active && s.playing) "❚❚" else "▶",
+                    style = TextStyle(color = cp(c.onAccent), fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                )
+            }
+            if (s.active && wide) {
+                Spacer(GlanceModifier.width(12.dp))
+                Box(
+                    GlanceModifier
+                        .size(
+                            40.dp,
+                        ).cornerRadius(20.dp)
+                        .background(c.card2)
+                        .clickable(serviceAction(ctx, ListenService.ACTION_NEXT)),
+                    contentAlignment = Alignment.Center,
+                ) { Text("▶▶", style = TextStyle(color = cp(c.text), fontSize = 11.sp, fontWeight = FontWeight.Bold)) }
+            }
+        }
+    }
+}
+
+class StreakWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = StreakWidget()
+}
+
+class ListenWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = ListenWidget()
+}
+
 class ContinueWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = ContinueWidget()
 }
@@ -257,10 +448,17 @@ class ShelfWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = ShelfWidget()
 }
 
-/** Redraws both widgets (after reading, a library change, a theme change or an app update). */
+/** Redraws only the listening widget (on play, pause and each new sentence). */
+suspend fun updateListenWidget(ctx: Context) {
+    runCatching { ListenWidget().updateAll(ctx) }
+}
+
+/** Redraws every widget (after reading, a library change, a theme change or an app update). */
 suspend fun updateWidgets(ctx: Context) {
     runCatching {
         ContinueWidget().updateAll(ctx)
         ShelfWidget().updateAll(ctx)
+        StreakWidget().updateAll(ctx)
+        ListenWidget().updateAll(ctx)
     }
 }

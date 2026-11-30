@@ -31,9 +31,9 @@ import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
-import app.fasaha.ui.BottomNav
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
+import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.LocalFonts
@@ -58,7 +58,7 @@ fun HighlightsScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Text("Highlights", style = headingStyle(32)) }
+            item { ScreenHeader("Highlights") }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Stat("${all.size}", "highlights", Modifier.weight(1f))
@@ -106,7 +106,6 @@ fun HighlightsScreen(
                 }
             }
         }
-        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
 }
 

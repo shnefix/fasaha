@@ -29,6 +29,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -98,6 +100,12 @@ class ListenService : Service() {
             if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0,
         )
         scope.launch { listener.state.collect { update(it) } }
+        scope.launch {
+            listener.state
+                .map { Triple(it.active to it.playing, it.chapterIdx, it.sentence) }
+                .distinctUntilChanged()
+                .collect { updateListenWidget(this@ListenService) }
+        }
     }
 
     override fun onStartCommand(
@@ -257,6 +265,8 @@ class ListenService : Service() {
     override fun onDestroy() {
         running = false
         scope.cancel()
+        // The listening widget goes back to its idle look.
+        app.fasaha.platform.refreshWidgets()
         releaseFocus()
         focus?.let { audio.abandonAudioFocusRequest(it) }
         unregisterReceiver(noisy)

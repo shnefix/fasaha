@@ -15,13 +15,18 @@ switch between the themes.
 Tidepool is the main design and its layout is used everywhere. The themes change only the
 colours, the fonts and the illustration.
 
-- **Library:** a status row, then the brand and a "N words saved" pill, then the greeting
-  heading, then the topic chips. Below come the big Continue card (with the illustration, the
-  title and a progress bar), the script rows (a colour tile, the title and the topic), and a
-  pill-shaped bottom nav.
-- **Reader:** a top bar (Back, the chapter name, Aa), then the reading text. Highlights get
-  a tinted background, and hard words get a dotted underline in the accent colour. The word
-  sheet slides up from the bottom with rounded corners, filled with the theme's sheet colour.
+**Simple and modern:** flat (no shadows), one idea per screen, and nothing on the home
+screen that isn't needed to pick up reading.
+
+- **Library:** the "Fasaha" heading with a round + button (add a script), then the topic
+  chips. Below come the Continue card (the illustration in its own rounded panel at the top,
+  then "Chapter N of M", the title and a thin progress bar) and the other script rows (a colour
+  tile, the title, "topic · N chapters", an optional level tag, and progress). The script on
+  the Continue card isn't listed again. The pill-shaped bottom nav stays in place.
+- **Reader:** a short top bar (Back, "Chapter N of M", Listen, Aa), the chapter tabs, then the
+  reading text. Focus mode and Bookmarks are in the Aa sheet with text size, spacing and theme.
+  Highlights get a tinted background, and hard words get a dotted underline in the accent
+  colour. The word sheet slides up from the bottom with rounded corners.
 - **Highlights:** 3 stat tiles, quote cards (the quote text in the reading font and the
   source in small muted text), saved-word cards in the theme's colours, and a full-width
   "Send all new words to Mnemo" button.
@@ -73,8 +78,12 @@ Each one is a simple vector drawing (Compose Canvas), not an image file.
 - Corner radius: about 24dp on cards, full pills on buttons and chips, and 26dp on the word
   sheet.
 - Reading text is about 17sp with 1.65 line height and at most about 65 characters per line.
-- Motion: the word sheet slides up in about 250ms. With "Remove animations" turned on, there
-  is no motion.
+- Motion: short and eased (about 250ms). Tabs cross-fade under a fixed bottom nav, whose
+  selected pill grows smoothly; opening a screen slides it in from the right and Back slides it
+  out; changing chapter fades the text; the word sheet slides up.
+- Settings shows the themes as colour swatches (screen colour, accent and sun), not a list.
+- Every font in the tables above is bundled (static Google Fonts files in
+  `composeResources/font`).
 - Touch targets are at least 48dp, and every button has a visible focus state.
 
 ## App icon

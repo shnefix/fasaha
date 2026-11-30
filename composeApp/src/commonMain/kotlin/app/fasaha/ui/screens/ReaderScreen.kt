@@ -1,6 +1,8 @@
 package app.fasaha.ui.screens
 
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +22,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.Bookmarks
-import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
@@ -56,6 +58,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -72,6 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.currentStateAsState
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
@@ -80,6 +84,7 @@ import app.fasaha.db.Hard_word
 import app.fasaha.db.Highlight
 import app.fasaha.db.Script
 import app.fasaha.domain.Sentences
+import app.fasaha.platform.nowMillis
 import app.fasaha.ui.AccentButton
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
@@ -100,6 +105,8 @@ internal class Para(
     val start: Int,
     val text: String,
 )
+
+internal fun wordCount(text: String): Int = text.split(Regex("""\s+""")).count { it.isNotBlank() }
 
 internal fun paragraphs(body: String): List<Para> {
     val out = mutableListOf<Para>()
@@ -234,10 +241,35 @@ fun ReaderScreen(
         if (listeningThis && listen.chapterIdx != chapterIdx) goTo(listen.chapterIdx, 0)
     }
 
-    Box(Modifier.fillMaxSize()) {
+    // Reading time for stats and the streak: counted while the reader is open and in front,
+    // and you touched it in the last 3 minutes (or Listen is playing).
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifeState by lifecycle.currentStateAsState()
+    val inFront = lifeState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    var lastTouch by remember { mutableStateOf(nowMillis()) }
+    LaunchedEffect(inFront) {
+        if (!inFront) return@LaunchedEffect
+        while (true) {
+            kotlinx.coroutines.delay(15_000)
+            val l = repo.listener.state.value
+            if (nowMillis() - lastTouch < 180_000 || (l.active && l.playing)) repo.learn.log(15)
+        }
+    }
+
+    Box(
+        Modifier.fillMaxSize().pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    lastTouch = nowMillis()
+                }
+            }
+        },
+    ) {
         Column(Modifier.fillMaxSize()) {
             if (!focus) {
-                TopBar(chapter.title, onBack = { nav.back() }) {
+                // The chapter name is on its tab below, so the bar stays short: Back, place, Listen, Aa.
+                TopBar("Chapter ${chapterIdx + 1} of ${chapters.size}", onBack = { nav.back() }) {
                     IconButton(onClick = {
                         if (listeningThis) repo.listener.toggle() else repo.listener.resumeOrPlay(s.id, chapterIdx)
                     }) {
@@ -247,20 +279,36 @@ fun ReaderScreen(
                             tint = c.text,
                         )
                     }
-                    IconButton(onClick = { focus = true }) { Icon(Icons.Rounded.CenterFocusStrong, "Focus mode", tint = c.text) }
-                    IconButton(onClick = { sheet = ReaderSheet.Bookmarks }) { Icon(Icons.Rounded.Bookmarks, "Bookmarks", tint = c.text) }
                     IconButton(onClick = { sheet = ReaderSheet.Text }) { Icon(Icons.Rounded.FormatSize, "Text settings", tint = c.text) }
                 }
                 ChapterTabs(chapters, chapterIdx) { goTo(it, 0) }
             }
-            key(chapter.id, jumps) {
+            // Changing chapter fades the text across instead of jumping.
+            androidx.compose.animation.AnimatedContent(
+                targetState = Triple(chapter, chapterIdx, jumps),
+                contentKey = { (ch, _, j) -> ch.id to j },
+                transitionSpec = {
+                    androidx.compose.animation
+                        .fadeIn(
+                            androidx.compose.animation.core
+                                .tween(240, delayMillis = 40),
+                        ).togetherWith(
+                            androidx.compose.animation.fadeOut(
+                                androidx.compose.animation.core
+                                    .tween(120),
+                            ),
+                        )
+                },
+                label = "chapter",
+                modifier = Modifier.weight(1f),
+            ) { (ch, idx, _) ->
                 ChapterView(
                     repo = repo,
                     nav = nav,
                     theme = theme,
                     script = s,
-                    chapter = chapter,
-                    index = chapterIdx,
+                    chapter = ch,
+                    index = idx,
                     count = chapters.size,
                     startParagraph = startParagraph,
                     focus = focus,
@@ -274,7 +322,15 @@ fun ReaderScreen(
         if (listeningThis) MiniPlayer(repo.listener, Modifier.align(Alignment.BottomCenter))
     }
     when (sheet) {
-        ReaderSheet.Text -> TextSheet(theme) { sheet = null }
+        ReaderSheet.Text ->
+            TextSheet(
+                theme,
+                onFocus = {
+                    sheet = null
+                    focus = true
+                },
+                onBookmarks = { sheet = ReaderSheet.Bookmarks },
+            ) { sheet = null }
         ReaderSheet.Bookmarks ->
             BookmarksSheet(repo, s.id, onPick = { ch, p ->
                 sheet = null
@@ -350,6 +406,7 @@ private fun ChapterView(
     val list = rememberLazyListState(initialFirstVisibleItemIndex = if (startParagraph > 0) startParagraph + 1 else 0)
     var sel by remember { mutableStateOf<Sel?>(null) }
     var summaryOpen by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
     val current by remember {
         derivedStateOf {
             (
@@ -376,9 +433,20 @@ private fun ChapterView(
 
     LaunchedEffect(chapter.id) {
         repo.savePosition(script.id, index, startParagraph)
-        snapshotFlow { list.firstVisibleItemIndex }
+        // Words read: the words of each paragraph you scroll past, counted once per visit.
+        var furthest = startParagraph
+        snapshotFlow { list.firstVisibleItemIndex to list.canScrollForward }
             .debounce(500)
-            .collect { repo.savePosition(script.id, index, (it - 1).coerceIn(0, paras.size - 1)) }
+            .collect { (first, more) ->
+                val p = (first - 1).coerceIn(0, paras.size - 1)
+                repo.savePosition(script.id, index, p)
+                val reached = if (!more) paras.size else p
+                if (reached > furthest) {
+                    val n = (furthest until reached).sumOf { i -> wordCount(paras[i].text) }
+                    furthest = reached
+                    repo.learn.log(0, n.toLong())
+                }
+            }
     }
 
     val readingStyle =
@@ -391,21 +459,37 @@ private fun ChapterView(
     val selectionColor = c.accent.copy(alpha = 0.38f)
     val savedColor = c.muted.copy(alpha = 0.8f)
     // Underlines per paragraph: dotted accent for hard words, solid and softer for saved ones.
+    // Words Mnemo counts as learned get a solid underline in the success colour, in every script.
+    val learned by repo.learn.learnedLemmas().collectAsState(emptyList())
     val markMap =
-        remember(paras, hardWords, saved, c) {
+        remember(paras, hardWords, saved, learned, c) {
             val savedSet = saved.toSet()
+            val learnedSet = learned.toSet()
             paras.associate { p ->
                 val end = p.start + p.text.length
-                p.index to
+                val hard =
                     hardWords.filter { it.start < end && it.end > p.start }.map { h ->
                         val isSaved = h.lemma in savedSet
                         Mark(
                             maxOf(h.start.toInt(), p.start) - p.start,
                             minOf(h.end.toInt(), end) - p.start,
-                            if (isSaved) savedColor else c.accent,
+                            when {
+                                h.lemma in learnedSet -> c.success
+                                isSaved -> savedColor
+                                else -> c.accent
+                            },
                             dotted = !isSaved,
                         )
                     }
+                // Learned words that this chapter didn't mark as hard.
+                val extra =
+                    learnedSet.flatMap { lemma ->
+                        app.fasaha.data.Words
+                            .findAll(p.text, lemma)
+                            .filter { r -> hard.none { it.start < r.last + 1 && it.end > r.first } }
+                            .map { r -> Mark(r.first, r.last + 1, c.success, dotted = false) }
+                    }
+                p.index to hard + extra
             }
         }
 
@@ -526,6 +610,11 @@ private fun ChapterView(
                     } else {
                         Text("The end.", style = headingStyle(20).copy(color = c.muted))
                     }
+                    // Optional, never forced: 3 questions and a word match for this chapter.
+                    if (words.hasKey()) {
+                        Spacer(Modifier.height(10.dp))
+                        Pill("Quick check: 3 questions and a word game", modifier = Modifier.fillMaxWidth()) { checking = true }
+                    }
                 }
             }
         }
@@ -625,6 +714,7 @@ private fun ChapterView(
         }
     }
 
+    if (checking) QuickCheckSheet(repo, chapter) { checking = false }
     when (val sh = sheet) {
         is ReaderSheet.Word ->
             WordSheet(repo, sh, script.id, chapter, onOpen = { sid, ch ->
@@ -632,7 +722,7 @@ private fun ChapterView(
                 nav.go(Screen.Reader(sid, ch))
             }) { onSheet(null) }
         is ReaderSheet.SentenceNote -> SentenceSheet(repo, chapter, sh) { onSheet(null) }
-        is ReaderSheet.HighlightNote -> HighlightSheet(repo, sh.h, readingStyle) { onSheet(null) }
+        is ReaderSheet.HighlightNote -> HighlightSheet(repo, sh.h, script.id, body, readingStyle) { onSheet(null) }
         else -> Unit
     }
 }
@@ -734,14 +824,21 @@ private fun SelectionBar(
 @Composable
 private fun TextSheet(
     theme: ThemeState,
+    onFocus: () -> Unit,
+    onBookmarks: () -> Unit,
     onClose: () -> Unit,
 ) {
     val c = LocalColors.current
     ModalBottomSheet(onDismissRequest = onClose, containerColor = c.screen, shape = SheetShape) {
         val sliderColors = SliderDefaults.colors(thumbColor = c.accent, activeTrackColor = c.accent, inactiveTrackColor = c.lines)
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 28.dp)) {
-            Text("Text", style = headingStyle(20))
+            Text("Reading", style = headingStyle(20))
             Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("Focus mode", onClick = onFocus)
+                Pill("Bookmarks", onClick = onBookmarks)
+            }
+            Spacer(Modifier.height(16.dp))
             Text("Size: ${theme.textSize.toInt()}", style = uiStyle(14, color = c.muted))
             Slider(theme.textSize, { theme.setText(it, theme.lineHeight) }, valueRange = 14f..26f, steps = 11, colors = sliderColors)
             Text("Line spacing: ${(theme.lineHeight * 100).toInt() / 100f}", style = uiStyle(14, color = c.muted))
@@ -768,12 +865,46 @@ private fun TextSheet(
     }
 }
 
+/** The 5 themes as colour swatches: the theme's screen colour, its accent and sun, and the name. */
 @Composable
 fun ThemePicker(theme: ThemeState) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(ThemeId.entries.size) { i ->
-            val t = ThemeId.entries[i]
-            Pill(t.label, selected = theme.id == t) { theme.setTheme(t) }
+    val c = LocalColors.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ThemeId.entries.forEach { t ->
+            val tc =
+                app.fasaha.ui.theme
+                    .colorsFor(t)
+            val on = theme.id == t
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable { theme.setTheme(t) }
+                    .padding(vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(tc.screen)
+                        .border(if (on) 2.dp else 1.dp, if (on) c.accent else c.lines, RoundedCornerShape(14.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
+                        Box(Modifier.size(18.dp).clip(CircleShape).background(tc.accent))
+                        Box(Modifier.size(18.dp).clip(CircleShape).background(tc.card3))
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    t.label,
+                    style = uiStyle(11, if (on) FontWeight.Bold else FontWeight.Normal, if (on) c.text else c.muted),
+                    maxLines = 2,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+            }
         }
     }
 }

@@ -2,4 +2,6 @@
 <resources>
     <string name="widget_continue_desc">Continue reading where you stopped</string>
     <string name="widget_shelf_desc">Your latest scripts</string>
+    <string name="widget_streak_desc">Your reading streak and minutes this week</string>
+    <string name="widget_listen_desc">Play, pause and skip back while listening</string>
 </resources>

@@ -1,0 +1,24 @@
+-- Phase 5: reading log (stats and streak), practice sentences, quick checks, Mnemo learned state.
+CREATE TABLE reading_log (
+    day INTEGER PRIMARY KEY NOT NULL,
+    seconds INTEGER NOT NULL DEFAULT 0,
+    words_read INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE practice (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lemma TEXT NOT NULL,
+    sentence TEXT NOT NULL,
+    correct INTEGER NOT NULL,
+    feedback TEXT NOT NULL,
+    better TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX practice_lemma ON practice(lemma);
+
+CREATE TABLE quick_check (
+    chapter_id INTEGER PRIMARY KEY NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    json TEXT NOT NULL
+);
+
+ALTER TABLE saved_word ADD COLUMN mnemo_state INTEGER;

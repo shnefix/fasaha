@@ -79,11 +79,16 @@ class MainActivity : ComponentActivity() {
                 nav.tab(Screen.Library)
                 nav.go(Screen.Add)
             }
+            intent?.getBooleanExtra(EXTRA_STATS, false) == true -> {
+                nav.tab(Screen.Settings)
+                nav.go(Screen.Stats)
+            }
         }
     }
 
     companion object {
         const val EXTRA_SCRIPT = "app.fasaha.SCRIPT"
         const val EXTRA_ADD = "app.fasaha.ADD"
+        const val EXTRA_STATS = "app.fasaha.STATS"
     }
 }

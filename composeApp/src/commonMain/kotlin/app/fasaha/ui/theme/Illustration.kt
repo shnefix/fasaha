@@ -25,7 +25,8 @@ fun DrawScope.drawIllustration(id: ThemeId) {
     run {
         val s = max(size.width / 300f, size.height / 200f)
         val dx = (size.width - 300f * s) / 2f
-        val dy = (size.height - 200f * s) / 2f
+        // Wide boxes show the band with the sun and the top waves (y ≈ 20–130), not the middle.
+        val dy = (size.height / 2f - 75f * s).coerceIn(size.height - 200f * s, 0f)
         withTransform({
             translate(dx, dy)
             scale(s, s, pivot = Offset.Zero)
@@ -58,6 +59,17 @@ private fun wave(
         close()
     }
 
+private fun waveLine(
+    y: Float,
+    amp: Float,
+): Path =
+    Path().apply {
+        moveTo(-10f, y)
+        quadraticTo(45f, y - amp, 100f, y)
+        quadraticTo(150f, y + amp, 200f, y)
+        quadraticTo(250f, y - amp, 310f, y)
+    }
+
 private fun DrawScope.tidepool() {
     drawRect(
         c(0xFF127A8C),
@@ -78,11 +90,11 @@ private fun DrawScope.oled(scale: Float) {
             androidx.compose.ui.geometry
                 .Size(300f, 200f),
     )
+    // Only the wave lines are drawn, not the closed shape, so no edges show at the sides.
     val w = 1.6f
-    drawPath(wave(90f, 30f), c(0xFF62E3E0), style = Stroke(w))
-    drawPath(wave(125f, 25f), c(0xFF62E3E0).copy(alpha = 0.6f), style = Stroke(w))
-    drawPath(wave(160f, 18f), c(0xFF62E3E0).copy(alpha = 0.3f), style = Stroke(w))
-    drawCircle(c(0xFFFFD166).copy(alpha = 0.18f), 24f, Offset(240f, 40f))
+    drawPath(waveLine(90f, 30f), c(0xFF62E3E0), style = Stroke(w))
+    drawPath(waveLine(125f, 25f), c(0xFF62E3E0).copy(alpha = 0.6f), style = Stroke(w))
+    drawPath(waveLine(160f, 18f), c(0xFF62E3E0).copy(alpha = 0.3f), style = Stroke(w))
     drawCircle(c(0xFFFFD166), 18f, Offset(240f, 40f), style = Stroke(w))
 }
 

@@ -1,5 +1,14 @@
 package app.fasaha.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,11 +36,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -51,14 +62,11 @@ val SheetShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
 fun headingStyle(size: Int = 26) =
     TextStyle(
         fontFamily = LocalFonts.current.heading,
-        fontWeight = FontWeight.Bold,
+        fontWeight = LocalFonts.current.headingWeight,
         fontSize = size.sp,
         color = LocalColors.current.text,
-        lineHeight =
-            (
-                size *
-                    1.15f
-            ).sp,
+        lineHeight = (size * 1.12f).sp,
+        letterSpacing = (-0.02 * size).sp,
     )
 
 @Composable
@@ -98,14 +106,14 @@ fun Pill(
         shape = CircleShape,
         color = if (selected) c.accent else Color.Transparent,
         border = if (selected) null else BorderStroke(1.dp, c.lines),
-        modifier = modifier.defaultMinSize(minHeight = 40.dp),
+        modifier = modifier.defaultMinSize(minHeight = 36.dp),
     ) {
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (dot != null) {
-                Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
-                Spacer(Modifier.width(8.dp))
+                Box(Modifier.size(7.dp).clip(CircleShape).background(dot))
+                Spacer(Modifier.width(7.dp))
             }
-            Text(text, style = uiStyle(14, FontWeight.Medium, if (selected) c.onAccent else c.text), maxLines = 1)
+            Text(text, style = uiStyle(13, FontWeight.Medium, if (selected) c.onAccent else c.text), maxLines = 1)
         }
     }
 }
@@ -168,7 +176,9 @@ fun BottomNav(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items.forEach { (screen, label, icon) ->
-            NavItem(label, icon, nav.current == screen, Modifier.weight(if (nav.current == screen) 1.7f else 1f)) { nav.tab(screen) }
+            val on = nav.current == screen
+            val w by animateFloatAsState(if (on) 1.7f else 1f, tween(280, easing = FastOutSlowInEasing), label = "tab")
+            NavItem(label, icon, on, Modifier.weight(w)) { nav.tab(screen) }
         }
     }
 }
@@ -182,19 +192,28 @@ private fun NavItem(
     onClick: () -> Unit,
 ) {
     val c = LocalColors.current
+    val spec = tween<Color>(240)
+    val bg by animateColorAsState(if (selected) c.accent else c.accent.copy(alpha = 0f), spec, label = "tabBg")
+    val ink by animateColorAsState(if (selected) c.onAccent else c.muted, spec, label = "tabInk")
     Row(
         modifier
             .clip(CircleShape)
-            .background(if (selected) c.accent else Color.Transparent)
+            .background(bg)
             .clickable(onClick = onClick)
             .height(48.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, tint = if (selected) c.onAccent else c.muted, modifier = Modifier.size(20.dp))
-        if (selected) {
-            Spacer(Modifier.width(6.dp))
-            Text(label, style = uiStyle(13, FontWeight.Bold, c.onAccent))
+        Icon(icon, label, tint = ink, modifier = Modifier.size(20.dp))
+        AnimatedVisibility(
+            selected,
+            enter = fadeIn(tween(200, delayMillis = 80)) + expandHorizontally(tween(260)),
+            exit = fadeOut(tween(100)) + shrinkHorizontally(tween(220)),
+        ) {
+            Row {
+                Spacer(Modifier.width(6.dp))
+                Text(label, style = uiStyle(13, FontWeight.Bold, ink), maxLines = 1)
+            }
         }
     }
 }
@@ -206,7 +225,8 @@ fun ColorTile(
     letter: String = "",
 ) {
     Box(Modifier.size(size).clip(RoundedCornerShape(14.dp)).background(color), contentAlignment = Alignment.Center) {
-        Text(letter, style = uiStyle(18, FontWeight.Bold, Color(0xFF06222B)))
+        val ink = if (color.luminance() > 0.4f) Color(0xFF0B0B0B) else Color.White
+        Text(letter, style = uiStyle(18, FontWeight.Bold, ink.copy(alpha = 0.85f)))
     }
 }
 
@@ -217,13 +237,49 @@ fun ProgressLine(
     fill: Color,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier.height(6.dp).clip(CircleShape).background(track)) {
+    Box(modifier.height(4.dp).clip(CircleShape).background(track)) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
-                .height(6.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(fill),
         )
+    }
+}
+
+/** A small flat round button for header actions (no shadow). */
+@Composable
+fun RoundIconButton(
+    icon: ImageVector,
+    label: String,
+    modifier: Modifier = Modifier,
+    filled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val c = LocalColors.current
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = if (filled) c.accent else Color.Transparent,
+        border = if (filled) null else BorderStroke(1.dp, c.lines),
+        modifier = modifier.size(44.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(icon, label, tint = if (filled) c.onAccent else c.text, modifier = Modifier.size(22.dp))
+        }
+    }
+}
+
+/** A screen title row: the big heading and optional actions on the right. */
+@Composable
+fun ScreenHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    actions: @Composable () -> Unit = {},
+) {
+    Row(modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, style = headingStyle(30), modifier = Modifier.weight(1f))
+        actions()
     }
 }

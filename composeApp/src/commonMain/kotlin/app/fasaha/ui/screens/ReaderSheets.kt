@@ -1,6 +1,8 @@
 package app.fasaha.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
@@ -31,6 +34,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -347,11 +351,32 @@ internal fun SentenceSheet(
 internal fun HighlightSheet(
     repo: Repository,
     h: Highlight,
+    scriptId: Long,
+    chapterBody: String,
     readingStyle: TextStyle,
     onClose: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var note by remember(h.id) { mutableStateOf(h.note.orEmpty()) }
+    // Make a card: null = not started; then loading, a preview, or an error.
+    var card by remember(h.id) { mutableStateOf<app.fasaha.ai.HighlightCard?>(null) }
+    var cardBusy by remember(h.id) { mutableStateOf(false) }
+    var cardMsg by remember(h.id) { mutableStateOf<String?>(null) }
+
+    fun make(blank: Boolean) {
+        cardBusy = true
+        cardMsg = null
+        scope.launch {
+            val ctx =
+                chapterBody
+                    .split("\n\n")
+                    .firstOrNull { it.contains(h.text.take(40)) } ?: h.text
+            runCatching { repo.learn.makeCard(h.text, ctx, blank) }
+                .onSuccess { card = it }
+                .onFailure { cardMsg = it.message ?: "The card could not be made." }
+            cardBusy = false
+        }
+    }
     Sheet(onClose) { _, ink ->
         Text(h.text, style = readingStyle.copy(color = ink))
         Spacer(Modifier.height(16.dp))
@@ -383,6 +408,49 @@ internal fun HighlightSheet(
                 onClose()
             }
         }
+        Spacer(Modifier.height(12.dp))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(ink.copy(alpha = 0.15f)))
+        Spacer(Modifier.height(12.dp))
+        Text("Make a Mnemo card", style = uiStyle(13, FontWeight.Bold, ink.copy(alpha = 0.7f)))
+        val shown = card
+        when {
+            cardBusy -> Text("Making the card…", style = uiStyle(14, color = ink), modifier = Modifier.padding(vertical = 10.dp))
+            shown != null -> {
+                Spacer(Modifier.height(8.dp))
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(ink.copy(alpha = 0.08f))
+                        .padding(14.dp),
+                ) {
+                    Text(shown.front, style = uiStyle(15, FontWeight.Bold, ink))
+                    Spacer(Modifier.height(8.dp))
+                    Text(shown.back, style = uiStyle(14, color = ink.copy(alpha = 0.8f)))
+                }
+                Spacer(Modifier.height(8.dp))
+                Row {
+                    SheetButton("Cancel", ink) { card = null }
+                    Spacer(Modifier.weight(1f))
+                    SheetButton("Send to Mnemo", ink, bold = true) {
+                        scope.launch {
+                            runCatching { repo.learn.sendCard(shown, h.text, scriptId) }
+                                .onSuccess {
+                                    card = null
+                                    cardMsg = if (it.duplicate) "Mnemo already has this card." else "Sent to Mnemo."
+                                }.onFailure { cardMsg = it.message ?: "Couldn't reach Mnemo." }
+                        }
+                    }
+                }
+            }
+            else ->
+                Row {
+                    SheetButton("Fill in the blank", ink) { make(true) }
+                    Spacer(Modifier.weight(1f))
+                    SheetButton("In your own words", ink) { make(false) }
+                }
+        }
+        cardMsg?.let { Text(it, style = uiStyle(13, color = ink.copy(alpha = 0.8f)), modifier = Modifier.padding(top = 6.dp)) }
     }
 }
 

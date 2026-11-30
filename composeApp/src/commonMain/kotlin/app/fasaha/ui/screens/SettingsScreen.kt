@@ -1,5 +1,8 @@
 package app.fasaha.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,11 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
@@ -24,6 +29,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,20 +38,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.fasaha.Nav
+import app.fasaha.Screen
 import app.fasaha.data.Repository
 import app.fasaha.data.TOPIC_COLORS
 import app.fasaha.db.Topic
 import app.fasaha.platform.Updater
 import app.fasaha.ui.AccentButton
-import app.fasaha.ui.BottomNav
 import app.fasaha.ui.ColorTile
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
-import app.fasaha.ui.headingStyle
+import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeState
 import app.fasaha.ui.uiStyle
@@ -70,9 +77,12 @@ fun SettingsScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Text("Settings", style = headingStyle(32)) }
+            item { ScreenHeader("Settings") }
             item { Section("Theme") }
             item { ThemePicker(theme) }
+            item { ReadingCard(repo) { nav.go(Screen.Stats) } }
+            item { Section("Scripts") }
+            item { AccentButton("Add a script", Modifier.fillMaxWidth()) { nav.go(Screen.Add) } }
             item { Section("Topics") }
             items(topics, key = { it.id }) { t ->
                 FCard(Modifier.fillMaxWidth()) {
@@ -170,7 +180,6 @@ fun SettingsScreen(
                 updateStatus?.let { Text(it, style = uiStyle(14, color = c.text), modifier = Modifier.padding(top = 8.dp)) }
             }
         }
-        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
 
     editing?.let { t ->
@@ -183,9 +192,22 @@ fun SettingsScreen(
                 Column {
                     OutlinedTextField(name, { name = it }, singleLine = true, colors = fieldColors())
                     Spacer(Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         TOPIC_COLORS.forEach { col ->
-                            Pill(if (col == color) "●" else " ", selected = col == color, dot = Color(col)) { color = col }
+                            val on = col == color
+                            Box(
+                                Modifier
+                                    .size(32.dp)
+                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                    .border(
+                                        if (on) 2.dp else 0.dp,
+                                        if (on) c.text else Color.Transparent,
+                                        androidx.compose.foundation.shape.CircleShape,
+                                    ).padding(if (on) 5.dp else 0.dp)
+                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(Color(col))
+                                    .clickable { color = col },
+                            )
                         }
                     }
                 }
@@ -218,4 +240,29 @@ fun SettingsScreen(
 @Composable
 private fun Section(title: String) {
     Text(title, style = uiStyle(13, FontWeight.Bold, LocalColors.current.muted), modifier = Modifier.padding(top = 12.dp))
+}
+
+/** Your streak and minutes this week; tap for the full stats. */
+@Composable
+private fun ReadingCard(
+    repo: Repository,
+    onOpen: () -> Unit,
+) {
+    val c = LocalColors.current
+    val changes by repo.learn.changes.collectAsState()
+    var stats by remember { mutableStateOf<app.fasaha.data.ReadingStats?>(null) }
+    LaunchedEffect(changes) { stats = repo.learn.stats() }
+    val s = stats ?: return
+    FCard(Modifier.fillMaxWidth(), onClick = onOpen) {
+        Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Reading stats", style = uiStyle(13, FontWeight.Bold, c.muted))
+                Text(
+                    "${s.streak}-day streak · ${s.minutesThisWeek} min this week",
+                    style = uiStyle(15, FontWeight.Bold),
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = c.muted)
+        }
+    }
 }

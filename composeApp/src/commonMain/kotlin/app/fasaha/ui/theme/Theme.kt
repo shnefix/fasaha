@@ -11,7 +11,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import app.fasaha.platform.Prefs
 import fasaha.composeapp.generated.resources.Res
 import fasaha.composeapp.generated.resources.bricolage_700
@@ -19,6 +21,31 @@ import fasaha.composeapp.generated.resources.bricolage_800
 import fasaha.composeapp.generated.resources.dmsans_400
 import fasaha.composeapp.generated.resources.dmsans_500
 import fasaha.composeapp.generated.resources.dmsans_700
+import fasaha.composeapp.generated.resources.fraunces_500
+import fasaha.composeapp.generated.resources.gloock_400
+import fasaha.composeapp.generated.resources.literata_400
+import fasaha.composeapp.generated.resources.literata_400i
+import fasaha.composeapp.generated.resources.literata_700
+import fasaha.composeapp.generated.resources.lora_400
+import fasaha.composeapp.generated.resources.lora_400i
+import fasaha.composeapp.generated.resources.lora_700
+import fasaha.composeapp.generated.resources.manrope_400
+import fasaha.composeapp.generated.resources.manrope_500
+import fasaha.composeapp.generated.resources.manrope_700
+import fasaha.composeapp.generated.resources.merriweather_400
+import fasaha.composeapp.generated.resources.merriweather_400i
+import fasaha.composeapp.generated.resources.merriweather_700
+import fasaha.composeapp.generated.resources.nunito_400
+import fasaha.composeapp.generated.resources.nunito_600
+import fasaha.composeapp.generated.resources.nunito_700
+import fasaha.composeapp.generated.resources.outfit_400
+import fasaha.composeapp.generated.resources.outfit_500
+import fasaha.composeapp.generated.resources.outfit_600
+import fasaha.composeapp.generated.resources.playfair_700
+import fasaha.composeapp.generated.resources.playfair_700i
+import fasaha.composeapp.generated.resources.sourceserif_400
+import fasaha.composeapp.generated.resources.sourceserif_400i
+import fasaha.composeapp.generated.resources.sourceserif_700
 import org.jetbrains.compose.resources.Font
 
 enum class ThemeId(
@@ -174,7 +201,84 @@ data class FasahaFonts(
     val heading: FontFamily,
     val reading: FontFamily,
     val ui: FontFamily,
+    /** Display weight from the mock-ups: 700 Tidepool/Marquee, 500 Nocturne, 400 Grove. */
+    val headingWeight: FontWeight = FontWeight.Bold,
 )
+
+/** Each theme's fonts from docs/DESIGN.md (Google Fonts, bundled). */
+@Composable
+private fun fontsFor(id: ThemeId): FasahaFonts {
+    val bricolage = FontFamily(Font(Res.font.bricolage_700, FontWeight.Bold), Font(Res.font.bricolage_800, FontWeight.ExtraBold))
+    val manrope =
+        FontFamily(
+            Font(Res.font.manrope_400, FontWeight.Normal),
+            Font(Res.font.manrope_500, FontWeight.Medium),
+            Font(Res.font.manrope_700, FontWeight.Bold),
+        )
+    val merriweather =
+        FontFamily(
+            Font(Res.font.merriweather_400, FontWeight.Normal),
+            Font(Res.font.merriweather_400i, FontWeight.Normal, FontStyle.Italic),
+            Font(Res.font.merriweather_700, FontWeight.Bold),
+        )
+    return when (id) {
+        ThemeId.Tidepool, ThemeId.OledTidepool -> FasahaFonts(bricolage, merriweather, manrope)
+        ThemeId.Nocturne ->
+            FasahaFonts(
+                heading = FontFamily(Font(Res.font.fraunces_500, FontWeight.Medium)),
+                reading =
+                    FontFamily(
+                        Font(Res.font.literata_400, FontWeight.Normal),
+                        Font(Res.font.literata_400i, FontWeight.Normal, FontStyle.Italic),
+                        Font(Res.font.literata_700, FontWeight.Bold),
+                    ),
+                ui =
+                    FontFamily(
+                        Font(Res.font.dmsans_400, FontWeight.Normal),
+                        Font(Res.font.dmsans_500, FontWeight.Medium),
+                        Font(Res.font.dmsans_700, FontWeight.Bold),
+                    ),
+                headingWeight = FontWeight.Medium,
+            )
+        ThemeId.Grove ->
+            FasahaFonts(
+                heading = FontFamily(Font(Res.font.gloock_400, FontWeight.Normal)),
+                reading =
+                    FontFamily(
+                        Font(Res.font.lora_400, FontWeight.Normal),
+                        Font(Res.font.lora_400i, FontWeight.Normal, FontStyle.Italic),
+                        Font(Res.font.lora_700, FontWeight.Bold),
+                    ),
+                ui =
+                    FontFamily(
+                        Font(Res.font.nunito_400, FontWeight.Normal),
+                        Font(Res.font.nunito_600, FontWeight.Medium),
+                        Font(Res.font.nunito_700, FontWeight.Bold),
+                    ),
+                headingWeight = FontWeight.Normal,
+            )
+        ThemeId.Marquee ->
+            FasahaFonts(
+                heading =
+                    FontFamily(
+                        Font(Res.font.playfair_700, FontWeight.Bold),
+                        Font(Res.font.playfair_700i, FontWeight.Bold, FontStyle.Italic),
+                    ),
+                reading =
+                    FontFamily(
+                        Font(Res.font.sourceserif_400, FontWeight.Normal),
+                        Font(Res.font.sourceserif_400i, FontWeight.Normal, FontStyle.Italic),
+                        Font(Res.font.sourceserif_700, FontWeight.Bold),
+                    ),
+                ui =
+                    FontFamily(
+                        Font(Res.font.outfit_400, FontWeight.Normal),
+                        Font(Res.font.outfit_500, FontWeight.Medium),
+                        Font(Res.font.outfit_600, FontWeight.Bold),
+                    ),
+            )
+    }
+}
 
 /** Reader settings kept in prefs. */
 class ThemeState(
@@ -223,18 +327,7 @@ fun FasahaTheme(
     content: @Composable () -> Unit,
 ) {
     val c = colorsFor(state.id)
-    val fonts =
-        FasahaFonts(
-            heading = FontFamily(Font(Res.font.bricolage_700, FontWeight.Bold), Font(Res.font.bricolage_800, FontWeight.ExtraBold)),
-            // The serif reading fonts (Merriweather, Literata, Lora, Source Serif 4) are not bundled yet.
-            reading = FontFamily.Serif,
-            ui =
-                FontFamily(
-                    Font(Res.font.dmsans_400, FontWeight.Normal),
-                    Font(Res.font.dmsans_500, FontWeight.Medium),
-                    Font(Res.font.dmsans_700, FontWeight.Bold),
-                ),
-        )
+    val fonts = fontsFor(state.id)
     val scheme =
         darkColorScheme(
             primary = c.accent,
@@ -246,15 +339,58 @@ fun FasahaTheme(
             surfaceVariant = c.card2,
             onSurfaceVariant = c.muted,
             surfaceContainer = c.card2,
-            surfaceContainerHigh = c.card2,
-            surfaceContainerHighest = c.card2,
+            // Dialogs and menus sit on the screen colour with a thin line, not a heavy grey slab.
+            surfaceContainerHigh = if (c.card2Outline != null) c.sheet else c.screen,
+            surfaceContainerHighest = c.lines,
             surfaceContainerLow = c.screen,
             outline = c.lines,
             outlineVariant = c.lines,
             secondary = c.card3,
             error = Color(0xFFFF8A80),
         )
+    // Material parts (dialogs, fields, buttons) use the theme's fonts and soft, rounded shapes.
+    val base = androidx.compose.material3.Typography()
+
+    fun androidx.compose.ui.text.TextStyle.ui() = copy(fontFamily = fonts.ui)
+
+    fun androidx.compose.ui.text.TextStyle.head() = copy(fontFamily = fonts.heading, fontWeight = fonts.headingWeight)
+    val type =
+        androidx.compose.material3.Typography(
+            displayLarge = base.displayLarge.head(),
+            displayMedium = base.displayMedium.head(),
+            displaySmall = base.displaySmall.head(),
+            headlineLarge = base.headlineLarge.head(),
+            headlineMedium = base.headlineMedium.head(),
+            headlineSmall = base.headlineSmall.head(),
+            titleLarge = base.titleLarge.head(),
+            titleMedium = base.titleMedium.ui(),
+            titleSmall = base.titleSmall.ui(),
+            bodyLarge = base.bodyLarge.ui(),
+            bodyMedium = base.bodyMedium.ui(),
+            bodySmall = base.bodySmall.ui(),
+            labelLarge = base.labelLarge.ui(),
+            labelMedium = base.labelMedium.ui(),
+            labelSmall = base.labelSmall.ui(),
+        )
+    val shapes =
+        androidx.compose.material3.Shapes(
+            extraSmall =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(14.dp),
+            small =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(14.dp),
+            medium =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(20.dp),
+            large =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(24.dp),
+            extraLarge =
+                androidx.compose.foundation.shape
+                    .RoundedCornerShape(28.dp),
+        )
     CompositionLocalProvider(LocalColors provides c, LocalFonts provides fonts, LocalThemeState provides state) {
-        MaterialTheme(colorScheme = scheme, content = content)
+        MaterialTheme(colorScheme = scheme, typography = type, shapes = shapes, content = content)
     }
 }

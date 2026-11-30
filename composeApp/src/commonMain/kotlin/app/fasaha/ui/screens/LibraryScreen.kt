@@ -1,6 +1,7 @@
 package app.fasaha.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,16 +18,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,24 +32,24 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
 import app.fasaha.db.AllScripts
 import app.fasaha.platform.Updater
 import app.fasaha.ui.AccentButton
-import app.fasaha.ui.BottomNav
 import app.fasaha.ui.CardShape
 import app.fasaha.ui.ColorTile
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
 import app.fasaha.ui.ProgressLine
+import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.Illustration
 import app.fasaha.ui.theme.LocalColors
@@ -70,26 +67,25 @@ fun LibraryScreen(
     val scope = rememberCoroutineScope()
     val topics by repo.topics().collectAsState(emptyList())
     val scripts by repo.scripts().collectAsState(null)
-    val highlights by repo.highlights().collectAsState(emptyList())
-    val scanError by repo.words.lastError.collectAsState()
-    var daily by remember { mutableStateOf<app.fasaha.db.AllHighlights?>(null) }
-    LaunchedEffect(highlights.size) { daily = repo.dailySentence(app.fasaha.platform.nowMillis() / 86_400_000L) }
     var filter by remember { mutableStateOf<Long?>(null) }
     var addingTopic by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<AllScripts?>(null) }
 
-    val shown = scripts.orEmpty().filter { filter == null || it.topic_id == filter }
     val cont = scripts.orEmpty().firstOrNull { it.opened_at != null } ?: scripts.orEmpty().firstOrNull()
+    // The script on the Continue card isn't listed again below it.
+    val shown = scripts.orEmpty().filter { (filter == null && it.id != cont?.id) || (filter != null && it.topic_id == filter) }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.TopCenter),
             contentPadding =
                 androidx.compose.foundation.layout
-                    .PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
+                    .PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 110.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Text("Fasaha", style = headingStyle(32), modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) }
+            item {
+                ScreenHeader("Fasaha")
+            }
             nav.update?.let { u ->
                 item { UpdateCard(u.versionName, u.notes) { scope.launch { Updater.install(u) } } }
             }
@@ -102,48 +98,19 @@ fun LibraryScreen(
                     item { Pill("+ Topic") { addingTopic = true } }
                 }
             }
-            if (filter == null && !repo.words.hasKey()) {
-                item {
-                    FCard(Modifier.fillMaxWidth(), onClick = { nav.go(Screen.Settings) }) {
-                        Text(
-                            "Add your AI key in Settings to mark hard words and explain them.",
-                            style = uiStyle(14, color = c.muted),
-                            modifier = Modifier.padding(16.dp),
-                        )
-                    }
-                }
-            } else if (filter == null && scanError != null) {
-                item { Text(scanError!!, style = uiStyle(13, color = c.muted)) }
-            }
-            daily?.takeIf { filter == null }?.let { d ->
-                item {
-                    FCard(Modifier.fillMaxWidth(), onClick = { nav.go(Screen.Reader(d.script_id, d.chapter_idx.toInt())) }) {
-                        Column(Modifier.padding(18.dp)) {
-                            Text("Today's sentence", style = uiStyle(12, FontWeight.Bold, c.accent))
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                d.text,
-                                style =
-                                    androidx.compose.ui.text.TextStyle(
-                                        fontFamily = app.fasaha.ui.theme.LocalFonts.current.reading,
-                                        fontSize = 16.sp,
-                                        lineHeight = 25.sp,
-                                        color = c.text,
-                                    ),
-                                maxLines = 5,
-                            )
-                            Text(d.script_title, style = uiStyle(12, color = c.muted), modifier = Modifier.padding(top = 6.dp))
-                        }
-                    }
-                }
-            }
             if (cont != null && filter == null) {
                 item { ContinueCard(cont) { nav.go(Screen.Reader(cont.id)) } }
             }
-            if (scripts != null && shown.isEmpty()) {
+            if (scripts != null && shown.isEmpty() && (filter != null || cont == null)) {
                 item {
                     Text(
-                        if (filter == null) "No scripts yet. Tap + to paste one or import a file." else "No scripts in this topic yet.",
+                        if (filter ==
+                            null
+                        ) {
+                            "No scripts yet. Add one in Settings: paste it or import a file."
+                        } else {
+                            "No scripts in this topic yet."
+                        },
                         style = uiStyle(15, color = c.muted),
                         modifier = Modifier.padding(vertical = 24.dp),
                     )
@@ -153,37 +120,37 @@ fun LibraryScreen(
                 FCard(
                     Modifier.fillMaxWidth().combinedClickable(onLongClick = { deleting = s }, onClick = { nav.go(Screen.Reader(s.id)) }),
                 ) {
-                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         ColorTile(Color(s.topic_color), letter = s.title.take(1))
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(s.title, style = uiStyle(15, FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(s.title, style = uiStyle(15, FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Spacer(Modifier.height(2.dp))
                             Text(
-                                listOfNotNull(
-                                    s.topic_name,
-                                    "${s.chapters} chapters",
-                                    s.level,
-                                    s.new_words.takeIf { it > 0 }?.let { "$it new words for you" },
-                                ).joinToString(" · "),
+                                listOfNotNull(s.topic_name, "${s.chapters} chapters").joinToString(" · "),
                                 style = uiStyle(13, color = c.muted),
+                                maxLines = 1,
                             )
                             if (s.opened_at != null && s.chapters > 0) {
                                 Spacer(Modifier.height(8.dp))
                                 ProgressLine((s.last_chapter + 1f) / s.chapters, c.lines, c.accent, Modifier.fillMaxWidth())
                             }
                         }
+                        s.level?.let {
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                it,
+                                style = uiStyle(12, FontWeight.Bold, c.muted),
+                                modifier =
+                                    Modifier
+                                        .border(1.dp, c.lines, CircleShape)
+                                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
                     }
                 }
             }
         }
-        FloatingActionButton(
-            onClick = { nav.go(Screen.Add) },
-            containerColor = c.accent,
-            contentColor = c.onAccent,
-            shape = CircleShape,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 24.dp, bottom = 96.dp),
-        ) { Icon(Icons.Rounded.Add, "Add script") }
-        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
 
     if (addingTopic) {
@@ -223,29 +190,43 @@ private fun ContinueCard(
     onClick: () -> Unit,
 ) {
     val c = LocalColors.current
-    FCard(Modifier.fillMaxWidth().height(210.dp), fill = c.card1, outline = c.card1Outline, shape = CardShape, onClick = onClick) {
-        Illustration(c.id, Modifier.fillMaxSize())
-        Column(Modifier.align(Alignment.BottomStart).padding(18.dp)) {
-            val onCard = if (c.id == ThemeId.OledTidepool) c.text else c.onCard1
-            Text(
-                if (s.opened_at == null) "Start reading" else "Continue, chapter ${s.last_chapter + 1} of ${s.chapters}",
-                style = uiStyle(13, FontWeight.Medium, onCard.copy(alpha = 0.85f)),
+    val oled = c.id == ThemeId.OledTidepool
+    val onCard = if (oled) c.text else c.onCard1
+    FCard(Modifier.fillMaxWidth(), fill = c.card1, outline = c.card1Outline, shape = CardShape, onClick = onClick) {
+        Column {
+            // The picture has its own space, so it never runs through the title.
+            Illustration(
+                c.id,
+                Modifier
+                    .padding(8.dp)
+                    .fillMaxWidth()
+                    .height(132.dp)
+                    .clip(RoundedCornerShape(18.dp)),
             )
-            Text(
-                s.title,
-                style =
-                    headingStyle(24).copy(
-                        color = onCard,
-                        fontStyle = if (c.id == ThemeId.Marquee) FontStyle.Italic else FontStyle.Normal,
-                    ),
-            )
-            Spacer(Modifier.height(10.dp))
-            ProgressLine(
-                if (s.chapters == 0L) 0f else (s.last_chapter + (if (s.opened_at == null) 0f else 1f)) / s.chapters,
-                onCard.copy(alpha = 0.25f),
-                if (c.id == ThemeId.OledTidepool) c.accent else onCard,
-                Modifier.fillMaxWidth(),
-            )
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp)) {
+                Text(
+                    if (s.opened_at == null) "Start reading" else "Chapter ${s.last_chapter + 1} of ${s.chapters}",
+                    style = uiStyle(13, FontWeight.Medium, onCard.copy(alpha = 0.75f)),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    s.title,
+                    style =
+                        headingStyle(24).copy(
+                            color = onCard,
+                            fontStyle = if (c.id == ThemeId.Marquee) FontStyle.Italic else FontStyle.Normal,
+                        ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(14.dp))
+                ProgressLine(
+                    if (s.chapters == 0L) 0f else (s.last_chapter + (if (s.opened_at == null) 0f else 1f)) / s.chapters,
+                    onCard.copy(alpha = 0.2f),
+                    if (oled) c.accent else onCard,
+                    Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }

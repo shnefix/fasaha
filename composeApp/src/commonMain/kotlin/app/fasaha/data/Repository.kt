@@ -33,6 +33,9 @@ class Repository(
     /** Phase 2 word features. */
     val words = Words(q)
 
+    /** Phase 5: reading stats, highlight cards, quick checks, practice and learned words. */
+    val learn = Learn(q)
+
     /** Listen (phase 5): one player for the whole app, shared with the Android media service. */
     val listener by lazy {
         app.fasaha.listen.Listener(this, app.fasaha.listen.speechEngine()).also { l ->

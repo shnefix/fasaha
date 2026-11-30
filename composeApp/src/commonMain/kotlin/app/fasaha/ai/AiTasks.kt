@@ -37,6 +37,43 @@ data class SentenceInfo(
     val meaning: String = "",
 )
 
+/** A Mnemo card made from a highlight: [front] is asked, [back] is the answer. */
+@Serializable
+data class HighlightCard(
+    val front: String = "",
+    val back: String = "",
+    /** The strong word that was blanked (fill-in-the-blank only). */
+    val word: String = "",
+)
+
+@Serializable
+data class CheckQuestion(
+    val question: String = "",
+    val options: List<String> = emptyList(),
+    val answer: Int = 0,
+)
+
+@Serializable
+data class CheckPair(
+    val word: String = "",
+    val meaning: String = "",
+)
+
+/** The quick check after a chapter: 3 questions on its ideas and a match game for its words. */
+@Serializable
+data class QuickCheck(
+    val questions: List<CheckQuestion> = emptyList(),
+    val pairs: List<CheckPair> = emptyList(),
+)
+
+/** Gentle feedback on a practice sentence. */
+@Serializable
+data class PracticeFeedback(
+    val correct: Boolean = true,
+    val feedback: String = "",
+    val better: String = "",
+)
+
 /** The prompts for Phase 2. Every answer is JSON, parsed leniently. */
 class AiTasks(
     private val ai: Ai,
@@ -160,6 +197,82 @@ class AiTasks(
                 sentence,
                 800,
             ).trim()
+
+    // ---- Phase 5 ----
+
+    /** A card from a highlight: a fill-in-the-blank on its strong word, or "say it in your own words". */
+    suspend fun highlightCard(
+        highlight: String,
+        context: String,
+        blank: Boolean,
+    ): HighlightCard =
+        askJson(
+            system = "You make flashcards for a B2 English learner. Answer with JSON only.",
+            user =
+                if (blank) {
+                    """
+                    Highlight: "$highlight"
+                    Context: "$context"
+                    Pick the single strongest, most useful word or short phrase in the highlight (B2 or above).
+                    Return {"word": that word exactly as written,
+                    "front": the highlight with that word replaced by "_____",
+                    "back": the word, then " — " and its meaning here in a few simple words}
+                    """.trimIndent()
+                } else {
+                    """
+                    Highlight: "$highlight"
+                    Context: "$context"
+                    Return {"front": "Say this idea in your own words: " followed by a short, plain summary of the idea
+                    (not the original wording, at most 12 words),
+                    "back": the original highlight, then a blank line and one simple sentence explaining the idea}
+                    """.trimIndent()
+                },
+            maxTokens = 600,
+        )
+
+    /** 3 questions about a chapter's ideas, and up to 5 of [words] with short meanings for a match game. */
+    suspend fun quickCheck(
+        title: String,
+        body: String,
+        words: List<String>,
+    ): QuickCheck =
+        askJson(
+            system = "You write short, friendly reading checks for a B2 English learner. Answer with JSON only.",
+            user =
+                buildString {
+                    appendLine("Chapter: $title")
+                    appendLine(body.take(12000))
+                    appendLine()
+                    appendLine("""Return {"questions": exactly 3 items {"question", "options": 3 short options, "answer": index 0-2},""")
+                    appendLine(""" "pairs": up to 5 items {"word", "meaning": 2 to 5 simple words, as used in the chapter}}""")
+                    appendLine("Questions are about the main ideas, not small details. Vary the index of the right answer.")
+                    if (words.isNotEmpty()) {
+                        appendLine("Use these words for pairs: ${words.take(8).joinToString(", ")}")
+                    } else {
+                        appendLine("For pairs, pick strong B2+ words from the chapter.")
+                    }
+                },
+            maxTokens = 1500,
+        )
+
+    /** Checks a sentence the learner wrote with [word]. */
+    suspend fun practice(
+        word: String,
+        meaning: String,
+        sentence: String,
+    ): PracticeFeedback =
+        askJson(
+            system = "You are a kind English teacher. Correct gently and briefly. Answer with JSON only.",
+            user =
+                """
+                The learner wrote a sentence using "$word"${if (meaning.isNotBlank()) " (meaning: $meaning)" else ""}:
+                "$sentence"
+                Return {"correct": true if the word is used correctly, "feedback": one short, encouraging sentence
+                about the use of the word (and one grammar fix if needed),
+                "better": one improved, natural version of their sentence}
+                """.trimIndent(),
+            maxTokens = 600,
+        )
 
     /** Writes a whole script, streaming the text to [onText] as it comes. */
     suspend fun writeScript(

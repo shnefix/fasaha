@@ -48,6 +48,9 @@ private object AndroidMnemo : MnemoLink {
         return MnemoAdded(b.getLong("noteId"), b.getBoolean("duplicate"))
     }
 
+    override fun status(noteIds: LongArray): IntArray =
+        call("status", Bundle().apply { putLongArray("ids", noteIds) }).getIntArray("states") ?: IntArray(noteIds.size) { -1 }
+
     override fun renameTopic(
         from: String,
         to: String,

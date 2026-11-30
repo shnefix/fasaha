@@ -27,6 +27,9 @@ interface MnemoLink {
 
     fun add(card: MnemoCard): MnemoAdded
 
+    /** Each note's state in Mnemo: -1 gone, 0 new, 1 learning, 2 learned (mature). */
+    fun status(noteIds: LongArray): IntArray
+
     /** Renames a topic's sub-deck in Mnemo; false when there was nothing to rename. */
     fun renameTopic(
         from: String,
@@ -39,6 +42,8 @@ object NoMnemo : MnemoLink {
     override fun available() = false
 
     override fun add(card: MnemoCard): MnemoAdded = throw IllegalStateException("Mnemo isn't installed on this device.")
+
+    override fun status(noteIds: LongArray): IntArray = IntArray(noteIds.size) { -1 }
 
     override fun renameTopic(
         from: String,

@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,9 +32,9 @@ import androidx.compose.ui.unit.dp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
-import app.fasaha.ui.BottomNav
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
+import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.uiStyle
@@ -53,6 +54,9 @@ fun WordsScreen(
     var sending by remember { mutableStateOf(false) }
     var sendMsg by remember { mutableStateOf<String?>(null) }
     val waiting = saved.count { it.mnemo_note_id == null }
+    var practising by remember { mutableStateOf(false) }
+    val practiceDue = remember(saved.size) { saved.isNotEmpty() && repo.words.hasKey() && repo.learn.practiceDue() }
+    LaunchedEffect(Unit) { repo.learn.refreshLearned() }
     val shown = saved.filter { tab == 0 || (tab == 1 && it.kind == "word") || (tab == 2 && it.kind == "phrase") }
 
     Box(Modifier.fillMaxSize()) {
@@ -61,12 +65,24 @@ fun WordsScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Text("Words", style = headingStyle(32)) }
+            item { ScreenHeader("Words") }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Pill("All ${saved.size}", tab == 0) { tab = 0 }
                     Pill("Words", tab == 1) { tab = 1 }
                     Pill("Phrases", tab == 2) { tab = 2 }
+                }
+            }
+            if (practiceDue) {
+                item {
+                    FCard(Modifier.fillMaxWidth(), fill = c.card1, outline = c.card1Outline, onClick = { practising = true }) {
+                        val ink = if (c.card1Outline != null) c.text else c.onCard1
+                        Column(Modifier.padding(18.dp)) {
+                            Text("This week's practice", style = uiStyle(12, FontWeight.Bold, ink.copy(alpha = 0.75f)))
+                            Text("Write with your words", style = headingStyle(22).copy(color = ink))
+                            Text("A sentence with each of your 3 newest words.", style = uiStyle(13, color = ink.copy(alpha = 0.8f)))
+                        }
+                    }
                 }
             }
             if (waiting > 0) {
@@ -116,14 +132,36 @@ fun WordsScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(w.surface, style = headingStyle(20), modifier = Modifier.weight(1f))
                             Text(
-                                if (w.mnemo_note_id != null) "In Mnemo" else "Not in Mnemo yet",
-                                style = uiStyle(12, FontWeight.Medium, if (w.mnemo_note_id != null) c.success else c.muted),
+                                when {
+                                    w.mnemo_state == 2L -> "Learned"
+                                    w.mnemo_note_id != null -> "In Mnemo"
+                                    else -> "Not in Mnemo yet"
+                                },
+                                style =
+                                    uiStyle(
+                                        12,
+                                        FontWeight.Medium,
+                                        when {
+                                            w.mnemo_state == 2L -> c.card3
+                                            w.mnemo_note_id != null -> c.success
+                                            else -> c.muted
+                                        },
+                                    ),
                             )
                         }
                         w.meaning?.let { Text(it, style = uiStyle(14, color = c.text), modifier = Modifier.padding(top = 4.dp)) }
                         Spacer(Modifier.height(6.dp))
                         Text("“${w.sentence}”", style = uiStyle(13, color = c.muted), maxLines = 2)
                         w.script_title?.let { Text(it, style = uiStyle(12, color = c.muted), modifier = Modifier.padding(top = 4.dp)) }
+                        // Your practice sentences with this word, newest first.
+                        val mine by repo.learn.practiceOf(w.lemma).collectAsState(emptyList())
+                        mine.take(2).forEach { p ->
+                            Text(
+                                "You: “${p.sentence}”",
+                                style = uiStyle(13, color = if (p.correct == 1L) c.text else c.muted),
+                                modifier = Modifier.padding(top = 6.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -144,6 +182,6 @@ fun WordsScreen(
                 }
             }
         }
-        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
+    if (practising) PracticeSheet(repo) { practising = false }
 }

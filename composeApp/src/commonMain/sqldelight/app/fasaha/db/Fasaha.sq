@@ -81,7 +81,9 @@ CREATE TABLE saved_word (
     chapter_id INTEGER REFERENCES chapter(id) ON DELETE SET NULL,
     level TEXT NOT NULL,
     mnemo_note_id INTEGER,
-    saved_at INTEGER NOT NULL
+    saved_at INTEGER NOT NULL,
+    -- From Mnemo's status call: -1 gone, 0 new, 1 learning, 2 learned (mature).
+    mnemo_state INTEGER
 );
 
 CREATE TABLE summary (
@@ -106,6 +108,29 @@ CREATE TABLE bookmark (
     created_at INTEGER NOT NULL
 );
 CREATE UNIQUE INDEX bookmark_place ON bookmark(chapter_id, paragraph);
+
+-- Phase 5
+CREATE TABLE reading_log (
+    day INTEGER PRIMARY KEY NOT NULL,
+    seconds INTEGER NOT NULL DEFAULT 0,
+    words_read INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE practice (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lemma TEXT NOT NULL,
+    sentence TEXT NOT NULL,
+    correct INTEGER NOT NULL,
+    feedback TEXT NOT NULL,
+    better TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX practice_lemma ON practice(lemma);
+
+CREATE TABLE quick_check (
+    chapter_id INTEGER PRIMARY KEY NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    json TEXT NOT NULL
+);
 
 
 allTopics:
@@ -276,3 +301,48 @@ UPDATE saved_word SET mnemo_note_id = ? WHERE lemma = ?;
 
 topicName:
 SELECT name FROM topic WHERE id = ?;
+
+-- Phase 5: stats and streak
+startDay:
+INSERT OR IGNORE INTO reading_log(day, seconds, words_read) VALUES (?, 0, 0);
+
+logReading:
+UPDATE reading_log SET seconds = seconds + ?, words_read = words_read + ? WHERE day = ?;
+
+readingSince:
+SELECT * FROM reading_log WHERE day >= ? ORDER BY day;
+
+readingDays:
+SELECT day FROM reading_log WHERE seconds >= 60 ORDER BY day DESC;
+
+savedSince:
+SELECT count(*) FROM saved_word WHERE saved_at >= ?;
+
+-- Phase 5: Mnemo learned state
+sentNotes:
+SELECT lemma, mnemo_note_id FROM saved_word WHERE mnemo_note_id IS NOT NULL;
+
+setMnemoState:
+UPDATE saved_word SET mnemo_state = ? WHERE lemma = ?;
+
+learnedLemmas:
+SELECT lemma FROM saved_word WHERE mnemo_state = 2;
+
+-- Phase 5: practice
+recentSaved:
+SELECT w.lemma, w.surface, w.kind, e.meaning FROM saved_word w
+LEFT JOIN word_entry e ON e.lemma = w.lemma
+ORDER BY w.saved_at DESC LIMIT ?;
+
+insertPractice:
+INSERT INTO practice(lemma, sentence, correct, feedback, better, created_at) VALUES (?, ?, ?, ?, ?, ?);
+
+practiceOf:
+SELECT * FROM practice WHERE lemma = ? ORDER BY created_at DESC;
+
+-- Phase 5: quick check
+quickCheckOf:
+SELECT json FROM quick_check WHERE chapter_id = ?;
+
+putQuickCheck:
+INSERT OR REPLACE INTO quick_check(chapter_id, json) VALUES (?, ?);

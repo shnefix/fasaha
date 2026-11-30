@@ -33,6 +33,8 @@ private class FakeMnemo : MnemoLink {
         return MnemoAdded(cards.size.toLong(), false)
     }
 
+    override fun status(noteIds: LongArray) = IntArray(noteIds.size) { 0 }
+
     override fun renameTopic(
         from: String,
         to: String,
