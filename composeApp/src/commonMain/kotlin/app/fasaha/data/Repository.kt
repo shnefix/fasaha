@@ -140,7 +140,7 @@ class Repository(
     suspend fun seedIfNeeded() =
         withContext(io) {
             val seeded = Prefs.get(Prefs.SEEDED)?.toIntOrNull() ?: 0
-            if (seeded >= 3) return@withContext
+            if (seeded >= 4) return@withContext
             if (seeded == 0) {
                 val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
                 val split = Splitter.split(SeedScript.TEXT)
@@ -155,7 +155,10 @@ class Repository(
                     .map { it.title }
                     .toSet()
             // Each update adds only its own batch, so a story you deleted never comes back.
-            val batch = (if (seeded < 2) MoreScripts.all else emptyList()) + Stories1.all + Stories2.all
+            val batch =
+                (if (seeded < 2) MoreScripts.all else emptyList()) +
+                    (if (seeded < 3) Stories1.all + Stories2.all else emptyList()) +
+                    Stories3.all
             for (s in batch) {
                 if (s.title in titles) continue
                 val topicId =
@@ -167,7 +170,7 @@ class Repository(
                         ?: addTopic(s.topic)
                 addScript(topicId, s.title, "paste", s.text, Splitter.split(s.text).chapters)
             }
-            Prefs.set(Prefs.SEEDED, "3")
+            Prefs.set(Prefs.SEEDED, "4")
         }
 }
 
