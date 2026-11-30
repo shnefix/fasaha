@@ -24,9 +24,12 @@ val TOPIC_COLORS =
     listOf(0xFF62E3E0, 0xFFFFD166, 0xFFF4A582, 0xFFB8B5F0, 0xFF7CC6A4, 0xFFE0574A, 0xFF5FA8E8, 0xFFD8EC7A)
 
 class Repository(
-    driver: SqlDriver,
+    private val driver: SqlDriver,
 ) {
     private val db = FasahaDatabase(driver)
+
+    /** Phase 6: JSON export and restore of everything. */
+    val backup by lazy { Backup(driver, db) }
     private val q = db.fasahaQueries
     private val io = Dispatchers.IO
 
@@ -42,6 +45,8 @@ class Repository(
             l.onActive = { app.fasaha.listen.listenActive(it) }
         }
     }
+
+    suspend fun search(query: String): SearchResults = withContext(io) { q.search(query) }
 
     fun topics(): Flow<List<Topic>> = q.allTopics().asFlow().mapToList(io)
 
@@ -132,4 +137,83 @@ class Repository(
             addScript(topicIds.first(), SeedScript.TITLE, "paste", SeedScript.TEXT, split.chapters)
             Prefs.set(Prefs.SEEDED, "1")
         }
+}
+
+/** One place in a chapter where the searched text appears. */
+data class TextHit(
+    val scriptId: Long,
+    val scriptTitle: String,
+    val chapterIdx: Int,
+    val chapterTitle: String,
+    val paragraph: Int,
+    /** A short piece of the text around the match, and where the match sits in it. */
+    val snippet: String,
+    val match: IntRange,
+)
+
+data class SearchResults(
+    val scripts: List<AllScripts> = emptyList(),
+    val text: List<TextHit> = emptyList(),
+    val highlights: List<AllHighlights> = emptyList(),
+    val words: List<app.fasaha.db.SavedWords> = emptyList(),
+) {
+    val isEmpty get() = scripts.isEmpty() && text.isEmpty() && highlights.isEmpty() && words.isEmpty()
+}
+
+/** Searches titles, chapter text, highlights and saved words for [query] (case-insensitive). */
+fun app.fasaha.db.FasahaQueries.search(query: String): SearchResults {
+    val q = query.trim()
+    if (q.length < 2) return SearchResults()
+    val hits =
+        chaptersContaining(q).executeAsList().flatMap { c ->
+            app.fasaha.data.Words
+                .findAll(c.body, q)
+                .ifEmpty { Regex(Regex.escape(q), RegexOption.IGNORE_CASE).findAll(c.body).map { it.range }.toList() }
+                .take(3)
+                .map { r -> hitAt(c.body, r, c.script_id, c.script_title, c.idx.toInt(), c.title) }
+        }
+    return SearchResults(
+        scripts = allScripts().executeAsList().filter { it.title.contains(q, ignoreCase = true) },
+        text = hits.take(40),
+        highlights =
+            allHighlights()
+                .executeAsList()
+                .filter {
+                    it.text.contains(q, ignoreCase = true) || it.note.orEmpty().contains(q, true)
+                }.take(20),
+        words =
+            savedWords()
+                .executeAsList()
+                .filter {
+                    it.lemma.contains(q, true) || it.surface.contains(q, true) || it.meaning.orEmpty().contains(q, true)
+                }.take(20),
+    )
+}
+
+/** A snippet of the paragraph around [r], about 60 characters each side, cut at spaces. */
+internal fun hitAt(
+    body: String,
+    r: IntRange,
+    scriptId: Long,
+    scriptTitle: String,
+    chapterIdx: Int,
+    chapterTitle: String,
+): TextHit {
+    val pStart = body.lastIndexOf("\n\n", r.first).let { if (it < 0) 0 else it + 2 }
+    val pEnd = body.indexOf("\n\n", r.last).let { if (it < 0) body.length else it }
+    var from = (r.first - 60).coerceAtLeast(pStart)
+    if (from > pStart) from = body.indexOf(' ', from).let { if (it in from until r.first) it + 1 else from }
+    var to = (r.last + 1 + 80).coerceAtMost(pEnd)
+    if (to < pEnd) to = body.lastIndexOf(' ', to).let { if (it > r.last) it else to }
+    val lead = if (from > pStart) "…" else ""
+    val start = r.first - from + lead.length
+    return TextHit(
+        scriptId = scriptId,
+        scriptTitle = scriptTitle,
+        chapterIdx = chapterIdx,
+        chapterTitle = chapterTitle,
+        paragraph = body.substring(0, r.first).split("\n\n").size - 1,
+        snippet = lead + body.substring(from, to) + if (to < pEnd) "…" else "",
+        match = start until start + (r.last - r.first + 1),
+    )
 }

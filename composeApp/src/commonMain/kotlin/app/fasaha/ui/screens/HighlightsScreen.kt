@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -76,10 +77,10 @@ fun HighlightsScreen(
             }
             if (shown.isEmpty()) {
                 item {
-                    Text(
-                        "No highlights yet. In the reader, press and hold a sentence, then tap Highlight.",
-                        style = uiStyle(15, color = c.muted),
-                        modifier = Modifier.padding(vertical = 24.dp),
+                    app.fasaha.ui.EmptyState(
+                        androidx.compose.material.icons.Icons.Rounded.FormatQuote,
+                        "No highlights yet",
+                        "In the reader, press and hold a sentence, then tap Highlight. The lines you love collect here.",
                     )
                 }
             }

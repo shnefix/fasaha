@@ -2,6 +2,7 @@ package app.fasaha.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +21,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -86,6 +90,7 @@ fun LibraryScreen(
             item {
                 ScreenHeader("Fasaha")
             }
+            item { SearchBar { nav.go(Screen.Search) } }
             nav.update?.let { u ->
                 item { UpdateCard(u.versionName, u.notes) { scope.launch { Updater.install(u) } } }
             }
@@ -103,17 +108,20 @@ fun LibraryScreen(
             }
             if (scripts != null && shown.isEmpty() && (filter != null || cont == null)) {
                 item {
-                    Text(
-                        if (filter ==
-                            null
-                        ) {
-                            "No scripts yet. Add one in Settings: paste it or import a file."
-                        } else {
-                            "No scripts in this topic yet."
-                        },
-                        style = uiStyle(15, color = c.muted),
-                        modifier = Modifier.padding(vertical = 24.dp),
-                    )
+                    if (filter == null) {
+                        app.fasaha.ui.EmptyState(
+                            androidx.compose.material.icons.Icons.Rounded.AutoStories,
+                            "Your library is empty",
+                            "Paste a script, import a file, or let the AI write one.",
+                            action = "Add a script",
+                        ) { nav.go(Screen.Add) }
+                    } else {
+                        app.fasaha.ui.EmptyState(
+                            androidx.compose.material.icons.Icons.Rounded.AutoStories,
+                            "No scripts in this topic",
+                            "Add one in Settings, or pick another topic.",
+                        )
+                    }
                 }
             }
             items(shown, key = { it.id }) { s ->
@@ -245,5 +253,30 @@ private fun UpdateCard(
             Spacer(Modifier.height(10.dp))
             AccentButton("Update", onClick = onUpdate)
         }
+    }
+}
+
+/** A quiet search bar that opens the Search screen. */
+@Composable
+private fun SearchBar(onClick: () -> Unit) {
+    val c = LocalColors.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .clip(CircleShape)
+            .border(1.dp, c.lines, CircleShape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.Icon(
+            androidx.compose.material.icons.Icons.Rounded.Search,
+            null,
+            tint = c.muted,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(10.dp))
+        Text("Search scripts, highlights, words", style = uiStyle(14, color = c.muted))
     }
 }

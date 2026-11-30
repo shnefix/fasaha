@@ -27,9 +27,21 @@ actual fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit =
     remember(onPicked) {
         {
             val dialog = FileDialog(null as Frame?, "Import a script", FileDialog.LOAD)
-            dialog.setFilenameFilter { _, n -> n.endsWith(".txt") || n.endsWith(".md") }
+            dialog.setFilenameFilter { _, n -> n.endsWith(".txt") || n.endsWith(".md") || n.endsWith(".json") }
             dialog.isVisible = true
             val file = dialog.files.firstOrNull()
             onPicked(file?.let { PickedFile(it.name, it.readText()) })
+        }
+    }
+
+@Composable
+actual fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, text: String) -> Unit =
+    remember(onDone) {
+        { name, text ->
+            val dialog = FileDialog(null as Frame?, "Save the backup", FileDialog.SAVE)
+            dialog.file = name
+            dialog.isVisible = true
+            val file = dialog.files.firstOrNull()
+            onDone(file != null && runCatching { file.writeText(text) }.isSuccess)
         }
     }

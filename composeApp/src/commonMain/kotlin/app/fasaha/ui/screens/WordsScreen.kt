@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -115,11 +116,10 @@ fun WordsScreen(
             sendMsg?.let { m -> item { Text(m, style = uiStyle(13, color = c.muted)) } }
             if (shown.isEmpty()) {
                 item {
-                    Text(
-                        "No saved words yet. Tap an underlined word in the reader, then Save word. " +
-                            "Press and hold any word to explain or mark it yourself.",
-                        style = uiStyle(15, color = c.muted),
-                        modifier = Modifier.padding(vertical = 16.dp),
+                    app.fasaha.ui.EmptyState(
+                        androidx.compose.material.icons.Icons.Rounded.Translate,
+                        if (saved.isEmpty()) "No saved words yet" else "Nothing here yet",
+                        "Tap an underlined word in the reader, then Save word. Press and hold any word to explain it yourself.",
                     )
                 }
             }

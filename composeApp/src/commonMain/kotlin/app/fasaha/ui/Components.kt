@@ -283,3 +283,32 @@ fun ScreenHeader(
         actions()
     }
 }
+
+/** A friendly empty state: an icon in a soft circle, a short title, one line of help, and an optional action. */
+@Composable
+fun EmptyState(
+    icon: ImageVector,
+    title: String,
+    text: String,
+    modifier: Modifier = Modifier,
+    action: String? = null,
+    onAction: () -> Unit = {},
+) {
+    val c = LocalColors.current
+    androidx.compose.foundation.layout.Column(
+        modifier.fillMaxWidth().padding(vertical = 40.dp, horizontal = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(72.dp).clip(CircleShape).background(c.accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = c.accent, modifier = Modifier.size(32.dp))
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(title, style = headingStyle(20), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Spacer(Modifier.height(6.dp))
+        Text(text, style = uiStyle(14, color = c.muted).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+        if (action != null) {
+            Spacer(Modifier.height(18.dp))
+            AccentButton(action, onClick = onAction)
+        }
+    }
+}

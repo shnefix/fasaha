@@ -99,6 +99,17 @@ kotlin {
                 implementation(libs.glance.appwidget)
                 implementation(libs.androidx.media)
             }
+            // On-device tests (`make phone-test` with a phone attached). They run in the separate
+            // test install (app.fasaha.debug), never in your real app.
+            val androidInstrumentedTest by getting {
+                dependencies {
+                    implementation(libs.kotlin.test)
+                    implementation(libs.kotlinx.coroutines.test)
+                    implementation(libs.androidx.test.runner)
+                    implementation(libs.androidx.test.junit)
+                    implementation(libs.androidx.compose.ui.test.junit4)
+                }
+            }
         }
     }
 }

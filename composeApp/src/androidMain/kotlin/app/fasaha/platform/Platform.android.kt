@@ -6,6 +6,8 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import java.io.File
 
 /** Set by MainActivity before anything else runs. */
@@ -38,5 +40,27 @@ actual fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit {
                 onPicked(text?.let { PickedFile(name, it) })
             }
         }
-    return { launcher.launch(arrayOf("text/plain", "text/markdown", "text/*", "application/octet-stream")) }
+    return { launcher.launch(arrayOf("text/plain", "text/markdown", "text/*", "application/json", "application/octet-stream")) }
+}
+
+@Composable
+actual fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, text: String) -> Unit {
+    var pending by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
+            if (uri == null) {
+                onDone(false)
+            } else {
+                val ok =
+                    runCatching {
+                        appContext.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(pending.encodeToByteArray()) }
+                    }.isSuccess
+                pending = ""
+                onDone(ok)
+            }
+        }
+    return { name, text ->
+        pending = text
+        launcher.launch(name)
+    }
 }

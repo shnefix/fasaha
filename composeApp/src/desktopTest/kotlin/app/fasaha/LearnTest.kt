@@ -131,6 +131,8 @@ class LearnTest {
             val q = db.fasahaQueries
             q.saveWord("scathing", "scathing", "word", "A scathing verdict.", 1, 1, "c1", 0)
             q.setMnemoNote(7, "scathing")
+            app.fasaha.platform.Prefs
+                .set("practice.at", "0")
             assertTrue(learn.practiceDue())
             val f = learn.checkPractice("scathing", "very critical", "  Her review was scathing. ")
             assertTrue(f.correct)

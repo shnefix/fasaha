@@ -30,6 +30,13 @@ class PickedFile(
 @Composable
 expect fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit
 
+/**
+ * Returns a function that asks where to save a file named `name` and writes `text` there.
+ * [onDone] gets true when it was saved, false on cancel or failure. Call in composition.
+ */
+@Composable
+expect fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, text: String) -> Unit
+
 /** Tiny key/value preferences in `prefs.json`. */
 object Prefs {
     private const val FILE = "prefs.json"

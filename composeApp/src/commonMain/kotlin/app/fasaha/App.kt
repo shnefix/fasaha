@@ -41,6 +41,7 @@ import app.fasaha.ui.screens.AddScriptScreen
 import app.fasaha.ui.screens.HighlightsScreen
 import app.fasaha.ui.screens.LibraryScreen
 import app.fasaha.ui.screens.ReaderScreen
+import app.fasaha.ui.screens.SearchScreen
 import app.fasaha.ui.screens.SettingsScreen
 import app.fasaha.ui.screens.StatsScreen
 import app.fasaha.ui.screens.WordsScreen
@@ -63,6 +64,8 @@ sealed interface Screen {
     data object Add : Screen
 
     data object Stats : Screen
+
+    data object Search : Screen
 
     data class Reader(
         val scriptId: Long,
@@ -126,6 +129,16 @@ fun App(
             }
         }
     }
+    // A daily automatic backup in the app's own folder (the newest one only), just in case.
+    LaunchedEffect(Unit) {
+        val last = Prefs.get("backup.autoAt")?.toLongOrNull() ?: 0
+        if (nowMillis() - last > 24 * 3600_000L) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                runCatching { app.fasaha.platform.writeAppFile("backup-auto.json", repo.backup.export()) }
+                    .onSuccess { Prefs.set("backup.autoAt", nowMillis().toString()) }
+            }
+        }
+    }
     // Learned words come back from Mnemo (for the learned colour and stats).
     LaunchedEffect(Unit) { repo.learn.refreshLearned() }
     // Hard-word marking runs in the background: on start, after a script is added or a key is
@@ -153,6 +166,7 @@ fun App(
                         Screen.Settings -> SettingsScreen(repo, nav, theme)
                         Screen.Add -> AddScriptScreen(repo, nav)
                         Screen.Stats -> StatsScreen(repo, nav)
+                        Screen.Search -> SearchScreen(repo, nav)
                         is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter, s.paragraph)
                     }
                 }

@@ -155,6 +155,8 @@ fun SettingsScreen(
                 }
                 Text("Words you know are listed on the Words screen, where you can undo them.", style = uiStyle(13, color = c.muted))
             }
+            item { Section("Backup") }
+            item { BackupItem(repo) }
             item { Section("Updates") }
             item {
                 Text("Version ${Updater.currentVersionName()}", style = uiStyle(14, color = c.muted))
@@ -264,5 +266,54 @@ private fun ReadingCard(
             }
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = c.muted)
         }
+    }
+}
+
+/** Save everything to a JSON file, or restore from one (after a warning). */
+@Composable
+private fun BackupItem(repo: Repository) {
+    val c = LocalColors.current
+    val scope = rememberCoroutineScope()
+    var msg by remember { mutableStateOf<String?>(null) }
+    var picked by remember { mutableStateOf<app.fasaha.platform.PickedFile?>(null) }
+    val save = app.fasaha.platform.rememberFileSaver { ok -> msg = if (ok) "Backup saved." else null }
+    val open = app.fasaha.platform.rememberTextFilePicker { f -> picked = f }
+    Text(
+        "Scripts, topics, highlights, words, practice and reading stats, in one file. Your AI key isn't included.",
+        style = uiStyle(14, color = c.muted),
+    )
+    Spacer(Modifier.height(8.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        AccentButton("Save a backup") {
+            scope.launch {
+                val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.backup.export() }
+                save("fasaha-backup-${app.fasaha.data.localDay()}.json", text)
+            }
+        }
+        Pill("Restore") { open() }
+    }
+    msg?.let { Text(it, style = uiStyle(14), modifier = Modifier.padding(top = 8.dp)) }
+    picked?.let { f ->
+        AlertDialog(
+            onDismissRequest = { picked = null },
+            title = { Text("Restore “${f.name}”?") },
+            text = { Text("Everything in the app now is replaced by this backup. Save a backup first if you want to keep it.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    picked = null
+                    scope.launch {
+                        msg =
+                            runCatching {
+                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.backup.restore(f.text) }
+                            }.fold(
+                                { r -> "Restored ${r.scripts} scripts, ${r.highlights} highlights and ${r.words} words." },
+                                { it.message ?: "The backup could not be restored." },
+                            )
+                        repo.words.requestScan()
+                    }
+                }) { Text("Restore") }
+            },
+            dismissButton = { TextButton(onClick = { picked = null }) { Text("Cancel") } },
+        )
     }
 }
