@@ -147,7 +147,14 @@ if (androidSdkPresent) {
             manifestPlaceholders["appLabel"] = "Fasaha"
         }
         packaging {
-            resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+            resources {
+                excludes += "/META-INF/{AL2.0,LGPL2.1}"
+                // GraalVM config shipped by the Claude SDK; unused on Android.
+                excludes += "/META-INF/native-image/**"
+                excludes += "/META-INF/*.version"
+                excludes += "/kotlin/**"
+                excludes += "/DebugProbesKt.bin"
+            }
         }
         // Release key: keystore.properties (gitignored), or the debug key with -Pfasaha.signing=debug
         // (what scripts/release.sh uses, matching Mnemo's releases).

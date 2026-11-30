@@ -134,11 +134,33 @@ class Repository(
     /** First start: the default topics and the AI history script. */
     suspend fun seedIfNeeded() =
         withContext(io) {
-            if (Prefs.get(Prefs.SEEDED) != null) return@withContext
-            val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
-            val split = Splitter.split(SeedScript.TEXT)
-            addScript(topicIds.first(), SeedScript.TITLE, "paste", SeedScript.TEXT, split.chapters)
-            Prefs.set(Prefs.SEEDED, "1")
+            val seeded = Prefs.get(Prefs.SEEDED)?.toIntOrNull() ?: 0
+            if (seeded >= 2) return@withContext
+            if (seeded == 0) {
+                val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
+                val split = Splitter.split(SeedScript.TEXT)
+                addScript(topicIds.first(), SeedScript.TITLE, "paste", SeedScript.TEXT, split.chapters)
+            }
+            // Added in an update: the extra scripts, unless a script with the same title is already
+            // there (for example from another device through sync).
+            val titles =
+                q
+                    .allScripts()
+                    .executeAsList()
+                    .map { it.title }
+                    .toSet()
+            for (s in MoreScripts.all) {
+                if (s.title in titles) continue
+                val topicId =
+                    q
+                        .allTopics()
+                        .executeAsList()
+                        .firstOrNull { it.name.equals(s.topic, ignoreCase = true) }
+                        ?.id
+                        ?: addTopic(s.topic)
+                addScript(topicId, s.title, "paste", s.text, Splitter.split(s.text).chapters)
+            }
+            Prefs.set(Prefs.SEEDED, "2")
         }
 }
 

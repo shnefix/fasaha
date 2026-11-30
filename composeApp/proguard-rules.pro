@@ -6,7 +6,12 @@
 -keep,includedescriptorclasses class app.fasaha.**$$serializer { *; }
 -dontwarn org.slf4j.**
 # Claude API SDK (Jackson + OkHttp + Kotlin reflection for its models).
--keep class com.anthropic.** { *; }
+# Only the Messages API is used, so R8 may drop the rest of the SDK (Beta, Models, Files and so on),
+# but every class it keeps must keep its members whole for Jackson.
+-keep class com.anthropic.core.** { *; }
+-keep class com.anthropic.models.messages.** { *; }
+-keepclassmembers class com.anthropic.models.** { *; }
+-keep class kotlin.Metadata { *; }
 -keep class com.fasterxml.jackson.** { *; }
 -dontwarn com.fasterxml.jackson.**
 -dontwarn okhttp3.**

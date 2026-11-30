@@ -112,4 +112,13 @@ class SentencesTest {
         assertEquals("Second “quoted.” Third?", body.substring(back.first, back.last + 1))
         assertEquals(first, Sentences.shrinkForward(body, two))
     }
+
+    @Test
+    fun builtInScriptsSplitIntoChapters() {
+        for (s in app.fasaha.data.MoreScripts.all) {
+            val r = Splitter.split(s.text)
+            assertEquals(4, r.chapters.size, s.title)
+            assertTrue(r.chapters.none { it.body.contains("[NARRATOR") }, s.title)
+        }
+    }
 }
