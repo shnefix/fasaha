@@ -12,7 +12,7 @@ a word goes into **Mnemo**, your spaced-repetition app, where you learn it.
 | File | What's inside |
 |---|---|
 | [PRODUCT.md](PRODUCT.md) | What the app does: features, screens and user flows |
-| [DESIGN.md](DESIGN.md) | How it looks: Tidepool as the main design, plus the Nocturne and Grove themes |
+| [DESIGN.md](DESIGN.md) | How it looks: Tidepool as the main design, plus OLED Tidepool and the Nocturne, Grove and Marquee themes |
 | [TECH.md](TECH.md) | How it's built: stack, data model, AI and the link with Mnemo |
 | [ROADMAP.md](ROADMAP.md) | Build order (phases) and the open questions |
 
@@ -26,7 +26,7 @@ a word goes into **Mnemo**, your spaced-repetition app, where you learn it.
 - **Mnemo:** Fasaha is a separate app. Saved words are sent to a Mnemo "inbox" that only apps
   signed with your key can use, and Mnemo saves them as cards in its own database.
 - **Look:** a dark design only (no white backgrounds). Tidepool is the default theme, and
-  Nocturne and Grove are the other choices.
+  OLED Tidepool (pure black), Nocturne, Grove and Marquee are the other choices.
 
 ## References
 

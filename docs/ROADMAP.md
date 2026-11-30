@@ -3,7 +3,7 @@
 ## Phase 1: Read
 - In-app updates from GitHub Releases, and `scripts/release.sh` (set up first, so every
   later version arrives as an update)
-- Project setup (copied from Mnemo), the 3 themes, and the theme setting
+- Project setup (copied from Mnemo), the 5 themes, and the theme setting
 - Topics and the library screen
 - Paste and file import, chapter splitting and cue removal
 - Reader with chapter tabs, text size, and remembered position

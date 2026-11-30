@@ -30,6 +30,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FormatSize
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.PauseCircle
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -225,32 +227,51 @@ fun ReaderScreen(
         jumps++
     }
 
-    Column(Modifier.fillMaxSize()) {
-        if (!focus) {
-            TopBar(chapter.title, onBack = { nav.back() }) {
-                IconButton(onClick = { focus = true }) { Icon(Icons.Rounded.CenterFocusStrong, "Focus mode", tint = c.text) }
-                IconButton(onClick = { sheet = ReaderSheet.Bookmarks }) { Icon(Icons.Rounded.Bookmarks, "Bookmarks", tint = c.text) }
-                IconButton(onClick = { sheet = ReaderSheet.Text }) { Icon(Icons.Rounded.FormatSize, "Text settings", tint = c.text) }
+    val listen by repo.listener.state.collectAsState()
+    val listeningThis = listen.active && listen.scriptId == s.id
+    // When Listen moves on to the next chapter, the reader follows.
+    LaunchedEffect(listen.chapterIdx, listeningThis) {
+        if (listeningThis && listen.chapterIdx != chapterIdx) goTo(listen.chapterIdx, 0)
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            if (!focus) {
+                TopBar(chapter.title, onBack = { nav.back() }) {
+                    IconButton(onClick = {
+                        if (listeningThis) repo.listener.toggle() else repo.listener.resumeOrPlay(s.id, chapterIdx)
+                    }) {
+                        Icon(
+                            if (listeningThis && listen.playing) Icons.Rounded.PauseCircle else Icons.Rounded.Headphones,
+                            "Listen",
+                            tint = c.text,
+                        )
+                    }
+                    IconButton(onClick = { focus = true }) { Icon(Icons.Rounded.CenterFocusStrong, "Focus mode", tint = c.text) }
+                    IconButton(onClick = { sheet = ReaderSheet.Bookmarks }) { Icon(Icons.Rounded.Bookmarks, "Bookmarks", tint = c.text) }
+                    IconButton(onClick = { sheet = ReaderSheet.Text }) { Icon(Icons.Rounded.FormatSize, "Text settings", tint = c.text) }
+                }
+                ChapterTabs(chapters, chapterIdx) { goTo(it, 0) }
             }
-            ChapterTabs(chapters, chapterIdx) { goTo(it, 0) }
+            key(chapter.id, jumps) {
+                ChapterView(
+                    repo = repo,
+                    nav = nav,
+                    theme = theme,
+                    script = s,
+                    chapter = chapter,
+                    index = chapterIdx,
+                    count = chapters.size,
+                    startParagraph = startParagraph,
+                    focus = focus,
+                    onExitFocus = { focus = false },
+                    onChapter = { goTo(it, 0) },
+                    sheet = sheet,
+                    onSheet = { sheet = it },
+                )
+            }
         }
-        key(chapter.id, jumps) {
-            ChapterView(
-                repo = repo,
-                nav = nav,
-                theme = theme,
-                script = s,
-                chapter = chapter,
-                index = chapterIdx,
-                count = chapters.size,
-                startParagraph = startParagraph,
-                focus = focus,
-                onExitFocus = { focus = false },
-                onChapter = { goTo(it, 0) },
-                sheet = sheet,
-                onSheet = { sheet = it },
-            )
-        }
+        if (listeningThis) MiniPlayer(repo.listener, Modifier.align(Alignment.BottomCenter))
     }
     when (sheet) {
         ReaderSheet.Text -> TextSheet(theme) { sheet = null }
@@ -323,6 +344,9 @@ private fun ChapterView(
     val bookmarks by words.chapterBookmarks(script.id, chapter.id).collectAsState(emptyList())
     val summary by words.summary(chapter.id).collectAsState(null)
     val pending by words.pending.collectAsState()
+    val listen by repo.listener.state.collectAsState()
+    val listenHere = listen.active && listen.scriptId == script.id && listen.chapterIdx == index
+    val spoken = if (listenHere) listen.range else IntRange.EMPTY
     val list = rememberLazyListState(initialFirstVisibleItemIndex = if (startParagraph > 0) startParagraph + 1 else 0)
     var sel by remember { mutableStateOf<Sel?>(null) }
     var summaryOpen by remember { mutableStateOf(false) }
@@ -339,6 +363,15 @@ private fun ChapterView(
                     }
             ).coerceAtLeast(0)
         }
+    }
+
+    // While listening, keep the spoken sentence on screen.
+    LaunchedEffect(spoken) {
+        if (spoken.isEmpty()) return@LaunchedEffect
+        val pi = paras.indexOfFirst { spoken.first < it.start + it.text.length }
+        if (pi < 0) return@LaunchedEffect
+        val visible = list.layoutInfo.visibleItemsInfo.map { it.index }
+        if ((pi + 1) !in visible.dropLast(2)) list.animateScrollToItem(pi + 1)
     }
 
     LaunchedEffect(chapter.id) {
@@ -423,9 +456,14 @@ private fun ChapterView(
                 val end = p.start + p.text.length
                 val marked = bookmarks.any { it.chapter_id == chapter.id && it.paragraph.toInt() == p.index }
                 val annotated =
-                    remember(p, highlights, sel, c) {
+                    remember(p, highlights, sel, c, spoken) {
                         buildAnnotatedString {
                             append(p.text)
+                            if (!spoken.isEmpty()) {
+                                val a = maxOf(spoken.first, p.start)
+                                val b = minOf(spoken.last + 1, end)
+                                if (a < b) addStyle(SpanStyle(background = c.accent.copy(alpha = 0.22f)), a - p.start, b - p.start)
+                            }
                             for (h in highlights) {
                                 val a = maxOf(h.start.toInt(), p.start)
                                 val b = minOf(h.end.toInt(), end)
@@ -475,6 +513,7 @@ private fun ChapterView(
                             sel != null -> sel = null
                             hard != null -> openWord(hard.start.toInt() until hard.end.toInt(), hard)
                             hit != null -> onSheet(ReaderSheet.HighlightNote(hit))
+                            listenHere -> repo.listener.play(script.id, index, at)
                         }
                     }
                 }

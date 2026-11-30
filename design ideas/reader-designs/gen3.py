@@ -1,7 +1,7 @@
 import os
 from gen import THEMES, page, D
 T = {t['slug']: t for t in THEMES}
-SKINS = ['tidepool', 'nocturne', 'grove']
+SKINS = ['tidepool', 'nocturne', 'grove', 'marquee']
 main = dict(T['tidepool'])
 main['name'] = 'Tidepool'
 main['fonts'] = '&'.join(T[s]['fonts'] for s in SKINS)
@@ -17,10 +17,10 @@ skin_css += '''
 .skin:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 '''
 main['extra'] = T['tidepool'].get('extra', '') + skin_css
-main['pitch'] = 'Your reading app in Tidepool style. Switch to the Nocturne or Grove colours with the buttons below.'
+main['pitch'] = 'Your reading app in Tidepool style. Switch to the Nocturne, Grove or Marquee colours with the buttons below.'
 html = page(main)
 html = html.replace('<title>Tidepool reader</title>', '<title>Tidepool reader</title>')
-sw = {'tidepool': ('#0a2e38', '#62e3e0'), 'nocturne': ('#11203a', '#f3c96a'), 'grove': ('#13271f', '#d8ec7a')}
+sw = {'tidepool': ('#0a2e38', '#62e3e0'), 'nocturne': ('#11203a', '#f3c96a'), 'grove': ('#13271f', '#d8ec7a'), 'marquee': ('#3a111c', '#f2b33d')}
 btns = ''.join(f'<button type="button" class="skin" data-s="{s}" aria-pressed="{str(s=="tidepool").lower()}" style="--a:{a};--b:{b}"><i></i>{T[s]["name"]}</button>' for s, (a, b) in sw.items())
 html = html.replace(' <div class="phones">', f' <div class="skins"><span>Theme</span>{btns}</div>\n <div class="phones">', 1)
 html += '''<script>

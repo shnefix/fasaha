@@ -6,6 +6,26 @@ object Sentences {
 
     private fun isCloser(c: Char) = c == '"' || c == '”' || c == '’' || c == '\'' || c == ')'
 
+    /** Every sentence of [body], in order (for Listen). */
+    fun all(body: String): List<IntRange> {
+        val out = mutableListOf<IntRange>()
+        var i = 0
+        while (i < body.length) {
+            if (body[i].isWhitespace()) {
+                i++
+                continue
+            }
+            val r = at(body, i)
+            if (r.isEmpty() || r.last < i) {
+                i++
+                continue
+            }
+            out += r
+            i = r.last + 1
+        }
+        return out
+    }
+
     /** The sentence containing [offset], as `start until end` (end exclusive, without trailing space). */
     fun at(
         body: String,

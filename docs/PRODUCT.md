@@ -206,7 +206,9 @@ Four widgets, each in a small (2×2) and a medium (4×2) size:
 - **Library shelf** (version 1): your last 3 or 4 scripts as colour tiles with progress. The
   small size has a + tile to add a script.
 
-Widgets follow the theme you chose in Settings.
+**Widgets always match the app's design.** When you change the theme in Settings (Tidepool,
+Nocturne, Grove, Marquee or OLED Tidepool), every widget on the home screen changes right away: colours, fonts and the
+picture. The same happens when a new app version changes the design.
 
 ## Screens
 
@@ -218,7 +220,7 @@ Widgets follow the theme you chose in Settings.
    settings.
 4. **Highlights**: quotes by topic.
 5. **Words**: saved words and phrases, their Mnemo state, "seen in N scripts" and the send button. Opening a word shows its page with all its sentences and your practice sentences.
-6. **Settings**: theme (Tidepool, Nocturne or Grove), text size, AI key, chapter summaries
+6. **Settings**: theme (Tidepool, OLED Tidepool, Nocturne, Grove or Marquee), text size, AI key, chapter summaries
    on or off, reading voice and speed, the "known words" list, and backup.
 7. **Stats** (later): reading time, words and the streak.
 

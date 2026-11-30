@@ -33,6 +33,24 @@ class MainActivity : ComponentActivity() {
                     repo = withContext(Dispatchers.IO) { RepoHolder.get(applicationContext).also { it.seedIfNeeded() } }
                 }
             }
+            // Listen shows a media notification: ask for it once, the first time Listen starts.
+            repo?.let { r ->
+                LaunchedEffect(r) {
+                    r.listener.state.collect { st ->
+                        if (st.playing &&
+                            android.os.Build.VERSION.SDK_INT >= 33 &&
+                            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+                            android.content.pm.PackageManager.PERMISSION_GRANTED &&
+                            app.fasaha.platform.Prefs
+                                .get("notif.asked") == null
+                        ) {
+                            app.fasaha.platform.Prefs
+                                .set("notif.asked", "1")
+                            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+                        }
+                    }
+                }
+            }
             BackHandler(enabled = nav.stack.size > 1) { nav.back() }
             repo?.let { App(it, theme, nav) }
         }

@@ -97,6 +97,7 @@ kotlin {
                 implementation(libs.androidx.activity.compose)
                 implementation(libs.sqldelight.android.driver)
                 implementation(libs.glance.appwidget)
+                implementation(libs.androidx.media)
             }
         }
     }

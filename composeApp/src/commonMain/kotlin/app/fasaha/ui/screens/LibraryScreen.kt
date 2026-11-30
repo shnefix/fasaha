@@ -19,11 +19,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,9 +59,6 @@ import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeId
 import app.fasaha.ui.uiStyle
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -94,27 +89,9 @@ fun LibraryScreen(
                     .PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Fasaha", style = headingStyle(22), modifier = Modifier.weight(1f))
-                    Pill(
-                        if (highlights.size ==
-                            1
-                        ) {
-                            "1 highlight"
-                        } else {
-                            "${highlights.size} highlights"
-                        },
-                        onClick = { nav.tab(Screen.Highlights) },
-                    )
-                    IconButton(onClick = { nav.go(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Settings", tint = c.muted) }
-                }
-            }
+            item { Text("Fasaha", style = headingStyle(32), modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) }
             nav.update?.let { u ->
                 item { UpdateCard(u.versionName, u.notes) { scope.launch { Updater.install(u) } } }
-            }
-            item {
-                Text(greeting(), style = headingStyle(32), modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
             }
             item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -287,18 +264,5 @@ private fun UpdateCard(
             Spacer(Modifier.height(10.dp))
             AccentButton("Update", onClick = onUpdate)
         }
-    }
-}
-
-private fun greeting(): String {
-    val h =
-        Clock.System
-            .now()
-            .toLocalDateTime(TimeZone.currentSystemDefault())
-            .hour
-    return when (h) {
-        in 5..11 -> "Good morning"
-        in 12..17 -> "Good afternoon"
-        else -> "Good evening"
     }
 }

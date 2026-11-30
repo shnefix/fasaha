@@ -8,7 +8,7 @@ a serif reading text.
 
 **Mock-up:** [Tidepool reader](https://claude.ai/artifact/Usb3ymdy3dPAHCaGQ2yAuv). Its
 source is `design ideas/reader-designs/tidepool-main.html`, and the theme buttons at its top
-switch between the 3 themes.
+switch between the themes.
 
 ## Layout (the same for all themes)
 
@@ -28,36 +28,43 @@ colours, the fonts and the illustration.
 
 ## Themes
 
+**OLED Tidepool** is Tidepool on pure black (`#000000`) for OLED screens: black pixels switch
+off, which saves battery and is the darkest for reading in bed. Cards have no fill of their own;
+thin dark-grey outlines separate them instead, and colour appears only in text, lines and
+buttons. Mock-up: `design ideas/reader-designs/oled-themes.html`.
+
 Each theme is a set of colour roles. Every colour in the app comes from a role, never a
 fixed value.
 
-| Role | Tidepool (default) | Nocturne | Grove |
+| Role | Tidepool (default) | Nocturne | Grove | Marquee | OLED Tidepool |
 |---|---|---|---|
-| Background | `#06222b` | `#0b1424` | `#0e1d17` |
-| Screen | `#0a2e38` | `#11203a` | `#13271f` |
-| Text | `#e6f7f7` | `#e9eef8` | `#eef4e8` |
-| Muted text | `#8fbcc2` | `#8fa1c2` | `#9db8a6` |
-| Lines | `#1d5562` | `#2c4166` | `#2d4a3d` |
-| Accent | `#62e3e0` | `#f3c96a` | `#d8ec7a` |
-| Text on accent | `#06222b` | `#1a1406` | `#13271f` |
-| Card 1 (Continue) | `#127a8c` | `#16324a` | `#f4a582` |
-| Card 2 (rows, tiles) | `#0f3a46` | `#18294a` | `#1b3328` |
-| Card 3 | `#ffd166` | `#5fa8e8` | `#b8b5f0` |
-| Highlight | `#62e3e0` at 20% | `#f3c96a` at 20% | `#d8ec7a` at 25% |
-| Word sheet | `#62e3e0` | `#f3c96a` | `#eef4e8` |
-| Success | `#ffd166` | `#7ed6a6` | `#7cc6a4` |
+| Background | `#06222b` | `#0b1424` | `#0e1d17` | `#2a0c14` | `#000000` |
+| Screen | `#0a2e38` | `#11203a` | `#13271f` | `#3a111c` | `#000000` |
+| Text | `#e6f7f7` | `#e9eef8` | `#eef4e8` | `#fbeee2` | `#e9e9e9` |
+| Muted text | `#8fbcc2` | `#8fa1c2` | `#9db8a6` | `#d6a6a6` | `#8a8a8a` |
+| Lines | `#1d5562` | `#2c4166` | `#2d4a3d` | `#6b2a3a` | `#222222` |
+| Accent | `#62e3e0` | `#f3c96a` | `#d8ec7a` | `#f2b33d` | `#62e3e0` |
+| Text on accent | `#06222b` | `#1a1406` | `#13271f` | `#2a0c14` | `#000000` |
+| Card 1 (Continue) | `#127a8c` | `#16324a` | `#f4a582` | `#e9a33c` | `#000000` + 1px `#222222` outline |
+| Card 2 (rows, tiles) | `#0f3a46` | `#18294a` | `#1b3328` | `#4a1724` | `#0b0b0b` + 1px `#1a1a1a` outline |
+| Card 3 | `#ffd166` | `#5fa8e8` | `#b8b5f0` | `#e0574a` | `#ffd166` |
+| Highlight | `#62e3e0` at 20% | `#f3c96a` at 20% | `#d8ec7a` at 25% | `#e0574a` at 33% | `#62e3e0` at 18% |
+| Word sheet | `#62e3e0` | `#f3c96a` | `#eef4e8` | `#fbeee2` | `#0f0f0f` + 1px `#2a2a2a` outline |
+| Success | `#ffd166` | `#7ed6a6` | `#7cc6a4` | `#4f9a6a` | `#ffd166` |
 
 ### Fonts (Google Fonts, bundled in the app)
 
-| Use | Tidepool | Nocturne | Grove |
+| Use | Tidepool | Nocturne | Grove | Marquee | OLED Tidepool |
 |---|---|---|---|
-| Headings | Bricolage Grotesque Bold | Fraunces Medium | Gloock |
-| Reading text | Merriweather | Literata | Lora |
-| Interface | Manrope | DM Sans | Nunito Sans |
+| Headings | Bricolage Grotesque Bold | Fraunces Medium | Gloock | Playfair Display Bold (italic on the Continue card) | Bricolage Grotesque Bold |
+| Reading text | Merriweather | Literata | Lora | Source Serif 4 | Merriweather |
+| Interface | Manrope | DM Sans | Nunito Sans | Outfit | Manrope |
 
 ### Illustration on the Continue card
 - **Tidepool:** layered cyan waves and a yellow sun.
 - **Nocturne:** a crescent moon, stars and dark hills.
+- **OLED Tidepool:** the Tidepool waves and sun drawn as thin glowing cyan and yellow lines on pure black, with no filled shapes.
+- **Marquee:** a gold cinema poster with a big red sun, a dark circle and a cream beam of light.
 - **Grove:** pastel circles (lilac, lime and mint) on peach.
 
 Each one is a simple vector drawing (Compose Canvas), not an image file.
@@ -70,6 +77,14 @@ Each one is a simple vector drawing (Compose Canvas), not an image file.
   is no motion.
 - Touch targets are at least 48dp, and every button has a visible focus state.
 
+## App icon
+
+Chosen: **Highlighted line** (number 5) on the **dark teal** background of icon number 2,
+`#0a2e38` (the Tidepool screen colour): lines of
+text with one highlighted in cyan `#62e3e0`, and a small yellow `#ffd166` sun. Built as an
+Android adaptive icon (background layer and foreground layer), plus a one-colour version for
+Android's themed icons. Source: `design ideas/reader-designs/icons.html` (number 16).
+
 ## Widgets
 
 The mock-ups are in `design ideas/reader-designs/widgets.html`: numbers 1 (Continue
@@ -80,7 +95,7 @@ illustration on Continue reading, and the accent and sun colours for numbers and
 ## Listening
 
 The listening player appears in 4 places. In the mock-up, the theme buttons switch all of
-them between Tidepool, Nocturne and Grove. The source is
+them between Tidepool, Nocturne, Grove and Marquee (OLED Tidepool follows the same layout). The source is
 `design ideas/reader-designs/listening.html`.
 
 1. **Media notification:** the theme's illustration as the picture, the chapter as the title,

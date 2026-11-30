@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -155,6 +156,7 @@ fun BottomNav(
             Triple(Screen.Library, "Library", Icons.Rounded.AutoStories),
             Triple(Screen.Highlights, "Highlights", Icons.Rounded.FormatQuote),
             Triple(Screen.Words, "Words", Icons.Rounded.Translate),
+            Triple(Screen.Settings, "Settings", Icons.Rounded.Settings),
         )
     Row(
         modifier
@@ -166,7 +168,7 @@ fun BottomNav(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items.forEach { (screen, label, icon) ->
-            NavItem(label, icon, nav.current == screen, Modifier.weight(1f)) { nav.tab(screen) }
+            NavItem(label, icon, nav.current == screen, Modifier.weight(if (nav.current == screen) 1.7f else 1f)) { nav.tab(screen) }
         }
     }
 }

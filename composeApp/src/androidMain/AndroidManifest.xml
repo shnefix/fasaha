@@ -2,10 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Listen: background playback with a media notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- The Mnemo inbox (signature permission: same signing key as Mnemo). -->
     <uses-permission android:name="app.mnemo.permission.INBOX" />
     <uses-permission android:name="app.mnemo.debug.permission.INBOX" />
     <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
         <provider android:authorities="app.mnemo.inbox" />
         <provider android:authorities="app.mnemo.debug.inbox" />
     </queries>
@@ -38,6 +44,10 @@
         <receiver android:name=".UpdatedReceiver" android:exported="false">
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>
+        <service
+            android:name=".ListenService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- Hands downloaded updates to the system installer. -->
         <provider
             android:name="androidx.core.content.FileProvider"

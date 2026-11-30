@@ -1,6 +1,7 @@
 package app.fasaha.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -40,10 +41,11 @@ import app.fasaha.data.TOPIC_COLORS
 import app.fasaha.db.Topic
 import app.fasaha.platform.Updater
 import app.fasaha.ui.AccentButton
+import app.fasaha.ui.BottomNav
 import app.fasaha.ui.ColorTile
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
-import app.fasaha.ui.TopBar
+import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeState
 import app.fasaha.ui.uiStyle
@@ -62,13 +64,13 @@ fun SettingsScreen(
     var deleting by remember { mutableStateOf<Topic?>(null) }
     var updateStatus by remember { mutableStateOf<String?>(null) }
 
-    Column(Modifier.fillMaxSize()) {
-        TopBar("Settings", onBack = { nav.back() })
+    Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.CenterHorizontally),
-            contentPadding = PaddingValues(20.dp),
+            Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.TopCenter),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item { Text("Settings", style = headingStyle(32)) }
             item { Section("Theme") }
             item { ThemePicker(theme) }
             item { Section("Topics") }
@@ -168,6 +170,7 @@ fun SettingsScreen(
                 updateStatus?.let { Text(it, style = uiStyle(14, color = c.text), modifier = Modifier.padding(top = 8.dp)) }
             }
         }
+        BottomNav(nav, Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).fillMaxWidth())
     }
 
     editing?.let { t ->

@@ -33,6 +33,13 @@ class Repository(
     /** Phase 2 word features. */
     val words = Words(q)
 
+    /** Listen (phase 5): one player for the whole app, shared with the Android media service. */
+    val listener by lazy {
+        app.fasaha.listen.Listener(this, app.fasaha.listen.speechEngine()).also { l ->
+            l.onActive = { app.fasaha.listen.listenActive(it) }
+        }
+    }
+
     fun topics(): Flow<List<Topic>> = q.allTopics().asFlow().mapToList(io)
 
     fun scripts(): Flow<List<AllScripts>> = q.allScripts().asFlow().mapToList(io)

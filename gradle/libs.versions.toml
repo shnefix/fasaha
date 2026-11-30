@@ -16,6 +16,7 @@ androidx-compose-ui-test = "1.12.1"
 
 [libraries]
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version = "1.1.1" }
+androidx-media = { module = "androidx.media:media", version = "1.7.1" }
 anthropic-java = { module = "com.anthropic:anthropic-java", version = "3.3.0" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }

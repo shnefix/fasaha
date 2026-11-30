@@ -82,6 +82,8 @@ const I=[
   s:`<rect width="108" height="108" fill="${C.acc}"/><circle cx="54" cy="54" r="38" fill="${C.bg}"/><path d="M24 54 Q54 26 84 54 Q54 82 24 54Z" fill="${C.ink}"/><circle cx="54" cy="54" r="11" fill="${C.sun}"/><circle cx="54" cy="54" r="4" fill="${C.dark}"/>`},
  {n:'Folded corner',d:'A deep teal page with its corner folded over in cyan, and a yellow dot marking your place.',
   s:`<rect width="108" height="108" fill="${C.deep}"/><path d="M60 108 L108 60 V108Z" fill="${C.acc}"/><path d="M60 108 L108 60 H74 a14 14 0 0 0 -14 14Z" fill="${C.mid}"/><g stroke="${C.ink}" stroke-width="5" stroke-linecap="round"><path d="M22 28 H80 M22 42 H80 M22 56 H64"/></g><circle cx="84" cy="84" r="6" fill="${C.sun}"/>`},
+ {n:'Highlighted line, dark teal',d:'Your choice: number 5 on the dark teal background of number 2.',
+  s:`<rect width="108" height="108" fill="${C.bg}"/><rect x="24" y="30" width="60" height="7" rx="3.5" fill="${C.ink}" opacity=".55"/><rect x="20" y="46" width="70" height="16" rx="5" fill="${C.acc}"/><rect x="26" y="50.5" width="56" height="7" rx="3.5" fill="${C.bg}"/><rect x="24" y="71" width="46" height="7" rx="3.5" fill="${C.ink}" opacity=".55"/><circle cx="82" cy="75" r="6" fill="${C.sun}"/>`},
 ];
 const svg=(i,cls)=>`<svg class="${cls}" viewBox="0 0 108 108" aria-hidden="true">${I[i].s}</svg>`;
 const grid=document.getElementById('grid');
@@ -96,5 +98,5 @@ function pick(i){
 }
 grid.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
 document.querySelectorAll('.shape button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.shape button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.className='mask-'+b.dataset.m});
-document.body.className='mask-squircle';pick(0);
+document.body.className='mask-squircle';pick(I.length-1);
 </script>

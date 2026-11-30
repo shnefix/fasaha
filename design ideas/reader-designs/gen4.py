@@ -1,7 +1,7 @@
 import os
 from gen import THEMES, D
 T = {t['slug']: t for t in THEMES}
-SK = ['tidepool', 'nocturne', 'grove']
+SK = ['tidepool', 'nocturne', 'grove', 'marquee']
 fonts = '&'.join(T[s]['fonts'] for s in SK)
 skin_css = '\n'.join(f'html[data-skin="{s}"]{{{T[s]["tokens"]}}}' for s in SK)
 
@@ -47,7 +47,7 @@ button:focus-visible{{outline:2px solid var(--focus);outline-offset:2px}}
 .cap{{margin:14px 6px 0;font-size:.88rem;color:var(--mute);max-width:46ch}}
 .cap b{{color:var(--ink)}}
 .cover{{display:none;width:100%;height:100%;object-fit:cover}}
-html[data-skin="tidepool"] .cv-tidepool,html[data-skin="nocturne"] .cv-nocturne,html[data-skin="grove"] .cv-grove{{display:block}}
+html[data-skin="tidepool"] .cv-tidepool,html[data-skin="nocturne"] .cv-nocturne,html[data-skin="grove"] .cv-grove,html[data-skin="marquee"] .cv-marquee{{display:block}}
 .ic svg,.pp svg,.big svg{{width:22px;height:22px;fill:currentColor;display:block}}
 .ic{{background:none;border:0;color:inherit;padding:8px;border-radius:50%;cursor:pointer}}
 .pp{{border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:var(--acc);color:var(--onacc);cursor:pointer}}
@@ -125,6 +125,7 @@ html[data-skin="tidepool"] .cv-tidepool,html[data-skin="nocturne"] .cv-nocturne,
   <button type="button" class="skin" data-s="tidepool" aria-pressed="true" style="--a:#0a2e38;--b:#62e3e0"><i></i>Tidepool</button>
   <button type="button" class="skin" data-s="nocturne" aria-pressed="false" style="--a:#11203a;--b:#f3c96a"><i></i>Nocturne</button>
   <button type="button" class="skin" data-s="grove" aria-pressed="false" style="--a:#13271f;--b:#d8ec7a"><i></i>Grove</button>
+  <button type="button" class="skin" data-s="marquee" aria-pressed="false" style="--a:#3a111c;--b:#f2b33d"><i></i>Marquee</button>
  </div>
  <div class="phones">
   <div><section class="phone shade" aria-label="Notification shade">

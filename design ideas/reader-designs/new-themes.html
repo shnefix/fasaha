@@ -1,0 +1,170 @@
+<title>Fasaha new themes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,wght@0,400;1,400&family=Space+Grotesk:wght@400;600&family=Unbounded:wght@600&family=Literata:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;600&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,400;1,400&family=Figtree:wght@400;600&family=Young+Serif&family=Source+Serif+4:ital,wght@0,400;1,400&family=Inter+Tight:wght@400;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,400;1,400&family=Work+Sans:wght@400;600&display=swap">
+<style>
+/* New themes: five more dark themes from the saved style photos, on the Tidepool layout */
+:root{color-scheme:dark;--bg:#100a24;--screen:#170f33;--frame:#241a4a;--ink:#f4f0ff;--mute:#a79cd0;--line:#3a2d70;--chipbg:#2a1f57;--acc:#ff4f9a;--onacc:#170f33;--focus:#ffe14d;--card1:#ff4f9a;--oncard1:#170f33;--card2:#231848;--card3:#ffe14d;--oncard3:#170f33;--hl:#ffe14d;--onhl:#170f33;--sheet:#ffe14d;--onsheet:#170f33;--ok:#4be0b0;--disp-w:400;--f-disp:"Anton",Impact,sans-serif;--f-read:"Newsreader",Georgia,serif;--f-body:"Space Grotesk",system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.intro h1{font-family:var(--f-disp);font-size:clamp(2rem,5vw,3.2rem);margin:0;line-height:1;text-wrap:balance}
+.intro p{max-width:42ch;margin:0;color:var(--mute);line-height:1.5}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px;align-items:start}
+.cap{font-size:.85rem;color:var(--mute);margin:12px 4px 0}
+.phone{position:relative;background:var(--screen);border-radius:38px;padding:22px 20px 20px;min-height:680px;max-width:380px;margin:0 auto;width:100%;overflow:hidden;display:flex;flex-direction:column;gap:16px;box-shadow:0 0 0 8px var(--frame)}
+.status{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:var(--f-disp);font-size:1.15rem}
+.pill{font-size:.72rem;padding:5px 10px;border-radius:99px;background:var(--chipbg);color:var(--ink)}
+h2{font-family:var(--f-disp);font-weight:var(--disp-w);font-size:2rem;line-height:1.02;margin:0;text-wrap:balance;overflow-wrap:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.78rem;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 11px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.hero{border-radius:24px;padding:18px;background:var(--card1);color:var(--oncard1);position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.hero .art{position:absolute;inset:0}
+.hero b{font-family:var(--f-disp);font-size:1.5rem;line-height:1.05;position:relative;font-weight:var(--disp-w)}
+.hero small{position:relative;opacity:.85}
+.bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--oncard1) 25%,transparent);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:33%;border-radius:9px;background:var(--oncard1)}
+.list{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--card2)}
+.row .tile{width:46px;height:46px;border-radius:12px;flex:none}
+.row div{min-width:0}
+.row b{display:block;font-size:.9rem}
+.row span{font-size:.75rem;color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{background:var(--card2);border-radius:16px;padding:10px}
+.stat span{font-size:.7rem;color:var(--mute);display:block}
+.stat b{font-family:var(--f-disp);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.nav{margin-top:auto;display:flex;justify-content:space-around;background:var(--card2);border-radius:99px;padding:8px;font-size:.75rem}
+.nav span{padding:6px 12px;border-radius:99px;color:var(--mute)}
+.nav span.on{background:var(--acc);color:var(--onacc)}
+.reader{font-family:var(--f-read);font-size:1.02rem;line-height:1.65;display:grid;gap:12px;overflow:hidden;flex:1}
+.reader p{margin:0}
+.chap{font-size:.78rem;color:var(--mute)}
+.hl{background:var(--hl);color:var(--onhl);padding:1px 2px;border-radius:3px}
+.word{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.word.on{background:var(--acc);color:var(--onacc);border-radius:4px;text-decoration:none;padding:0 3px}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;background:var(--sheet);color:var(--onsheet);border-radius:26px;padding:20px;display:grid;gap:8px;box-shadow:0 -10px 40px rgb(0 0 0 / .35)}
+.s-word{font-family:var(--f-disp);font-size:1.7rem;font-weight:var(--disp-w)}
+.s-pos{font-size:.78rem;opacity:.75}
+.s-def{margin:0;line-height:1.45}
+.s-ex{margin:0;font-family:var(--f-read);font-style:italic;opacity:.85;line-height:1.45;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--onsheet) 9%,transparent)}
+.s-btns{display:flex;gap:8px;margin-top:6px}
+.s-btns button{font:inherit;font-size:.85rem;font-weight:600;border:0;border-radius:99px;padding:11px 14px;cursor:pointer}
+.s-add{flex:1;background:var(--acc);color:var(--onacc)}
+.s-add.done{background:var(--ok);color:var(--onacc)}
+.s-close{background:transparent;color:var(--onsheet);box-shadow:inset 0 0 0 1px currentColor}
+.toolbar{display:flex;gap:6px;justify-content:space-between;font-size:.75rem;color:var(--mute)}
+.wcard{border-radius:22px;padding:16px;display:grid;gap:4px}
+.wcard b{font-family:var(--f-disp);font-size:1.3rem;font-weight:var(--disp-w)}
+.wcard span{font-size:.8rem;opacity:.85}
+.quote{border-radius:22px;padding:16px;background:var(--card2);font-family:var(--f-read);line-height:1.5}
+.quote small{display:block;font-family:var(--f-body);color:var(--mute);margin-top:8px;font-size:.72rem}
+.cta{margin-top:auto;font:inherit;font-weight:600;border:0;border-radius:99px;padding:14px;background:var(--acc);color:var(--onacc);cursor:pointer}
+button:focus-visible,.chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .25s ease-out}@keyframes up{from{transform:translateY(20px);opacity:0}}}
+
+html[data-skin="spotlight"]{--bg:#100a24;--screen:#170f33;--frame:#241a4a;--ink:#f4f0ff;--mute:#a79cd0;--line:#3a2d70;--chipbg:#2a1f57;--acc:#ff4f9a;--onacc:#170f33;--focus:#ffe14d;--card1:#ff4f9a;--oncard1:#170f33;--card2:#231848;--card3:#ffe14d;--oncard3:#170f33;--hl:#ffe14d;--onhl:#170f33;--sheet:#ffe14d;--onsheet:#170f33;--ok:#4be0b0;--disp-w:400;--f-disp:"Anton",Impact,sans-serif;--f-read:"Newsreader",Georgia,serif;--f-body:"Space Grotesk",system-ui,sans-serif}
+html[data-skin="vibe"]{--bg:#0d0a22;--screen:#140f2e;--frame:#221a4a;--ink:#f1edff;--mute:#a99fd6;--line:#342a6b;--chipbg:#251c55;--acc:#9b7bff;--onacc:#0d0a22;--focus:#9b7bff;--card1:#9b7bff;--oncard1:#0d0a22;--card2:#1f1844;--card3:#ff7eb6;--oncard3:#0d0a22;--hl:#4fe0c033;--onhl:#c8fff1;--sheet:#4fe0c0;--onsheet:#0d0a22;--ok:#ffd84d;--disp-w:600;--f-disp:"Unbounded",system-ui,sans-serif;--f-read:"Literata",Georgia,serif;--f-body:"Plus Jakarta Sans",system-ui,sans-serif}
+html[data-skin="ember"]{--bg:#170b07;--screen:#22110b;--frame:#341b12;--ink:#fbe9dc;--mute:#cfa48d;--line:#4d2a1c;--chipbg:#3a2016;--acc:#ff7a45;--onacc:#1c0d07;--focus:#ff7a45;--card1:#ff7a45;--oncard1:#1c0d07;--card2:#2e1810;--card3:#ffc94d;--oncard3:#1c0d07;--hl:#ff7a4540;--onhl:#ffd9c7;--sheet:#fbe9dc;--onsheet:#22110b;--ok:#8fcf8a;--disp-w:400;--f-disp:"DM Serif Display",Georgia,serif;--f-read:"Crimson Pro",Georgia,serif;--f-body:"Figtree",system-ui,sans-serif}
+html[data-skin="fjord"]{--bg:#0e141a;--screen:#141c24;--frame:#1f2a35;--ink:#e8eef3;--mute:#93a6b6;--line:#2c3b48;--chipbg:#1f2b37;--acc:#a9c7dd;--onacc:#0e141a;--focus:#a9c7dd;--card1:#3d5a72;--oncard1:#e8eef3;--card2:#1a2530;--card3:#e9b872;--oncard3:#0e141a;--hl:#a9c7dd30;--onhl:#dcebf5;--sheet:#a9c7dd;--onsheet:#0e141a;--ok:#9fd3b4;--disp-w:400;--f-disp:"Young Serif",Georgia,serif;--f-read:"Source Serif 4",Georgia,serif;--f-body:"Inter Tight",system-ui,sans-serif}
+html[data-skin="gallery"]{--bg:#141210;--screen:#1b1816;--frame:#2a2522;--ink:#f3ece6;--mute:#b3a79c;--line:#3b342f;--chipbg:#2b2522;--acc:#e07a5f;--onacc:#141210;--focus:#e07a5f;--card1:#81b29a;--oncard1:#141210;--card2:#25201d;--card3:#b8a1d9;--oncard3:#141210;--hl:#e07a5f38;--onhl:#ffd9cc;--sheet:#f3ece6;--onsheet:#1b1816;--ok:#81b29a;--disp-w:400;--f-disp:"Instrument Serif",Georgia,serif;--f-read:"Newsreader",Georgia,serif;--f-body:"Work Sans",system-ui,sans-serif}
+.art{display:none}
+html[data-skin="spotlight"] .art-spotlight{display:block}
+html[data-skin="vibe"] .art-vibe{display:block}
+html[data-skin="ember"] .art-ember{display:block}
+html[data-skin="fjord"] .art-fjord{display:block}
+html[data-skin="gallery"] .art-gallery{display:block}
+html[data-skin="spotlight"] h2{font-size:2.5rem}
+html[data-skin="vibe"] h2{font-size:1.6rem}
+html[data-skin="ember"] .reader{font-size:1.1rem}
+html[data-skin="gallery"] h2{font-size:2.3rem}
+    .skins{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-16px 0 14px}
+    .skins span{color:var(--mute);font-size:.9rem}
+    .skin{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:99px;padding:6px 14px 6px 6px;font:inherit;font-size:.9rem;cursor:pointer}
+    .skin i{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+    .skin[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+    .skin:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+    .why{margin:0 0 30px;color:var(--mute);max-width:70ch}
+    .why b{color:var(--ink)}
+    
+</style>
+<div class="wrap">
+ <div class="intro"><h1>Five more themes</h1><p>Five more dark themes, each taken from your saved style photos and shown on the Tidepool layout. Tap the dotted words in the middle screen to see how the word sheet works.</p></div>
+ <div class="skins"><span>Theme</span><button type="button" class="skin" data-s="spotlight" aria-pressed="true" style="--a:#170f33;--b:#ff4f9a"><i></i>1. Spotlight</button><button type="button" class="skin" data-s="vibe" aria-pressed="false" style="--a:#140f2e;--b:#9b7bff"><i></i>2. Vibe</button><button type="button" class="skin" data-s="ember" aria-pressed="false" style="--a:#22110b;--b:#ff7a45"><i></i>3. Ember</button><button type="button" class="skin" data-s="fjord" aria-pressed="false" style="--a:#141c24;--b:#a9c7dd"><i></i>4. Fjord</button><button type="button" class="skin" data-s="gallery" aria-pressed="false" style="--a:#1b1816;--b:#e07a5f"><i></i>5. Gallery</button></div>
+ <p class="why" id="why"></p>
+ <div class="phones">
+  <div>
+  <section class="phone" aria-label="Library screen">
+   <div class="status"><span>9:41</span><span>5G</span></div>
+   <div class="top"><span class="brand">Fasaha</span><span class="pill"><span class="mn-count">3</span> words saved</span></div>
+   <h2>Dive into a script</h2>
+   <div class="chips"><button type="button" class="chip on">History of tech</button><button type="button" class="chip">Science</button><button type="button" class="chip">Psychology</button><button type="button" class="chip">Space</button><button type="button" class="chip">Business</button><button type="button" class="chip">Philosophy</button></div>
+   <div class="hero"><svg class="art art-spotlight" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#ff4f9a"/><circle cx="235" cy="60" r="60" fill="#ffe14d"/><circle cx="235" cy="60" r="38" fill="#170f33"/></svg><svg class="art art-vibe" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#9b7bff"/><rect x="150" y="20" width="70" height="70" rx="16" fill="#ff7eb6"/><rect x="230" y="20" width="60" height="110" rx="16" fill="#ffd84d"/><rect x="150" y="100" width="70" height="80" rx="16" fill="#4fe0c0"/></svg><svg class="art art-ember" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#ff7a45"/><circle cx="210" cy="120" r="70" fill="#ffc94d"/><path d="M0 140 H300 V200 H0Z" fill="#c4452a"/><path d="M0 165 H300 V200 H0Z" fill="#7a2614"/></svg><svg class="art art-fjord" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#3d5a72"/><circle cx="235" cy="45" r="16" fill="#e9b872"/><path d="M60 150 L140 50 L220 150Z" fill="#1f2d3b"/><path d="M140 150 L210 75 L290 150Z" fill="#2c4256"/><path d="M118 77 L140 50 L162 77 L150 72 L140 82 L130 72Z" fill="#e8eef3"/><rect y="150" width="300" height="50" fill="#a9c7dd"/></svg><svg class="art art-gallery" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#81b29a"/><rect x="150" y="18" width="62" height="78" rx="6" fill="#e07a5f"/><circle cx="181" cy="57" r="18" fill="#f2cc8f"/><rect x="222" y="18" width="62" height="78" rx="6" fill="#b8a1d9"/><path d="M232 80 Q253 40 274 80Z" fill="#3d405b"/><rect x="150" y="106" width="134" height="40" rx="6" fill="#3d405b"/><path d="M160 136 Q190 112 220 136 T280 136" fill="none" stroke="#f2cc8f" stroke-width="5"/></svg><small>Continue, chapter 2 of 6</small><b>The Long Road to Thinking Machines</b><div class="bar"><i></i></div></div>
+   <div class="list"><div class="row"><div class="tile" style="background:var(--card3)"></div><div><b>How the Internet Was Wired</b><span>History of tech, 5 chapters</span></div></div><div class="row"><div class="tile" style="background:var(--acc)"></div><div><b>The Mind That Forgets</b><span>Psychology, 4 chapters</span></div></div></div>
+   <div class="nav"><span class="on">Library</span><span>Highlights</span><span>Words</span></div>
+  </section><p class="cap">Library: scripts sorted by topic</p></div>
+  <div>
+  <section class="phone" aria-label="Reader screen">
+   <div class="status"><span>9:41</span><span>5G</span></div>
+   <div class="toolbar"><span>Back</span><span>Chapter 1: The dream</span><span>Aa</span></div>
+   <div class="reader"><p>In the shadow of the Second World War, a quiet revolution began not with steel or fire, but with a question: <mark class="hl">Can a machine be built to think?</mark></p>
+<p>In 1943, Warren McCulloch and Walter Pitts introduced the first mathematical model of an artificial neuron. It was a simple mechanism: weighted inputs, a <button class="word" data-k="threshold" type="button">threshold</button>, and a binary on-or-off output. Yet from this single <button class="word" data-k="humble" type="button">humble</button> equation, every artificial neural network across history would <button class="word" data-k="descend" type="button">descend</button>.</p>
+<p>Then came the summer of 1956. That gathering marks the official birth of AI as an academic discipline. Optimism <button class="word" data-k="surge" type="button">surged</button>, and the press erupted with sweeping promises. <mark class="hl">The dream was alive, fueled by <button class="word" data-k="unbridled" type="button">unbridled</button> ambition and the dawn of computing.</mark></p>
+<p>Yet as the 1960s unfolded, the <button class="word" data-k="intoxicating" type="button">intoxicating</button> early promises ran headlong into the harsh limits of reality. The Lighthill Report delivered a <button class="word" data-k="scathing" type="button">scathing</button> verdict, and the once-<button class="word" data-k="boisterous" type="button">boisterous</button> dreamers fell silent.</p></div>
+   <div class="sheet" id="sheet" hidden>
+     <div class="s-word"></div><div class="s-pos"></div>
+     <p class="s-def"></p><p class="s-ex"></p>
+     <div class="s-btns"><button type="button" class="s-close">Close</button><button type="button" class="s-add">Add to Mnemo</button></div>
+   </div>
+  </section><p class="cap">Reader: highlights plus tap-to-explain words</p></div>
+  <div>
+  <section class="phone" aria-label="Highlights screen">
+   <div class="status"><span>9:41</span><span>5G</span></div>
+   <div class="top"><span class="brand">My highlights</span><span class="pill">History of tech</span></div>
+   <div class="stats"><div class="stat"><span>Highlights</span><b>18</b></div><div class="stat"><span>Words</span><b class="mn-count">3</b></div><div class="stat"><span>Scripts</span><b>4</b></div></div>
+   <div class="quote">The long road to thinking machines has always been built by those who keep working through the winter.<small>The Long Road to Thinking Machines, conclusion</small></div>
+   <div class="quote">Hype overpromises what technology can currently deliver.<small>Conclusion</small></div>
+   <div class="wcard" style="background:var(--card1);color:var(--oncard1)"><b>unbridled</b><span>Wild and uncontrolled, with nothing holding it back.</span></div><div class="wcard" style="background:var(--card3);color:var(--oncard3)"><b>scathing</b><span>Severely critical; harsh and cutting.</span></div>
+   <button type="button" class="cta">Send all new words to Mnemo</button>
+  </section><p class="cap">Highlights and saved words, ready for Mnemo</p></div>
+ </div>
+</div>
+
+<script>
+const W = {"threshold": ["noun", "/\u02c8\u03b8re\u0283.ho\u028ald/", "The level a value must reach before something happens.", "The alarm only rings once the noise passes a certain threshold."], "humble": ["adjective", "/\u02c8h\u028cm.b\u0259l/", "Simple and modest; not large or important-looking.", "The company grew from humble beginnings in a garage."], "descend": ["verb", "/d\u026a\u02c8send/", "To come from an earlier ancestor or origin.", "All modern dogs descend from wolves."], "surge": ["verb", "/s\u025c\u02d0rd\u0292/", "To rise suddenly and strongly.", "Ticket sales surged after the first review came out."], "unbridled": ["adjective", "/\u028cn\u02c8bra\u026a.d\u0259ld/", "Wild and uncontrolled, with nothing holding it back.", "She spoke about the project with unbridled enthusiasm."], "intoxicating": ["adjective", "/\u026an\u02c8t\u0251\u02d0k.s\u026a.ke\u026a.t\u026a\u014b/", "So exciting that it affects your judgement.", "The intoxicating smell of fresh bread filled the street."], "scathing": ["adjective", "/\u02c8ske\u026a.\u00f0\u026a\u014b/", "Severely critical; harsh and cutting.", "The film received a scathing review in the morning paper."], "boisterous": ["adjective", "/\u02c8b\u0254\u026a.st\u0259r.\u0259s/", "Noisy, energetic and full of life.", "A boisterous crowd cheered outside the stadium."]};
+const sheet = document.getElementById('sheet');
+let cur = null;
+document.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => open(b.dataset.k, b)));
+function open(k, b) {
+  const w = W[k]; cur = k;
+  document.querySelectorAll('.word').forEach(x => x.classList.toggle('on', x === b));
+  sheet.querySelector('.s-word').textContent = k;
+  sheet.querySelector('.s-pos').textContent = w[0] + '  ' + w[1];
+  sheet.querySelector('.s-def').textContent = w[2];
+  sheet.querySelector('.s-ex').textContent = w[3];
+  const add = sheet.querySelector('.s-add');
+  add.textContent = saved.has(k) ? 'Added to Mnemo' : 'Add to Mnemo';
+  add.classList.toggle('done', saved.has(k));
+  sheet.hidden = false;
+}
+const saved = new Set();
+sheet.querySelector('.s-add').addEventListener('click', e => {
+  saved.add(cur); e.currentTarget.textContent = 'Added to Mnemo'; e.currentTarget.classList.add('done');
+  document.querySelectorAll('.mn-count').forEach(n => n.textContent = 2 + saved.size);
+});
+sheet.querySelector('.s-close').addEventListener('click', () => { sheet.hidden = true; document.querySelectorAll('.word').forEach(x => x.classList.remove('on')); });
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  c.parentElement.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+}));
+open('unbridled', document.querySelector('[data-k="unbridled"]'));
+</script>
+<script>
+    const INFO={"spotlight": "<b>Spotlight</b>, from your Stage photo. Loud concert-poster energy: deep violet, hot pink and lemon with tall condensed headings.", "vibe": "<b>Vibe</b>, from your Vibe photo. Deep indigo with playful candy blocks of purple, pink, mint and yellow. Fun for evening reading.", "ember": "<b>Ember</b>, from your Muse and Rise photo. A warm sunrise: dark cocoa with orange, coral and a golden sun. Cosy and warm on the eyes.", "fjord": "<b>Fjord</b>, from your Fjord photo. Calm Nordic slate with icy blue and snowy mountains. Quiet and focused, the most restful one.", "gallery": "<b>Gallery</b>, from your Frame and Palette photo. An art gallery at night: warm charcoal with terracotta, sage and lilac tiles, like framed paintings."};const root=document.documentElement;
+    function skin(s){root.dataset.skin=s;document.getElementById('why').innerHTML=INFO[s];document.querySelectorAll('.skin').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))}
+    document.querySelectorAll('.skin').forEach(b=>b.onclick=()=>skin(b.dataset.s));skin('spotlight');
+    </script>
