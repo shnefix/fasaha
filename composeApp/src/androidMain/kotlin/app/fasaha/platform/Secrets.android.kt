@@ -68,11 +68,18 @@ actual object Speech {
                     ready = status == TextToSpeech.SUCCESS
                     if (ready) {
                         tts?.language = Locale.UK
+                        // The narrator picked in the player reads words here too.
+                        Prefs.get(app.fasaha.listen.Listener.VOICE)?.ifBlank { null }?.let { n ->
+                            tts?.voices?.firstOrNull { it.name == n }?.let { tts?.voice = it }
+                        }
                         pending?.let { tts?.speak(it, TextToSpeech.QUEUE_FLUSH, null, "fasaha") }
                         pending = null
                     }
                 }
         } else if (ready) {
+            Prefs.get(app.fasaha.listen.Listener.VOICE)?.ifBlank { null }?.let { n ->
+                t.voices?.firstOrNull { it.name == n }?.let { if (t.voice?.name != n) t.voice = it }
+            }
             t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "fasaha")
         }
     }

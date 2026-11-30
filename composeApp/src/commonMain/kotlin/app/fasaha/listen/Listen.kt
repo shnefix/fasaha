@@ -24,7 +24,19 @@ interface SpeechEngine {
     )
 
     fun stop()
+
+    /** The narrator voices you can pick from (none where the platform has no voices). */
+    fun voices(onReady: (List<NarratorVoice>) -> Unit) = onReady(emptyList())
+
+    /** Uses the voice named [name] from now on, or the system default when null. */
+    fun setVoice(name: String?) {}
 }
+
+/** One narrator voice: [name] is the platform's id, [label] is what the picker shows. */
+data class NarratorVoice(
+    val name: String,
+    val label: String,
+)
 
 /** The sleep timer: off, minutes, or the end of the current chapter. */
 sealed interface SleepTimer {
@@ -146,6 +158,22 @@ class Listener(
         _state.value = _state.value.copy(active = false, sleep = SleepTimer.Off, range = IntRange.EMPTY)
     }
 
+    fun voices(onReady: (List<NarratorVoice>) -> Unit) = engine.voices(onReady)
+
+    /** The chosen narrator voice, or null for the system default. */
+    fun voice(): String? = Prefs.get(VOICE)?.ifBlank { null }
+
+    /** Picks a narrator and says a short line in it, so you can hear it. */
+    fun setVoice(name: String?) {
+        Prefs.set(VOICE, name ?: "")
+        engine.setVoice(name)
+        if (_state.value.playing) {
+            speakAt(_state.value.sentence)
+        } else {
+            engine.speak("This is how I sound when I read your stories.", _state.value.rate) { }
+        }
+    }
+
     fun setRate(rate: Float) {
         _state.value = _state.value.copy(rate = rate)
         Prefs.set(RATE, rate.toString())
@@ -202,6 +230,7 @@ class Listener(
 
     companion object {
         const val RATE = "listen.rate"
+        const val VOICE = "listen.voice"
         const val POSITION = "listen.position"
     }
 }
