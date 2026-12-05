@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
@@ -28,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -78,11 +79,12 @@ fun GetStoriesScreen(
     val scope = rememberCoroutineScope()
     val index by CatalogState.index.collectAsState()
     var error by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf<String?>(null) }
-    var status by remember { mutableStateOf<String?>(null) }
-    // Bumped after an install so the buttons re-read the installed versions.
-    var installs by remember { mutableIntStateOf(0) }
-    val installed by produceState(emptyMap<String, Int>(), installs, repo.scripts().collectAsState(null).value) {
+    val dl by repo.downloads.state.collectAsState()
+    val busy = dl.busy
+    val status = dl.status
+    val scriptsFlow = remember { repo.scripts() }
+    val scripts by scriptsFlow.collectAsState(null)
+    val installed by produceState(emptyMap<String, Int>(), dl.installs, scripts) {
         value = repo.catalog.installed()
     }
 
@@ -93,31 +95,9 @@ fun GetStoriesScreen(
 
     val entries = index?.stories.orEmpty()
     val updates = CatalogState.updates(installed)
+    val missing = entries.filter { it.id !in installed }
 
-    fun get(list: List<CatalogEntry>) {
-        if (busy != null || list.isEmpty()) return
-        val had = list.count { installed.containsKey(it.id) }
-        scope.launch {
-            var done = 0
-            var failed: String? = null
-            for ((i, e) in list.withIndex()) {
-                busy = e.id
-                status = if (list.size > 1) "Updating ${i + 1} of ${list.size}…" else "Downloading ${e.name}…"
-                runCatching { withContext(Dispatchers.Default) { repo.catalog.download(e) } }
-                    .onSuccess { done++ }
-                    .onFailure { failed = it.message }
-                installs++
-            }
-            busy = null
-            status =
-                when {
-                    failed != null -> "Download failed: $failed. Check your connection and try again."
-                    list.size == 1 && had == 1 -> "${list[0].name} is updated."
-                    list.size == 1 -> "${list[0].name} is on your shelf."
-                    else -> "$done stories updated."
-                }
-        }
-    }
+    fun get(list: List<CatalogEntry>) = repo.downloads.get(list, installed)
 
     Column(Modifier.fillMaxSize()) {
         TopBar("Get stories", onBack = { nav.back() })
@@ -143,7 +123,7 @@ fun GetStoriesScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    val full: androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+                    val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
                     item(span = full) {
                         Text(
                             "New stories and new versions arrive here without an app update. Your highlights stay when a story is updated.",
@@ -161,6 +141,23 @@ fun GetStoriesScreen(
                                     )
                                     Spacer(Modifier.height(10.dp))
                                     AccentButton("Update all", enabled = busy == null) { get(updates) }
+                                }
+                            }
+                        }
+                    }
+                    if (missing.size > 1) {
+                        item(span = full) {
+                            FCard(Modifier.fillMaxWidth()) {
+                                Row(
+                                    Modifier.padding(start = 18.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        "${missing.size} stories you don't have yet",
+                                        style = uiStyle(15, FontWeight.Medium, c.text),
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    AccentButton("Download all", enabled = busy == null) { get(missing) }
                                 }
                             }
                         }

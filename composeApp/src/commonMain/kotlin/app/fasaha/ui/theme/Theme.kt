@@ -1,6 +1,9 @@
 package app.fasaha.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -10,11 +13,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.fasaha.platform.Prefs
+import app.fasaha.platform.refreshWidgets
 import fasaha.composeapp.generated.resources.Res
 import fasaha.composeapp.generated.resources.bricolage_700
 import fasaha.composeapp.generated.resources.bricolage_800
@@ -294,7 +299,7 @@ class ThemeState(
         id = t
         Prefs.set(Prefs.THEME, t.name)
         // Widgets follow the app's theme at once.
-        app.fasaha.platform.refreshWidgets()
+        refreshWidgets()
     }
 
     fun setText(
@@ -349,13 +354,13 @@ fun FasahaTheme(
             error = Color(0xFFFF8A80),
         )
     // Material parts (dialogs, fields, buttons) use the theme's fonts and soft, rounded shapes.
-    val base = androidx.compose.material3.Typography()
+    val base = Typography()
 
-    fun androidx.compose.ui.text.TextStyle.ui() = copy(fontFamily = fonts.ui)
+    fun TextStyle.ui() = copy(fontFamily = fonts.ui)
 
-    fun androidx.compose.ui.text.TextStyle.head() = copy(fontFamily = fonts.heading, fontWeight = fonts.headingWeight)
+    fun TextStyle.head() = copy(fontFamily = fonts.heading, fontWeight = fonts.headingWeight)
     val type =
-        androidx.compose.material3.Typography(
+        Typography(
             displayLarge = base.displayLarge.head(),
             displayMedium = base.displayMedium.head(),
             displaySmall = base.displaySmall.head(),
@@ -373,22 +378,17 @@ fun FasahaTheme(
             labelSmall = base.labelSmall.ui(),
         )
     val shapes =
-        androidx.compose.material3.Shapes(
+        Shapes(
             extraSmall =
-                androidx.compose.foundation.shape
-                    .RoundedCornerShape(14.dp),
+                RoundedCornerShape(14.dp),
             small =
-                androidx.compose.foundation.shape
-                    .RoundedCornerShape(14.dp),
+                RoundedCornerShape(14.dp),
             medium =
-                androidx.compose.foundation.shape
-                    .RoundedCornerShape(20.dp),
+                RoundedCornerShape(20.dp),
             large =
-                androidx.compose.foundation.shape
-                    .RoundedCornerShape(24.dp),
+                RoundedCornerShape(24.dp),
             extraLarge =
-                androidx.compose.foundation.shape
-                    .RoundedCornerShape(28.dp),
+                RoundedCornerShape(28.dp),
         )
     CompositionLocalProvider(LocalColors provides c, LocalFonts provides fonts, LocalThemeState provides state) {
         MaterialTheme(colorScheme = scheme, typography = type, shapes = shapes, content = content)

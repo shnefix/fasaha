@@ -15,6 +15,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -36,7 +38,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +51,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,6 +60,7 @@ import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.LocalFonts
+import kotlinx.coroutines.flow.Flow
 
 val CardShape = RoundedCornerShape(24.dp)
 val SheetShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
@@ -84,7 +91,7 @@ fun FCard(
     outline: Color? = LocalColors.current.card2Outline,
     shape: Shape = CardShape,
     onClick: (() -> Unit)? = null,
-    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
+    content: @Composable BoxScope.() -> Unit,
 ) {
     var m = modifier.clip(shape).background(fill)
     if (outline != null) m = m.border(1.dp, outline, shape)
@@ -295,7 +302,7 @@ fun EmptyState(
     onAction: () -> Unit = {},
 ) {
     val c = LocalColors.current
-    androidx.compose.foundation.layout.Column(
+    Column(
         modifier.fillMaxWidth().padding(vertical = 40.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -303,12 +310,26 @@ fun EmptyState(
             Icon(icon, null, tint = c.accent, modifier = Modifier.size(32.dp))
         }
         Spacer(Modifier.height(16.dp))
-        Text(title, style = headingStyle(20), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(title, style = headingStyle(20), textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
-        Text(text, style = uiStyle(14, color = c.muted).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+        Text(text, style = uiStyle(14, color = c.muted).copy(textAlign = TextAlign.Center))
         if (action != null) {
             Spacer(Modifier.height(18.dp))
             AccentButton(action, onClick = onAction)
         }
     }
+}
+
+/**
+ * Collects the flow [make] builds, building it again only when [keys] change. A flow made inline
+ * (`repo.scripts().collectAsState()`) is a new one on every redraw, which restarts its query each time.
+ */
+@Composable
+fun <T> rememberFlowState(
+    initial: T,
+    vararg keys: Any?,
+    make: () -> Flow<T>,
+): State<T> {
+    val flow = remember(*keys) { make() }
+    return flow.collectAsState(initial)
 }

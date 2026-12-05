@@ -3,6 +3,7 @@ package app.fasaha.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +16,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MergeType
+import androidx.compose.material.icons.automirrored.rounded.MergeType
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -23,7 +24,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,8 +46,11 @@ import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
 import app.fasaha.ui.TopBar
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.uiStyle
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 @Composable
@@ -74,7 +77,7 @@ fun AddScriptScreen(
 ) {
     val c = LocalColors.current
     val scope = rememberCoroutineScope()
-    val topics by repo.topics().collectAsState(emptyList())
+    val topics by rememberFlowState(emptyList()) { repo.topics() }
     var text by remember { mutableStateOf("") }
     var title by remember { mutableStateOf("") }
     var source by remember { mutableStateOf("paste") }
@@ -84,7 +87,7 @@ fun AddScriptScreen(
     var review by remember { mutableStateOf(false) }
     var writing by remember { mutableStateOf(false) }
     var writeError by remember { mutableStateOf<String?>(null) }
-    var writeJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var writeJob by remember { mutableStateOf<Job?>(null) }
     val chapters = remember { mutableStateListOf<SplitChapter>() }
     LaunchedEffect(topics) { if (topicId == null) topicId = topics.firstOrNull()?.id }
 
@@ -104,8 +107,7 @@ fun AddScriptScreen(
                 LazyColumn(
                     Modifier.widthIn(max = 720.dp).fillMaxSize(),
                     contentPadding =
-                        androidx.compose.foundation.layout
-                            .PaddingValues(20.dp),
+                        PaddingValues(20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     item {
@@ -131,7 +133,7 @@ fun AddScriptScreen(
                                                 .onSuccess { full ->
                                                     Splitter.split(full).suggestedTitle?.let { title = it }
                                                 }.onFailure { e ->
-                                                    if (e !is kotlinx.coroutines.CancellationException) {
+                                                    if (e !is CancellationException) {
                                                         writeError =
                                                             e.message ?: "Writing failed."
                                                     }
@@ -204,8 +206,7 @@ fun AddScriptScreen(
                 LazyColumn(
                     Modifier.widthIn(max = 720.dp).fillMaxSize(),
                     contentPadding =
-                        androidx.compose.foundation.layout
-                            .PaddingValues(20.dp),
+                        PaddingValues(20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     item {
@@ -231,7 +232,7 @@ fun AddScriptScreen(
                                             val prev = chapters[i - 1]
                                             chapters[i - 1] = prev.copy(body = prev.body + "\n\n" + ch.body)
                                             chapters.removeAt(i)
-                                        }) { Icon(Icons.Rounded.MergeType, "Join with the chapter above", tint = c.muted) }
+                                        }) { Icon(Icons.AutoMirrored.Rounded.MergeType, "Join with the chapter above", tint = c.muted) }
                                     }
                                 }
                                 Text(

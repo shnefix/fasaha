@@ -1,6 +1,11 @@
 package app.fasaha.platform
 
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -15,6 +20,7 @@ expect fun appDataDir(): String
 
 expect fun readAppFile(name: String): String?
 
+/** Replaces the file whole: a crash leaves the old copy or the new one, never half of each. */
 expect fun writeAppFile(
     name: String,
     text: String,
@@ -37,17 +43,27 @@ expect fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit
 @Composable
 expect fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, text: String) -> Unit
 
-/** Tiny key/value preferences in `prefs.json`. */
+/**
+ * Tiny key/value preferences in `prefs.json`. Reads come from memory; writes update memory at
+ * once and reach the file on a background thread (the file is replaced whole, never half-written).
+ */
 object Prefs {
     private const val FILE = "prefs.json"
     private var cache: MutableMap<String, String>? = null
+    private var dirty = false
+    private val writer = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
+
+    private fun parse(text: String?): Map<String, String>? =
+        text?.let { t -> runCatching { Json.parseToJsonElement(t).jsonObject.mapValues { (_, v) -> v.jsonPrimitive.content } }.getOrNull() }
 
     private fun load(): MutableMap<String, String> =
-        cache ?: (
-            runCatching {
-                readAppFile(FILE)?.let { Json.parseToJsonElement(it).jsonObject.mapValues { (_, v) -> v.jsonPrimitive.content } }
-            }.getOrNull()?.toMutableMap() ?: mutableMapOf()
-        ).also { cache = it }
+        cache ?: run {
+            val text = runCatching { readAppFile(FILE) }.getOrNull()
+            val parsed = parse(text)
+            // Keep an unreadable file for rescue instead of writing over it.
+            if (text != null && parsed == null) runCatching { writeAppFile("$FILE.unreadable", text) }
+            (parsed ?: emptyMap()).toMutableMap().also { cache = it }
+        }
 
     @kotlin.jvm.Synchronized
     fun get(key: String): String? = load()[key]
@@ -58,8 +74,32 @@ object Prefs {
         value: String,
     ) {
         val map = load()
+        if (map[key] == value) return
         map[key] = value
-        runCatching { writeAppFile(FILE, Json.encodeToString(JsonObject(map.mapValues { JsonPrimitive(it.value) }))) }
+        if (!dirty) {
+            dirty = true
+            writer.launch { flush() }
+        }
+    }
+
+    /** What to write, or null when the file is up to date. */
+    @kotlin.jvm.Synchronized
+    private fun pending(): String? {
+        if (!dirty) return null
+        dirty = false
+        return Json.encodeToString(JsonObject(load().mapValues { JsonPrimitive(it.value) }))
+    }
+
+    /** Writes waiting changes to the file now (the background writer calls this too). */
+    fun flush() = PrefsFile.write(::pending)
+
+    private object PrefsFile {
+        /** One writer at a time, so an older copy never lands after a newer one. */
+        @kotlin.jvm.Synchronized
+        fun write(next: () -> String?) {
+            val text = next() ?: return
+            runCatching { writeAppFile(FILE, text) }
+        }
     }
 
     const val THEME = "theme"
@@ -72,11 +112,9 @@ object Prefs {
 
     /** Show only this topic's stories on the home page (a topic id), or every story when unset. */
     const val HOME_TOPIC = "home.topic"
-    const val UPDATE_CHECKED_AT = "update.checkedAt"
 
     /** A version the user chose to skip: not offered again on launch. */
     const val UPDATE_SKIPPED = "update.skipped"
-    const val LAST_VERSION = "lastVersion"
     const val SUMMARIES = "summaries"
 }
 

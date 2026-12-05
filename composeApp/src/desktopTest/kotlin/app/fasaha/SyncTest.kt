@@ -20,6 +20,8 @@ import kotlin.test.assertTrue
 private class FakeAccount {
     var json: String? = null
     var hash: String? = null
+    val blobs = mutableMapOf<String, String>()
+    var blobsSent = 0
 }
 
 private class FakeCloud(
@@ -50,6 +52,13 @@ private class FakeCloud(
         account.json = json
         account.hash = hash
     }
+
+    override suspend fun putBlobs(blobs: Map<String, String>) {
+        account.blobs += blobs
+        account.blobsSent += blobs.size
+    }
+
+    override suspend fun getBlobs(hashes: Collection<String>) = account.blobs.filterKeys { it in hashes }
 
     override fun hash(text: String) = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 }
@@ -202,6 +211,104 @@ class SyncTest {
                 b.repo.words
                     .savedLemmas()
                     .first(),
+            )
+        }
+
+    @Test
+    fun aDeletionIsNotUndoneWhenBothPhonesChanged() =
+        runBlocking<Unit> {
+            val a = Phone(account)
+            val b = Phone(account)
+            val id = a.addScript("Rockets", "The first rocket rose.")
+            a.repo.addHighlight(
+                a.repo
+                    .chapters(id)
+                    .first()
+                    .id,
+                0,
+                9,
+                "The first",
+            )
+            a.syncNow()
+            b.syncNow()
+            // a deletes the highlight while b changes something else: the merge must keep it deleted.
+            a.repo.deleteHighlight(
+                a.repo
+                    .highlights()
+                    .first()
+                    .single()
+                    .id,
+            )
+            b.repo.words.markKnown("rocket")
+            a.syncNow()
+            assertEquals(Sync.Outcome.Merged, b.syncNow())
+            assertTrue(
+                b.repo
+                    .highlights()
+                    .first()
+                    .isEmpty(),
+                "the deleted highlight stays deleted",
+            )
+            assertEquals(Sync.Outcome.Downloaded, a.syncNow())
+            assertTrue(
+                a.repo
+                    .highlights()
+                    .first()
+                    .isEmpty(),
+            )
+            assertEquals(
+                listOf("rocket"),
+                a.repo.words
+                    .known()
+                    .first()
+                    .map { it.lemma },
+            )
+        }
+
+    @Test
+    fun storyTextsGoUpOnceAndSnapshotsStaySmall() =
+        runBlocking<Unit> {
+            val a = Phone(account)
+            val body = "A long story about the sea. ".repeat(400)
+            val id = a.addScript("Sea", body)
+            a.syncNow()
+            val first = account.blobsSent
+            assertEquals(1, first, "the text went up once (the script and its one chapter share it)")
+            assertTrue(account.json!!.length < body.length, "the snapshot names the texts instead of holding them")
+            a.repo.savePosition(id, 0, 3)
+            assertEquals(Sync.Outcome.Uploaded, a.syncNow())
+            assertEquals(first, account.blobsSent, "an unchanged text isn't sent again")
+            val b = Phone(account)
+            assertEquals(Sync.Outcome.Merged, b.syncNow())
+            assertEquals(
+                body,
+                b.repo
+                    .chapters(
+                        b.repo
+                            .scripts()
+                            .first()
+                            .single()
+                            .id,
+                    ).single()
+                    .body,
+            )
+        }
+
+    @Test
+    fun aRestoreStopsWhenTheLibraryChangedMeanwhile() =
+        runBlocking<Unit> {
+            val a = Phone(account)
+            a.addScript("Rockets", "The first rocket rose.")
+            val backup = Backup(a.driver, FasahaDatabase(a.driver))
+            val snapshot = backup.export()
+            kotlin.test.assertFailsWith<Backup.LocalChanged> { backup.restore(snapshot) { false } }
+            assertEquals(
+                1,
+                a.repo
+                    .scripts()
+                    .first()
+                    .size,
+                "nothing was replaced",
             )
         }
 }

@@ -25,6 +25,18 @@ interface SpeechEngine {
 
     fun stop()
 
+    /**
+     * Lines [text] up to start right after what is playing (no pause between sentences); [onStart]
+     * when it begins, [onDone] when it ends. Returns false when this engine can't (then the caller
+     * speaks it when the current one is done).
+     */
+    fun queue(
+        text: String,
+        rate: Float,
+        onStart: () -> Unit,
+        onDone: (error: Boolean) -> Unit,
+    ): Boolean = false
+
     /** The narrator voices you can pick from (none where the platform has no voices). */
 
     fun voices(onReady: (List<NarratorVoice>) -> Unit) = onReady(emptyList())
@@ -85,6 +97,9 @@ class Listener(
 
     /** Bumped on every new utterance, so a late onDone from a stopped one is ignored. */
     private var token = 0
+
+    /** The sentence already lined up after the one playing (gapless), or -1. */
+    private var queued = -1
     private var sleepJob: Job? = null
 
     /** Called when playback starts or stops (Android starts/stops the foreground service). */
@@ -97,19 +112,7 @@ class Listener(
         scriptId: Long,
         chapterIdx: Int,
         offset: Int = 0,
-    ) {
-        scope.launch {
-            if (scriptId != _state.value.scriptId || chapters.isEmpty()) {
-                chapters = repo.chapters(scriptId)
-                _state.value = _state.value.copy(scriptId = scriptId, scriptTitle = repo.script(scriptId)?.title.orEmpty())
-            }
-            val ch = chapters.getOrNull(chapterIdx) ?: return@launch
-            sentences = Sentences.all(ch.body)
-            val i = sentences.indexOfFirst { offset <= it.last }.coerceAtLeast(0)
-            _state.value = _state.value.copy(chapterIdx = chapterIdx, chapterTitle = ch.title, active = true)
-            speakAt(i)
-        }
-    }
+    ) = start(scriptId, chapterIdx, reload = false) { sentences.indexOfFirst { offset <= it.last }.coerceAtLeast(0) }
 
     /** Resumes where it was saved (after a restart), or plays [scriptId] from its start. */
     fun resumeOrPlay(
@@ -118,16 +121,28 @@ class Listener(
     ) {
         val saved = Prefs.get(POSITION)?.split(":")?.mapNotNull { it.toLongOrNull() }
         if (saved != null && saved.size == 3 && saved[0] == scriptId && saved[1].toInt() == chapterIdx) {
-            scope.launch {
-                chapters = repo.chapters(scriptId)
-                _state.value = _state.value.copy(scriptId = scriptId, scriptTitle = repo.script(scriptId)?.title.orEmpty())
-                val ch = chapters.getOrNull(chapterIdx) ?: return@launch
-                sentences = Sentences.all(ch.body)
-                _state.value = _state.value.copy(chapterIdx = chapterIdx, chapterTitle = ch.title, active = true)
-                speakAt(saved[2].toInt().coerceIn(0, (sentences.size - 1).coerceAtLeast(0)))
-            }
+            start(scriptId, chapterIdx, reload = true) { saved[2].toInt().coerceIn(0, (sentences.size - 1).coerceAtLeast(0)) }
         } else {
             play(scriptId, chapterIdx)
+        }
+    }
+
+    /** Loads the script (when needed) and the chapter, then speaks from the sentence [at] picks. */
+    private fun start(
+        scriptId: Long,
+        chapterIdx: Int,
+        reload: Boolean,
+        at: () -> Int,
+    ) {
+        scope.launch {
+            if (reload || scriptId != _state.value.scriptId || chapters.isEmpty()) {
+                chapters = repo.chapters(scriptId)
+                _state.value = _state.value.copy(scriptId = scriptId, scriptTitle = repo.script(scriptId)?.title.orEmpty())
+            }
+            val ch = chapters.getOrNull(chapterIdx) ?: return@launch
+            sentences = Sentences.all(ch.body)
+            _state.value = _state.value.copy(chapterIdx = chapterIdx, chapterTitle = ch.title, active = true)
+            speakAt(at())
         }
     }
 
@@ -149,8 +164,23 @@ class Listener(
 
     fun previous() = speakAt((_state.value.sentence - 1).coerceAtLeast(0))
 
-    /** About ten seconds back: two sentences, or to the chapter start. */
-    fun back10() = speakAt((_state.value.sentence - 2).coerceAtLeast(0))
+    /**
+     * Ten seconds back: back over whole sentences until about ten seconds of reading is covered
+     * (about 25 words at normal speed, more when reading faster).
+     */
+    fun back10() = speakAt(back10From(_state.value.sentence))
+
+    internal fun back10From(current: Int): Int {
+        val body = chapterBody
+        val target = 25 * _state.value.rate
+        var i = current.coerceAtMost(sentences.size)
+        var words = 0
+        while (i > 0 && words < target) {
+            i--
+            words += body.substring(sentences[i].first, sentences[i].last + 1).split(' ').count { it.isNotBlank() }
+        }
+        return i
+    }
 
     /** Closes the player (the notification's close button). */
     fun close() {
@@ -211,6 +241,7 @@ class Listener(
         if (i >= sentences.size) {
             // End of chapter: stop for the timer, or go on to the next chapter, or stop at the end.
             if (st.sleep == SleepTimer.EndOfChapter || st.chapterIdx + 1 >= chapters.size) {
+                if (st.chapterIdx + 1 >= chapters.size) scope.launch { repo.markFinished(st.scriptId) }
                 pause()
                 _state.value = _state.value.copy(sleep = SleepTimer.Off)
                 return
@@ -222,16 +253,52 @@ class Listener(
             speakAt(0)
             return
         }
-        val r = sentences[i]
-        val body = chapterBody
-        val text = body.substring(r.first, r.last + 1)
         val my = ++token
-        _state.value = _state.value.copy(sentence = i, range = r, sentenceText = text, playing = true, active = true)
-        Prefs.set(POSITION, "${st.scriptId}:${_state.value.chapterIdx}:$i")
+        queued = -1
+        show(i)
         onActive(true)
-        engine.speak(text, _state.value.rate) { _ ->
-            scope.launch { if (my == token && _state.value.playing) speakAt(i + 1) }
-        }
+        engine.speak(textOf(i), _state.value.rate) { _ -> scope.launch { if (my == token && _state.value.playing) finished(my, i) } }
+        lineUp(my, i + 1)
+    }
+
+    private fun textOf(i: Int): String = sentences[i].let { r -> chapterBody.substring(r.first, r.last + 1) }
+
+    /** Lights up sentence [i] and remembers the place. */
+    private fun show(i: Int) {
+        _state.value = _state.value.copy(sentence = i, range = sentences[i], sentenceText = textOf(i), playing = true, active = true)
+        Prefs.set(POSITION, "${_state.value.scriptId}:${_state.value.chapterIdx}:$i")
+    }
+
+    /** Queues sentence [j] behind the one playing, so there is no pause between them. */
+    private fun lineUp(
+        my: Int,
+        j: Int,
+    ) {
+        if (j >= sentences.size) return
+        val ok =
+            engine.queue(
+                textOf(j),
+                _state.value.rate,
+                onStart = {
+                    scope.launch {
+                        if (my == token && _state.value.playing) {
+                            show(j)
+                            lineUp(my, j + 1)
+                        }
+                    }
+                },
+                onDone = { _ -> scope.launch { if (my == token && _state.value.playing) finished(my, j) } },
+            )
+        if (ok) queued = j
+    }
+
+    /** Sentence [i] ended: the next one is already lined up, or is spoken now. */
+    private fun finished(
+        my: Int,
+        i: Int,
+    ) {
+        if (my == token && queued > i) return
+        speakAt(i + 1)
     }
 
     companion object {
@@ -246,3 +313,17 @@ expect fun speechEngine(): SpeechEngine
 
 /** Android: starts or updates the media service (notification, lock screen); nothing elsewhere. */
 expect fun listenActive(playing: Boolean)
+
+/** Says a word or sentence aloud once, in the narrator's voice (not part of Listen). */
+internal expect fun sayAloud(text: String)
+
+/** The "Say it" button: reads a word aloud, pausing Listen first so the two don't talk at once. */
+object Speech {
+    /** Set by the app: pauses Listen when it is playing. */
+    var beforeSpeak: () -> Unit = {}
+
+    fun speak(text: String) {
+        beforeSpeak()
+        sayAloud(text)
+    }
+}

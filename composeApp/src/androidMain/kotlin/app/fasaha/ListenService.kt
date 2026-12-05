@@ -25,6 +25,9 @@ import androidx.media.app.NotificationCompat.MediaStyle
 import app.fasaha.listen.ListenState
 import app.fasaha.listen.Listener
 import app.fasaha.listen.SleepTimer
+import app.fasaha.platform.refreshWidgets
+import app.fasaha.ui.theme.ThemeState
+import app.fasaha.ui.theme.colorsFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -157,14 +160,13 @@ class ListenService : Service() {
 
     private fun art(): android.graphics.Bitmap {
         val id =
-            app.fasaha.ui.theme.ThemeState
+            ThemeState
                 .fromPrefs()
                 .id
         if (art == null || artTheme != id) {
             art =
                 illustration(
-                    app.fasaha.ui.theme
-                        .colorsFor(id),
+                    colorsFor(id),
                     256,
                     256,
                 )
@@ -307,7 +309,7 @@ class ListenService : Service() {
         running = false
         scope.cancel()
         // The listening widget goes back to its idle look.
-        app.fasaha.platform.refreshWidgets()
+        refreshWidgets()
         releaseFocus()
         focus?.let { audio.abandonAudioFocusRequest(it) }
         unregisterReceiver(noisy)

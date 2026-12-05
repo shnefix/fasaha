@@ -19,7 +19,9 @@ CREATE TABLE script (
     last_paragraph INTEGER NOT NULL DEFAULT 0,
     -- A story from the catalog (catalog/index.json): its id and the version installed here.
     catalog_id TEXT,
-    catalog_version INTEGER
+    catalog_version INTEGER,
+    -- When the last chapter was read to the end (null: not finished).
+    finished_at INTEGER
 );
 
 CREATE TABLE chapter (
@@ -135,6 +137,14 @@ CREATE TABLE quick_check (
     json TEXT NOT NULL
 );
 
+-- Deleted rows, by what they are (not their id, which differs between phones), for sync merges.
+CREATE TABLE tombstone (
+    tbl TEXT NOT NULL,
+    key TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    PRIMARY KEY (tbl, key)
+);
+
 
 allTopics:
 SELECT * FROM topic ORDER BY sort, id;
@@ -149,7 +159,7 @@ deleteTopic:
 DELETE FROM topic WHERE id = ?;
 
 allScripts:
-SELECT s.id, s.topic_id, s.title, s.opened_at, s.last_chapter, s.created_at,
+SELECT s.id, s.topic_id, s.title, s.opened_at, s.last_chapter, s.created_at, s.finished_at,
        t.name AS topic_name, t.color AS topic_color,
        (SELECT count(*) FROM chapter c WHERE c.script_id = s.id) AS chapters,
        (SELECT max(c.level) FROM chapter c WHERE c.script_id = s.id) AS level,
@@ -367,7 +377,7 @@ setCatalog:
 UPDATE script SET catalog_id = ?, catalog_version = ? WHERE id = ?;
 
 replaceScriptText:
-UPDATE script SET title = ?, raw_text = ?, catalog_version = ?, updated_at = ?, last_chapter = 0, last_paragraph = 0 WHERE id = ?;
+UPDATE script SET title = ?, raw_text = ?, catalog_version = ?, updated_at = ?, last_chapter = ?, last_paragraph = ? WHERE id = ?;
 
 replaceChapter:
 UPDATE chapter SET title = ?, body = ?, scanned = 0, level = NULL WHERE id = ?;
@@ -401,3 +411,24 @@ DELETE FROM sentence_note WHERE chapter_id = ?;
 
 deleteQuickCheck:
 DELETE FROM quick_check WHERE chapter_id = ?;
+
+-- Sync: deletions
+putTombstone:
+INSERT OR REPLACE INTO tombstone(tbl, key, at) VALUES (?, ?, ?);
+
+scriptsOfTopic:
+SELECT * FROM script WHERE topic_id = ?;
+
+highlightPlace:
+SELECT h.start, h.end, c.idx AS chapter_idx, s.catalog_id, s.title, s.raw_text
+FROM highlight h JOIN chapter c ON c.id = h.chapter_id JOIN script s ON s.id = c.script_id
+WHERE h.id = ?;
+
+chapterPlace:
+SELECT c.idx, s.catalog_id, s.title, s.raw_text
+FROM chapter c JOIN script s ON s.id = c.script_id
+WHERE c.id = ?;
+
+-- Finished stories
+setFinished:
+UPDATE script SET finished_at = ? WHERE id = ?;

@@ -7,12 +7,5 @@ expect object Secrets {
     fun setApiKey(key: String?)
 }
 
-/** Reads text aloud with the platform voice (Android text-to-speech). */
-expect object Speech {
-    val available: Boolean
-
-    fun speak(text: String)
-}
-
 /** Redraws the home-screen widgets (Android); nothing elsewhere. */
 expect fun refreshWidgets()

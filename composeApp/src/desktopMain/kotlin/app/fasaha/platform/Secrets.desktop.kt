@@ -7,7 +7,19 @@ import java.nio.file.attribute.PosixFilePermissions
 actual object Secrets {
     private val file get() = File(appDataDir(), "ai-key")
 
-    actual fun apiKey(): String? =
+    @Volatile private var cached: String? = null
+
+    @Volatile private var loaded = false
+
+    actual fun apiKey(): String? {
+        if (!loaded) {
+            cached = read()
+            loaded = true
+        }
+        return cached
+    }
+
+    private fun read(): String? =
         file
             .takeIf { it.exists() }
             ?.readText()
@@ -15,22 +27,14 @@ actual object Secrets {
             ?.ifBlank { null } ?: System.getenv("ANTHROPIC_API_KEY")
 
     actual fun setApiKey(key: String?) {
+        cached = key?.trim()?.ifBlank { null } ?: System.getenv("ANTHROPIC_API_KEY")
+        loaded = true
         if (key.isNullOrBlank()) {
             file.delete()
             return
         }
         file.writeText(key.trim())
         runCatching { Files.setPosixFilePermissions(file.toPath(), PosixFilePermissions.fromString("rw-------")) }
-    }
-}
-
-actual object Speech {
-    actual val available: Boolean = true
-
-    actual fun speak(text: String) {
-        // spd-say or espeak, when one is installed.
-        runCatching { ProcessBuilder("spd-say", "-l", "en", text).start() }
-            .recoverCatching { ProcessBuilder("espeak", text).start() }
     }
 }
 

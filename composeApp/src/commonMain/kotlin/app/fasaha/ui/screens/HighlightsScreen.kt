@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,10 +32,12 @@ import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
+import app.fasaha.ui.EmptyState
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
 import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.LocalFonts
 import app.fasaha.ui.uiStyle
@@ -46,9 +48,9 @@ fun HighlightsScreen(
     nav: Nav,
 ) {
     val c = LocalColors.current
-    val all by repo.highlights().collectAsState(emptyList())
-    val scripts by repo.scripts().collectAsState(emptyList())
-    val saved by repo.words.saved().collectAsState(emptyList())
+    val all by rememberFlowState(emptyList()) { repo.highlights() }
+    val scripts by rememberFlowState(emptyList()) { repo.scripts() }
+    val saved by rememberFlowState(emptyList()) { repo.words.saved() }
     var topic by remember { mutableStateOf<Long?>(null) }
     val topics = all.map { it.topic_id to (it.topic_name to it.topic_color) }.distinctBy { it.first }
     val shown = all.filter { topic == null || it.topic_id == topic }
@@ -77,8 +79,8 @@ fun HighlightsScreen(
             }
             if (shown.isEmpty()) {
                 item {
-                    app.fasaha.ui.EmptyState(
-                        androidx.compose.material.icons.Icons.Rounded.FormatQuote,
+                    EmptyState(
+                        Icons.Rounded.FormatQuote,
                         "No highlights yet",
                         "In the reader, press and hold a sentence, then tap Highlight. The lines you love collect here.",
                     )

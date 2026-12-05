@@ -47,6 +47,7 @@ import app.fasaha.ui.SheetShape
 import app.fasaha.ui.headingStyle
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.uiStyle
+import kotlinx.datetime.LocalDate
 
 /** The update offer as a bottom sheet: ready, downloading (with progress) or failed. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -264,8 +265,8 @@ internal fun releasedLabel(
     isoDate: String,
     today: Long = localDay(),
 ): String? {
-    val d = runCatching { kotlinx.datetime.LocalDate.parse(isoDate) }.getOrNull() ?: return null
-    val days = today - d.toEpochDays().toLong()
+    val d = runCatching { LocalDate.parse(isoDate) }.getOrNull() ?: return null
+    val days = today - d.toEpochDays()
     return when {
         days <= 0 -> "Released today"
         days == 1L -> "Released yesterday"

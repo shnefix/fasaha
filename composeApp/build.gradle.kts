@@ -98,6 +98,8 @@ kotlin {
                 implementation(libs.sqldelight.android.driver)
                 implementation(libs.glance.appwidget)
                 implementation(libs.androidx.media)
+                // Sync when leaving the app, and widget redraws, survive the app being closed.
+                implementation(libs.androidx.work)
                 // Sync (phase 7): Google sign-in and Firestore, in Mnemo's Firebase project.
                 implementation(project.dependencies.platform(libs.firebase.bom))
                 implementation(libs.firebase.auth)
@@ -265,11 +267,24 @@ tasks.withType<Test>().configureEach {
     )
 }
 
-// `make catalog` (`-PcatalogOut=<dir>`): CatalogExportTest writes the downloadable stories there.
 tasks.withType<Test>().configureEach {
     systemProperty("fasaha.repoDir", rootProject.projectDir.absolutePath)
-    (findProperty("catalogOut") as String?)?.let {
-        systemProperty("fasaha.catalogOut", it)
-        outputs.upToDateWhen { false }
-    }
 }
+
+// Story catalog tools (desktop code in `tools/`), run by `make catalog` and `make catalog-scan`.
+val desktopMainCompilation = kotlin.jvm("desktop").compilations.getByName("main")
+
+fun registerTool(
+    name: String,
+    mainClassName: String,
+    vararg extraArgs: String,
+) = tasks.register<JavaExec>(name) {
+    group = "fasaha"
+    classpath = files(desktopMainCompilation.output.allOutputs, desktopMainCompilation.runtimeDependencyFiles)
+    mainClass.set(mainClassName)
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    args(rootProject.projectDir.absolutePath, *extraArgs)
+}
+
+registerTool("exportCatalog", "app.fasaha.tools.CatalogBuilderKt", (findProperty("catalogOut") as String?) ?: "catalog")
+registerTool("scanCatalog", "app.fasaha.tools.ScanStoriesKt")

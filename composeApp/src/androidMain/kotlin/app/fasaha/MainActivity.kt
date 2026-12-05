@@ -1,6 +1,9 @@
 package app.fasaha
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -11,12 +14,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import app.fasaha.platform.Prefs
 import app.fasaha.platform.appContext
+import app.fasaha.platform.currentActivity
 import app.fasaha.platform.refreshWidgets
 import app.fasaha.ui.theme.ThemeState
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.lang.ref.WeakReference
 
 class MainActivity : ComponentActivity() {
     private val nav = Nav()
@@ -25,7 +30,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         appContext = applicationContext
-        app.fasaha.platform.currentActivity = java.lang.ref.WeakReference(this)
+        currentActivity = WeakReference(this)
         if (savedInstanceState == null) open(intent)
         val theme = ThemeState.fromPrefs()
         setContent {
@@ -40,15 +45,12 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(r) {
                     r.listener.state.collect { st ->
                         if (st.playing &&
-                            android.os.Build.VERSION.SDK_INT >= 33 &&
-                            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
-                            android.content.pm.PackageManager.PERMISSION_GRANTED &&
-                            app.fasaha.platform.Prefs
-                                .get("notif.asked") == null
+                            Build.VERSION.SDK_INT >= 33 &&
+                            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+                            Prefs.get("notif.asked") == null
                         ) {
-                            app.fasaha.platform.Prefs
-                                .set("notif.asked", "1")
-                            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+                            Prefs.set("notif.asked", "1")
+                            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
                         }
                     }
                 }
@@ -68,12 +70,13 @@ class MainActivity : ComponentActivity() {
         // Reading progress or the library may have changed.
         refreshWidgets()
         // Leaving the app: send this phone's changes (your reading place too) to the cloud.
-        RepoHolder.repo?.let { r -> kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch { r.sync.sync() } }
+        if (RepoHolder.repo?.sync?.signedIn == true) SyncWorker.enqueue(this)
+        Prefs.flush()
     }
 
     override fun onResume() {
         super.onResume()
-        app.fasaha.platform.currentActivity = java.lang.ref.WeakReference(this)
+        currentActivity = WeakReference(this)
     }
 
     /** Widget taps: open a script where you stopped, or the Add screen. */

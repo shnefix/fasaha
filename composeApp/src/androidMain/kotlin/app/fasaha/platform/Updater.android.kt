@@ -38,7 +38,7 @@ actual object Updater {
 
     actual fun currentVersionName(): String = info().versionName ?: "?"
 
-    actual suspend fun check(): AppUpdate? =
+    actual suspend fun check(): Result<AppUpdate?> =
         withContext(Dispatchers.IO) {
             runCatching {
                 // Several releases at once, so skipping a few versions still shows everything new.
@@ -87,7 +87,7 @@ actual object Updater {
                             .orEmpty(),
                     fromVersion = "v$current",
                 )
-            }.getOrNull()
+            }
         }
 
     actual suspend fun install(

@@ -7,6 +7,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import java.io.File
 
@@ -21,7 +23,7 @@ actual fun writeAppFile(
     name: String,
     text: String,
 ) {
-    File(appDataDir(), name).writeText(text)
+    writeFileAtomically(File(appDataDir(), name), text)
 }
 
 @Composable
@@ -45,7 +47,7 @@ actual fun rememberTextFilePicker(onPicked: (PickedFile?) -> Unit): () -> Unit {
 
 @Composable
 actual fun rememberFileSaver(onDone: (Boolean) -> Unit): (name: String, text: String) -> Unit {
-    var pending by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    var pending by remember { mutableStateOf("") }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
             if (uri == null) {

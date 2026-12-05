@@ -1,5 +1,6 @@
 package app.fasaha.data
 
+import app.fasaha.ai.ChapterScan
 import app.fasaha.db.FasahaDatabase
 import app.fasaha.domain.Splitter
 import app.fasaha.platform.RELEASES_REPO
@@ -49,11 +50,16 @@ data class StoryPack(
     val topic: String,
     /** The full script: title, subtitle, narrator cue, then `CHAPTER n: NAME` sections. */
     val text: String,
+    /**
+     * Each chapter's hard words, level and summary, made once for everyone (`make catalog-scan`),
+     * so a downloaded story is ready at once and costs no AI calls. Empty: scanned on the phone.
+     */
+    val scans: List<ChapterScan> = emptyList(),
 )
 
 /**
  * Stories that are downloaded instead of shipped with the app. They live in the repo's `catalog/`
- * folder (made by `make catalog` from `stories/`) and are read straight from GitHub, so a new story
+ * folder (made by `make catalog` from `stories/`, see `tools/CatalogBuilder.kt`) and are read straight from GitHub, so a new story
  * or a new version of one needs no app release.
  *
  * Installing a newer version (an update) replaces the story's text and keeps what the user made of
@@ -76,7 +82,7 @@ class Catalog(
             q
                 .catalogScripts()
                 .executeAsList()
-                .associate { it.catalog_id!! to (it.catalog_version ?: 1).toInt() }
+                .associate { it.catalog_id to (it.catalog_version ?: 1).toInt() }
         }
 
     /** The script id of an installed catalog story. */
@@ -102,7 +108,7 @@ class Catalog(
                             ?: q.scriptsByTitle(pack.title).executeAsList().firstOrNull { it.catalog_id == null }
                     when {
                         existing == null -> {
-                            add(pack)
+                            applyScans(add(pack), pack)
                             Result.Added
                         }
                         (existing.catalog_version ?: 1) >= pack.version && existing.catalog_id != null -> Result.Same
@@ -113,17 +119,35 @@ class Catalog(
                         else -> {
                             q.setCatalog(pack.id, existing.catalog_version ?: 1L, existing.id)
                             update(existing.id, pack)
+                            applyScans(existing.id, pack)
                             Result.Updated
                         }
                     }
                 }
             }
-        // New text has no hard words marked yet.
-        if (result != Result.Same) words.requestScan()
+        // New text without scans in the pack is scanned on the phone.
+        if (result != Result.Same && pack.scans.isEmpty()) words.requestScan()
         return result
     }
 
-    private fun add(pack: StoryPack) {
+    /** Stores the pack's scans on the story's chapters, when it has one for each. */
+    private fun applyScans(
+        scriptId: Long,
+        pack: StoryPack,
+    ) {
+        val chapters = q.chaptersOf(scriptId).executeAsList()
+        if (pack.scans.size != chapters.size) return
+        val known =
+            q
+                .knownWords()
+                .executeAsList()
+                .map { it.lemma }
+                .toSet()
+        chapters.forEachIndexed { i, c -> words.saveScan(c.id, c.body, pack.scans[i], known) }
+    }
+
+    /** Adds the story; returns its script id. */
+    private fun add(pack: StoryPack): Long {
         val topics = q.allTopics().executeAsList()
         val topicId =
             topics.firstOrNull { it.name.equals(pack.topic, ignoreCase = true) }?.id
@@ -136,6 +160,7 @@ class Catalog(
         val id = q.lastId().executeAsOne()
         Splitter.split(pack.text).chapters.forEachIndexed { i, c -> q.insertChapter(id, i.toLong(), c.title, c.body) }
         q.setCatalog(pack.id, pack.version.toLong(), id)
+        return id
     }
 
     /** Puts the new text in place of the old, keeping the user's highlights, bookmarks and shelf. */
@@ -178,7 +203,12 @@ class Catalog(
             q.insertBookmark(ids[idx], b.paragraph.coerceAtMost(paragraphs - 1L), b.created_at)
         }
         old.drop(fresh.size).forEach { q.deleteChapter(it.id) }
-        q.replaceScriptText(pack.title, pack.text, pack.version.toLong(), nowMillis(), scriptId)
+        // Your place stays: the same chapter and paragraph, or the nearest that still exists.
+        val script = q.scriptById(scriptId).executeAsOne()
+        val chapter = script.last_chapter.coerceIn(0L, fresh.lastIndex.toLong())
+        val paragraphs = fresh[chapter.toInt()].body.split("\n\n").size
+        val paragraph = script.last_paragraph.coerceIn(0L, paragraphs - 1L)
+        q.replaceScriptText(pack.title, pack.text, pack.version.toLong(), nowMillis(), chapter, paragraph, scriptId)
     }
 
     companion object {

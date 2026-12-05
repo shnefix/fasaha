@@ -5,7 +5,7 @@ actual object Updater {
 
     actual fun currentVersionName(): String = "desktop"
 
-    actual suspend fun check(): AppUpdate? = null
+    actual suspend fun check(): Result<AppUpdate?> = Result.success(null)
 
     actual suspend fun install(
         update: AppUpdate,

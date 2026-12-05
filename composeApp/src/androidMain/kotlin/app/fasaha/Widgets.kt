@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
@@ -24,6 +25,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.appwidget.action.actionStartService
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
@@ -44,7 +46,11 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import app.fasaha.data.ReadingStats
+import app.fasaha.data.localDay
 import app.fasaha.db.AllScripts
+import app.fasaha.listen.ListenState
+import app.fasaha.ui.screens.dayLetter
 import app.fasaha.ui.theme.FasahaColors
 import app.fasaha.ui.theme.ThemeState
 import app.fasaha.ui.theme.colorsFor
@@ -91,7 +97,7 @@ private fun openIntent(
             )
     }
 
-private fun cp(c: androidx.compose.ui.graphics.Color) = ColorProvider(c)
+private fun cp(c: Color) = ColorProvider(c)
 
 private suspend fun scripts(ctx: Context): List<AllScripts> = withContext(Dispatchers.IO) { RepoHolder.get(ctx).scripts().first() }
 
@@ -159,7 +165,7 @@ private fun ContinueContent(
 @Composable
 private fun Progress(
     fraction: Float,
-    color: androidx.compose.ui.graphics.Color,
+    color: Color,
     widthDp: Int,
 ) {
     val fill = (widthDp * fraction.coerceIn(0f, 1f)).toInt().coerceAtLeast(4)
@@ -223,8 +229,7 @@ private fun ShelfContent(
                                 if (wide) 46.dp else 30.dp,
                             ).cornerRadius(12.dp)
                             .background(
-                                androidx.compose.ui.graphics
-                                    .Color(s.topic_color),
+                                Color(s.topic_color),
                             ),
                         contentAlignment = Alignment.Center,
                     ) { Text(s.title.take(1), style = TextStyle(color = cp(c.background), fontWeight = FontWeight.Bold)) }
@@ -277,11 +282,11 @@ class StreakWidget : GlanceAppWidget() {
 @Composable
 private fun StreakContent(
     ctx: Context,
-    s: app.fasaha.data.ReadingStats,
+    s: ReadingStats,
     c: FasahaColors,
 ) {
     val wide = LocalSize.current.width >= MEDIUM.width
-    val today = app.fasaha.data.localDay()
+    val today = localDay()
     Row(
         GlanceModifier
             .fillMaxSize()
@@ -313,8 +318,7 @@ private fun StreakContent(
                         ) {}
                         Spacer(GlanceModifier.height(4.dp))
                         Text(
-                            app.fasaha.ui.screens
-                                .dayLetter(today - (s.week.lastIndex - i)),
+                            dayLetter(today - (s.week.lastIndex - i)),
                             style = TextStyle(color = cp(c.muted), fontSize = 10.sp),
                         )
                     }
@@ -344,13 +348,12 @@ class ListenWidget : GlanceAppWidget() {
 private fun serviceAction(
     ctx: Context,
     a: String,
-) = androidx.glance.appwidget.action
-    .actionStartService(Intent(ctx, ListenService::class.java).setAction(a))
+) = actionStartService(Intent(ctx, ListenService::class.java).setAction(a))
 
 @Composable
 private fun ListenContent(
     ctx: Context,
-    s: app.fasaha.listen.ListenState,
+    s: ListenState,
     cont: AllScripts?,
     c: FasahaColors,
     art: Bitmap,

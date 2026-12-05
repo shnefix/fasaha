@@ -55,6 +55,7 @@ You need JDK 17 or newer and the Android SDK.
 ```bash
 ./gradlew :composeApp:assembleRelease   # the Android APK
 make catalog                            # rebuild catalog/ from stories/*.txt
+make catalog-scan                       # pre-mark hard words and summaries (uses your API key)
 make dev                                # the desktop version, for quick testing
 make test                               # tests
 ```
@@ -62,6 +63,10 @@ make test                               # tests
 The AI features (word explanations, summaries, Write with AI) use your own Anthropic API key,
 which you add in Settings. It is stored encrypted on the phone. Sync needs a Firebase project
 (`composeApp/google-services.json`), and the app works fully without it.
+
+Releases go out with `scripts/release.sh "change in plain words" …`. It refuses to publish if
+the tests fail, if the version isn't above the last release, or if `~/.android/debug.keystore`
+isn't the key in `scripts/signing-sha256.txt`. A different key couldn't update the phones.
 
 ## More
 

@@ -3,9 +3,12 @@ package app.fasaha.data
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import app.cash.sqldelight.coroutines.mapToOneOrNull
+import app.fasaha.ai.AiAccess
 import app.fasaha.ai.AiException
 import app.fasaha.ai.AiTasks
+import app.fasaha.ai.ChapterScan
 import app.fasaha.ai.WordInfo
+import app.fasaha.ai.WriteStyle
 import app.fasaha.ai.createAi
 import app.fasaha.db.Bookmark
 import app.fasaha.db.FasahaQueries
@@ -19,6 +22,7 @@ import app.fasaha.platform.MnemoCard
 import app.fasaha.platform.MnemoLink
 import app.fasaha.platform.Prefs
 import app.fasaha.platform.Secrets
+import app.fasaha.platform.isAvailable
 import app.fasaha.platform.mnemoLink
 import app.fasaha.platform.nowMillis
 import kotlinx.coroutines.Dispatchers
@@ -50,8 +54,11 @@ class Words(
 ) {
     private val io = Dispatchers.IO
     private val json = Json { ignoreUnknownKeys = true }
-    private var cached: Pair<String, AiTasks>? = null
+    private val ai = AiAccess(aiFactory)
     private val scanLock = Mutex()
+
+    /** Chapters whose scan failed in this run of the app (tried again after a restart), and how often. */
+    private val failures = mutableMapOf<Long, Int>()
 
     /** Number of chapters still waiting for their AI scan (shown as "Marking words…"). */
     private val _pending = MutableStateFlow(0)
@@ -69,16 +76,15 @@ class Words(
 
     fun hasKey(): Boolean = !Secrets.apiKey().isNullOrBlank()
 
-    private fun tasks(): AiTasks {
-        val key = Secrets.apiKey() ?: throw AiException("Add your AI key in Settings to use this.")
-        cached?.let { (k, t) -> if (k == key) return t }
-        return aiFactory(key).also { cached = key to it }
-    }
+    private fun tasks(): AiTasks = ai.tasks()
+
+    /** Checks [key] with the AI service before it is saved. Throws [AiException] when it doesn't work. */
+    suspend fun checkKey(key: String) = ai.check(key)
 
     /** Write with AI: a whole script on [topic] in [style], streamed to [onText]. */
     suspend fun writeScript(
         topic: String,
-        style: app.fasaha.ai.WriteStyle,
+        style: WriteStyle,
         onText: (String) -> Unit,
     ): String = tasks().writeScript(topic, style, onText)
 
@@ -90,52 +96,62 @@ class Words(
 
     /**
      * Scans every chapter not scanned yet: hard words, level and summary in one call per chapter.
-     * Chapters that fail offline stay unscanned, so the next run retries them (the offline queue).
+     * When a call can't work now (offline, key refused, too many requests), the queue waits for the
+     * next run. When one chapter fails on its own, the others go on; that chapter is tried again in
+     * later runs, at most [MAX_TRIES] times until the app restarts, so it never blocks the rest or
+     * keeps costing calls.
      */
     suspend fun scanPending() =
         withContext(io) {
             if (!hasKey()) return@withContext
             scanLock.withLock {
-                val todo = q.unscannedChapters().executeAsList()
+                val todo = q.unscannedChapters().executeAsList().filter { (failures[it.id] ?: 0) < MAX_TRIES }
                 _pending.value = todo.size
+                var chapterError: String? = null
+                var stopError: String? = null
                 for (c in todo) {
                     try {
                         val skip = q.knownWords().executeAsList().map { it.lemma }
                         val scan = tasks().scanChapter(c.title, c.body, skip)
-                        val known = skip.toSet()
-                        q.transaction {
-                            for (w in scan.words) {
-                                val lemma = w.lemma.trim().lowercase()
-                                if (lemma.isEmpty() || lemma in known) continue
-                                for (r in findAll(c.body, w.surface)) {
-                                    q.insertHardWord(
-                                        c.id,
-                                        r.first.toLong(),
-                                        (r.last + 1).toLong(),
-                                        c.body.substring(r),
-                                        lemma,
-                                        w.kind,
-                                        "ai",
-                                    )
-                                }
-                            }
-                            if (scan.summary.isNotBlank()) q.putSummary(c.id, scan.summary.trim())
-                            q.setScanned(normalLevel(scan.level), c.id)
-                        }
-                        lastError.value = null
+                        saveScan(c.id, c.body, scan, skip.toSet())
+                        failures.remove(c.id)
                     } catch (e: AiException) {
-                        lastError.value = e.message
-                        break
+                        if (e.stopsQueue) {
+                            stopError = e.message
+                            break
+                        }
+                        failures[c.id] = (failures[c.id] ?: 0) + 1
+                        chapterError = e.message
                     } catch (e: Exception) {
-                        lastError.value = "Marking words failed: ${e.message}"
-                        break
+                        failures[c.id] = (failures[c.id] ?: 0) + 1
+                        chapterError = "Marking words failed: ${e.message}"
                     } finally {
                         _pending.value = (_pending.value - 1).coerceAtLeast(0)
                     }
                 }
-                _pending.value = q.unscannedChapters().executeAsList().size
+                lastError.value = stopError ?: chapterError
+                _pending.value = q.unscannedChapters().executeAsList().count { (failures[it.id] ?: 0) < MAX_TRIES }
             }
         }
+
+    /** Stores one chapter's scan: its hard words (except [known] ones), summary and level. */
+    internal fun saveScan(
+        chapterId: Long,
+        body: String,
+        scan: ChapterScan,
+        known: Set<String>,
+    ) = q.transaction {
+        q.deleteHardWordsOfChapter(chapterId)
+        for (w in scan.words) {
+            val lemma = w.lemma.trim().lowercase()
+            if (lemma.isEmpty() || lemma in known) continue
+            for (r in findAll(body, w.surface)) {
+                q.insertHardWord(chapterId, r.first.toLong(), (r.last + 1).toLong(), body.substring(r), lemma, w.kind, "ai")
+            }
+        }
+        if (scan.summary.isNotBlank()) q.putSummary(chapterId, scan.summary.trim())
+        q.setScanned(normalLevel(scan.level), chapterId)
+    }
 
     private fun normalLevel(l: String): String = Regex("""[ABC][12]""").find(l.uppercase())?.value ?: "B2"
 
@@ -185,7 +201,13 @@ class Words(
             }
         }
 
-    suspend fun unknow(lemma: String) = withContext(io) { q.removeKnown(lemma) }
+    suspend fun unknow(lemma: String) =
+        withContext(io) {
+            q.transaction {
+                q.tombstone("known_word", lemma)
+                q.removeKnown(lemma)
+            }
+        }
 
     // ---- Word sheet ----
 
@@ -262,11 +284,17 @@ class Words(
         level: String,
     ) = withContext(io) { q.saveWord(lemma, surface, kind, sentence, scriptId, chapterId, level, nowMillis()) }
 
-    suspend fun unsave(lemma: String) = withContext(io) { q.unsaveWord(lemma) }
+    suspend fun unsave(lemma: String) =
+        withContext(io) {
+            q.transaction {
+                q.tombstone("saved_word", lemma)
+                q.unsaveWord(lemma)
+            }
+        }
 
     // ---- Mnemo ----
 
-    fun mnemoAvailable(): Boolean = runCatching { mnemo.available() }.getOrDefault(false)
+    fun mnemoAvailable(): Boolean = mnemo.isAvailable()
 
     /**
      * Sends a saved word to Mnemo as a vocab card (fetching its explanation first if needed).
@@ -359,7 +387,14 @@ class Words(
         paragraph: Int,
         on: Boolean,
     ) = withContext(io) {
-        if (on) q.toggleBookmarkAdd(chapterId, paragraph.toLong(), nowMillis()) else q.deleteBookmark(chapterId, paragraph.toLong())
+        if (on) {
+            q.toggleBookmarkAdd(chapterId, paragraph.toLong(), nowMillis())
+        } else {
+            q.transaction {
+                q.chapterKey(chapterId)?.let { q.tombstone("bookmark", SyncKeys.bookmark(it, paragraph.toString())) }
+                q.deleteBookmark(chapterId, paragraph.toLong())
+            }
+        }
     }
 
     fun chapterBookmarks(
@@ -374,6 +409,23 @@ class Words(
             .mapToList(io)
 
     companion object {
+        private const val MAX_TRIES = 3
+
+        /** One whole-word, case-insensitive pattern for any of [words] (longest first), or null for none. */
+        fun anyOf(words: Collection<String>): Regex? {
+            val alternatives =
+                words
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .sortedByDescending { it.length }
+            if (alternatives.isEmpty()) return null
+            return Regex(
+                """(?<![\p{L}\p{N}])(?:""" + alternatives.joinToString("|") { Regex.escape(it) } + """)(?![\p{L}\p{N}])""",
+                RegexOption.IGNORE_CASE,
+            )
+        }
+
         /** Every whole-word, case-insensitive match of [needle] in [body]. */
         fun findAll(
             body: String,

@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -74,8 +75,7 @@ private fun DrawScope.tidepool() {
     drawRect(
         c(0xFF127A8C),
         size =
-            androidx.compose.ui.geometry
-                .Size(300f, 200f),
+            Size(300f, 200f),
     )
     drawPath(wave(90f, 30f), c(0xFF2AA7B5))
     drawPath(wave(125f, 25f), c(0xFF0E5D6B))
@@ -87,8 +87,7 @@ private fun DrawScope.oled(scale: Float) {
     drawRect(
         Color.Black,
         size =
-            androidx.compose.ui.geometry
-                .Size(300f, 200f),
+            Size(300f, 200f),
     )
     // Only the wave lines are drawn, not the closed shape, so no edges show at the sides.
     val w = 1.6f
@@ -103,8 +102,7 @@ private fun DrawScope.nocturne() {
     drawRect(
         bg,
         size =
-            androidx.compose.ui.geometry
-                .Size(300f, 200f),
+            Size(300f, 200f),
     )
     drawCircle(c(0xFFF3C96A), 26f, Offset(230f, 55f))
     drawCircle(bg, 24f, Offset(242f, 47f))
@@ -138,8 +136,7 @@ private fun DrawScope.grove() {
     drawRect(
         c(0xFFF4A582),
         size =
-            androidx.compose.ui.geometry
-                .Size(300f, 200f),
+            Size(300f, 200f),
     )
     drawCircle(c(0xFFB8B5F0), 44f, Offset(210f, 60f))
     drawCircle(c(0xFFD8EC7A), 30f, Offset(260f, 110f))
@@ -150,8 +147,7 @@ private fun DrawScope.marquee() {
     drawRect(
         c(0xFFE9A33C),
         size =
-            androidx.compose.ui.geometry
-                .Size(300f, 200f),
+            Size(300f, 200f),
     )
     drawCircle(c(0xFFC0392B), 70f, Offset(200f, 80f))
     drawCircle(c(0xFF2A0C14), 34f, Offset(215f, 85f))

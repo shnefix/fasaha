@@ -48,6 +48,7 @@ class Backup(
             "reading_log",
             "practice",
             "quick_check",
+            "tombstone",
         )
 
     private class Column(
@@ -117,8 +118,19 @@ class Backup(
         return json.encodeToString(JsonObject.serializer(), root)
     }
 
-    /** Replaces all data with the backup in [text]. Throws (and changes nothing) if it isn't a Fasaha backup. */
-    fun restore(text: String): RestoreResult {
+    /** Thrown by [restore] when this phone's data changed after [restore]'s caller read it. */
+    class LocalChanged : Exception("The library changed during the sync.")
+
+    /**
+     * Replaces all data with the backup in [text]. Throws (and changes nothing) if it isn't a Fasaha
+     * backup. With [unchanged], the data is first checked, inside the same transaction, to be what
+     * the caller based [text] on; if a write slipped in meanwhile it throws [LocalChanged] instead
+     * of losing that write.
+     */
+    fun restore(
+        text: String,
+        unchanged: ((current: String) -> Boolean)? = null,
+    ): RestoreResult {
         val root =
             runCatching { json.parseToJsonElement(text).jsonObject }
                 .getOrNull()
@@ -127,6 +139,7 @@ class Backup(
         val count = { t: String -> root[t]?.jsonArray?.size ?: 0 }
         try {
             transacter.transaction {
+                if (unchanged != null && !unchanged(export())) throw LocalChanged()
                 for (t in tables.reversed()) driver.execute(null, "DELETE FROM $t", 0)
                 for (t in tables) {
                     val rows = root[t]?.jsonArray ?: continue
@@ -152,6 +165,8 @@ class Backup(
                     }
                 }
             }
+        } catch (e: LocalChanged) {
+            throw e
         } catch (e: Exception) {
             throw IllegalArgumentException("The backup could not be restored: ${e.message}")
         }

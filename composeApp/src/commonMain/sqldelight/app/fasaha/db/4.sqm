@@ -1,0 +1,9 @@
+-- Sync: what was deleted on this phone (so a merge doesn't bring it back), and finished stories.
+CREATE TABLE tombstone (
+    tbl TEXT NOT NULL,
+    key TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    PRIMARY KEY (tbl, key)
+);
+
+ALTER TABLE script ADD COLUMN finished_at INTEGER;

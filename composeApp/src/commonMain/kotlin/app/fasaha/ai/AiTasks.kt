@@ -1,7 +1,18 @@
 package app.fasaha.ai
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.StructureKind
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
+import kotlinx.serialization.serializer
 
 @Serializable
 data class FoundWord(
@@ -74,7 +85,34 @@ data class PracticeFeedback(
     val better: String = "",
 )
 
-/** The prompts for Phase 2. Every answer is JSON, parsed leniently. */
+/**
+ * A JSON Schema for a serializable class, for structured outputs: every field required, no others.
+ * Lists become arrays; strings, numbers and booleans map to their JSON types.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+internal fun schemaOf(d: SerialDescriptor): JsonObject =
+    when (d.kind) {
+        StructureKind.CLASS ->
+            buildJsonObject {
+                put("type", "object")
+                putJsonObject("properties") {
+                    for (i in 0 until d.elementsCount) put(d.getElementName(i), schemaOf(d.getElementDescriptor(i)))
+                }
+                putJsonArray("required") { for (i in 0 until d.elementsCount) add(d.getElementName(i)) }
+                put("additionalProperties", false)
+            }
+        StructureKind.LIST ->
+            buildJsonObject {
+                put("type", "array")
+                put("items", schemaOf(d.getElementDescriptor(0)))
+            }
+        PrimitiveKind.BOOLEAN -> buildJsonObject { put("type", "boolean") }
+        PrimitiveKind.INT, PrimitiveKind.LONG, PrimitiveKind.SHORT, PrimitiveKind.BYTE -> buildJsonObject { put("type", "integer") }
+        PrimitiveKind.FLOAT, PrimitiveKind.DOUBLE -> buildJsonObject { put("type", "number") }
+        else -> buildJsonObject { put("type", "string") }
+    }
+
+/** The prompts for Phase 2. Every answer is JSON in a fixed shape (structured outputs), read leniently. */
 class AiTasks(
     private val ai: Ai,
 ) {
@@ -104,7 +142,8 @@ class AiTasks(
         user: String,
         maxTokens: Long,
     ): T {
-        val answer = ai.ask(Models.FAST, system, user, maxTokens)
+        val schema = schemaOf(serializer<T>().descriptor).toString()
+        val answer = ai.askStructured(Models.FAST, system, user, maxTokens, schema)
         return try {
             json.decodeFromString<T>(extractJson(answer))
         } catch (e: Exception) {
@@ -140,7 +179,8 @@ class AiTasks(
                     appendLine("Chapter: $title")
                     appendLine(body)
                 },
-            maxTokens = 4000,
+            // Room for the thinking and up to 40 words: a cut-off answer can't be used.
+            maxTokens = 8000,
         )
 
     suspend fun explainWord(
@@ -162,7 +202,7 @@ class AiTasks(
                 "strength": a short note on strength or tone, for example "scathing is stronger than critical" (or empty),
                 "collocations": 3 to 5 common word partners, for example "a scathing review"}
                 """.trimIndent(),
-            maxTokens = 1200,
+            maxTokens = 2000,
         )
 
     suspend fun arabic(
@@ -197,6 +237,9 @@ class AiTasks(
                 sentence,
                 800,
             ).trim()
+
+    /** Checks the key (a free call); throws [AiException] when it is refused or can't be checked. */
+    suspend fun checkKey() = ai.checkKey()
 
     // ---- Phase 5 ----
 

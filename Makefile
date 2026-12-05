@@ -1,4 +1,4 @@
-.PHONY: dev test lint android phone phone-test release catalog clean
+.PHONY: dev test lint android phone phone-test release catalog catalog-scan clean
 
 ## Run the desktop app
 dev:
@@ -37,7 +37,12 @@ release:
 ## Rebuild the downloadable stories from stories/*.txt: catalog/index.json, packs and covers
 catalog:
 	python3 scripts/catalog/covers.py
-	./gradlew :composeApp:desktopTest --tests app.fasaha.CatalogExportTest -PcatalogOut=catalog
+	./gradlew :composeApp:exportCatalog
+
+## Ask the AI once for each new or changed story's hard words, level and summaries (stories/scans/),
+## so phones get them with the story. Needs ANTHROPIC_API_KEY. Then run `make catalog`.
+catalog-scan:
+	./gradlew :composeApp:scanCatalog
 
 clean:
 	./gradlew clean

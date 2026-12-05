@@ -25,3 +25,9 @@ actual fun speechEngine(): SpeechEngine =
     }
 
 actual fun listenActive(playing: Boolean) {}
+
+internal actual fun sayAloud(text: String) {
+    // spd-say or espeak, when one is installed.
+    runCatching { ProcessBuilder("spd-say", "-l", "en", text).start() }
+        .recoverCatching { ProcessBuilder("espeak", text).start() }
+}

@@ -25,6 +25,12 @@ interface CloudStore {
         hash: String,
     )
 
+    /** Stores story texts in the cloud, each named by its hash (see SyncBlobs). */
+    suspend fun putBlobs(blobs: Map<String, String>)
+
+    /** The texts for [hashes] that the cloud has. */
+    suspend fun getBlobs(hashes: Collection<String>): Map<String, String>
+
     fun hash(text: String): String
 }
 
@@ -46,6 +52,10 @@ object NoCloud : CloudStore {
         json: String,
         hash: String,
     ) {}
+
+    override suspend fun putBlobs(blobs: Map<String, String>) {}
+
+    override suspend fun getBlobs(hashes: Collection<String>): Map<String, String> = emptyMap()
 
     override fun hash(text: String) = text.hashCode().toString()
 }

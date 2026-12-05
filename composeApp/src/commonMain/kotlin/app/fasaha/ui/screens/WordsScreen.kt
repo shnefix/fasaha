@@ -15,12 +15,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,10 +33,12 @@ import androidx.compose.ui.unit.dp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
+import app.fasaha.ui.EmptyState
 import app.fasaha.ui.FCard
 import app.fasaha.ui.Pill
 import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.uiStyle
 import kotlinx.coroutines.launch
@@ -49,8 +51,8 @@ fun WordsScreen(
 ) {
     val c = LocalColors.current
     val scope = rememberCoroutineScope()
-    val saved by repo.words.saved().collectAsState(emptyList())
-    val known by repo.words.known().collectAsState(emptyList())
+    val saved by rememberFlowState(emptyList()) { repo.words.saved() }
+    val known by rememberFlowState(emptyList()) { repo.words.known() }
     var tab by remember { mutableStateOf(0) }
     var sending by remember { mutableStateOf(false) }
     var sendMsg by remember { mutableStateOf<String?>(null) }
@@ -116,8 +118,8 @@ fun WordsScreen(
             sendMsg?.let { m -> item { Text(m, style = uiStyle(13, color = c.muted)) } }
             if (shown.isEmpty()) {
                 item {
-                    app.fasaha.ui.EmptyState(
-                        androidx.compose.material.icons.Icons.Rounded.Translate,
+                    EmptyState(
+                        Icons.Rounded.Translate,
                         if (saved.isEmpty()) "No saved words yet" else "Nothing here yet",
                         "Tap an underlined word in the reader, then Save word. Press and hold any word to explain it yourself.",
                     )
@@ -154,7 +156,7 @@ fun WordsScreen(
                         Text("“${w.sentence}”", style = uiStyle(13, color = c.muted), maxLines = 2)
                         w.script_title?.let { Text(it, style = uiStyle(12, color = c.muted), modifier = Modifier.padding(top = 4.dp)) }
                         // Your practice sentences with this word, newest first.
-                        val mine by repo.learn.practiceOf(w.lemma).collectAsState(emptyList())
+                        val mine by rememberFlowState(emptyList(), w.lemma) { repo.learn.practiceOf(w.lemma) }
                         mine.take(2).forEach { p ->
                             Text(
                                 "You: “${p.sentence}”",

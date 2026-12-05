@@ -1,5 +1,9 @@
 package app.fasaha.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
@@ -64,6 +69,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -71,14 +77,18 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.Repository
+import app.fasaha.data.Words
 import app.fasaha.db.Chapter
 import app.fasaha.db.Hard_word
 import app.fasaha.db.Highlight
@@ -91,12 +101,15 @@ import app.fasaha.ui.Pill
 import app.fasaha.ui.SheetShape
 import app.fasaha.ui.TopBar
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.LocalFonts
 import app.fasaha.ui.theme.ThemeId
 import app.fasaha.ui.theme.ThemeState
+import app.fasaha.ui.theme.colorsFor
 import app.fasaha.ui.uiStyle
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 
@@ -211,6 +224,14 @@ fun ReaderScreen(
             return@LaunchedEffect
         }
         chapters = repo.chapters(scriptId)
+        // A finished story opened from the shelf starts again at the beginning.
+        if (s.finished_at != null && startChapter == null && startAt == null) {
+            repo.startAgain(scriptId)
+            script = repo.script(scriptId) ?: s
+            chapterIdx = 0
+            startParagraph = 0
+            return@LaunchedEffect
+        }
         script = s
         val last = s.last_chapter.toInt().coerceIn(0, (chapters.size - 1).coerceAtLeast(0))
         chapterIdx = startChapter?.coerceIn(0, chapters.size - 1) ?: last
@@ -243,14 +264,14 @@ fun ReaderScreen(
 
     // Reading time for stats and the streak: counted while the reader is open and in front,
     // and you touched it in the last 3 minutes (or Listen is playing).
-    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifeState by lifecycle.currentStateAsState()
-    val inFront = lifeState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val inFront = lifeState.isAtLeast(Lifecycle.State.RESUMED)
     var lastTouch by remember { mutableStateOf(nowMillis()) }
     LaunchedEffect(inFront) {
         if (!inFront) return@LaunchedEffect
         while (true) {
-            kotlinx.coroutines.delay(15_000)
+            delay(15_000)
             val l = repo.listener.state.value
             if (nowMillis() - lastTouch < 180_000 || (l.active && l.playing)) repo.learn.log(15)
         }
@@ -260,7 +281,7 @@ fun ReaderScreen(
         Modifier.fillMaxSize().pointerInput(Unit) {
             awaitPointerEventScope {
                 while (true) {
-                    awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    awaitPointerEvent(PointerEventPass.Initial)
                     lastTouch = nowMillis()
                 }
             }
@@ -284,20 +305,17 @@ fun ReaderScreen(
                 ChapterTabs(chapters, chapterIdx) { goTo(it, 0) }
             }
             // Changing chapter fades the text across instead of jumping.
-            androidx.compose.animation.AnimatedContent(
+            AnimatedContent(
                 targetState = Triple(chapter, chapterIdx, jumps),
                 contentKey = { (ch, _, j) -> ch.id to j },
                 transitionSpec = {
-                    androidx.compose.animation
-                        .fadeIn(
-                            androidx.compose.animation.core
-                                .tween(240, delayMillis = 40),
-                        ).togetherWith(
-                            androidx.compose.animation.fadeOut(
-                                androidx.compose.animation.core
-                                    .tween(120),
-                            ),
-                        )
+                    fadeIn(
+                        tween(240, delayMillis = 40),
+                    ).togetherWith(
+                        fadeOut(
+                            tween(120),
+                        ),
+                    )
                 },
                 label = "chapter",
                 modifier = Modifier.weight(1f),
@@ -394,11 +412,11 @@ private fun ChapterView(
     val words = repo.words
     val body = chapter.body
     val paras = remember(body) { paragraphs(body) }
-    val highlights by repo.chapterHighlights(chapter.id).collectAsState(emptyList())
-    val hardWords by words.hardWords(chapter.id).collectAsState(emptyList())
-    val saved by words.savedLemmas().collectAsState(emptyList())
-    val bookmarks by words.chapterBookmarks(script.id, chapter.id).collectAsState(emptyList())
-    val summary by words.summary(chapter.id).collectAsState(null)
+    val highlights by rememberFlowState(emptyList(), chapter.id) { repo.chapterHighlights(chapter.id) }
+    val hardWords by rememberFlowState(emptyList(), chapter.id) { words.hardWords(chapter.id) }
+    val saved by rememberFlowState(emptyList()) { words.savedLemmas() }
+    val bookmarks by rememberFlowState(emptyList(), script.id, chapter.id) { words.chapterBookmarks(script.id, chapter.id) }
+    val summary by rememberFlowState(null, chapter.id) { words.summary(chapter.id) }
     val pending by words.pending.collectAsState()
     val listen by repo.listener.state.collectAsState()
     val listenHere = listen.active && listen.scriptId == script.id && listen.chapterIdx == index
@@ -441,6 +459,7 @@ private fun ChapterView(
                 val p = (first - 1).coerceIn(0, paras.size - 1)
                 repo.savePosition(script.id, index, p)
                 val reached = if (!more) paras.size else p
+                if (!more && index == count - 1) repo.markFinished(script.id)
                 if (reached > furthest) {
                     val n = (furthest until reached).sumOf { i -> wordCount(paras[i].text) }
                     furthest = reached
@@ -460,7 +479,8 @@ private fun ChapterView(
     val savedColor = c.muted.copy(alpha = 0.8f)
     // Underlines per paragraph: dotted accent for hard words, solid and softer for saved ones.
     // Words Mnemo counts as learned get a solid underline in the success colour, in every script.
-    val learned by repo.learn.learnedLemmas().collectAsState(emptyList())
+    val learned by rememberFlowState(emptyList()) { repo.learn.learnedLemmas() }
+    val learnedRegex = remember(learned) { Words.anyOf(learned) }
     val markMap =
         remember(paras, hardWords, saved, learned, c) {
             val savedSet = saved.toSet()
@@ -481,14 +501,15 @@ private fun ChapterView(
                             dotted = !isSaved,
                         )
                     }
-                // Learned words that this chapter didn't mark as hard.
+                // Learned words that this chapter didn't mark as hard (one search for all of them).
                 val extra =
-                    learnedSet.flatMap { lemma ->
-                        app.fasaha.data.Words
-                            .findAll(p.text, lemma)
-                            .filter { r -> hard.none { it.start < r.last + 1 && it.end > r.first } }
-                            .map { r -> Mark(r.first, r.last + 1, c.success, dotted = false) }
-                    }
+                    learnedRegex
+                        ?.findAll(p.text)
+                        ?.map { it.range }
+                        ?.filter { r -> hard.none { it.start < r.last + 1 && it.end > r.first } }
+                        ?.map { r -> Mark(r.first, r.last + 1, c.success, dotted = false) }
+                        ?.toList()
+                        .orEmpty()
                 p.index to hard + extra
             }
         }
@@ -562,18 +583,33 @@ private fun ChapterView(
                     }
                 val marks = markMap[p.index].orEmpty()
                 Row(Modifier.alpha(if (focus && i != current) 0.3f else 1f)) {
-                    // The margin: tap to drop or lift a bookmark.
+                    // The margin shows a bookmark; tapping it lifts the bookmark. Bookmarks are
+                    // dropped from the selection bar, so a stray tap here never adds one.
                     Box(
                         Modifier
                             .width(16.dp)
                             .height((theme.textSize * theme.lineHeight * 1.2f).dp)
-                            .clickable { scope.launch { words.toggleBookmark(chapter.id, p.index, !marked) } },
+                            .then(
+                                if (marked) {
+                                    Modifier.clickable {
+                                        scope.launch {
+                                            words.toggleBookmark(
+                                                chapter.id,
+                                                p.index,
+                                                false,
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    Modifier
+                                },
+                            ),
                         contentAlignment = Alignment.TopCenter,
                     ) {
                         if (marked) {
                             Icon(
                                 Icons.Rounded.Bookmark,
-                                "Bookmarked",
+                                "Remove bookmark",
                                 tint = c.card3,
                                 modifier = Modifier.size(14.dp).padding(top = 4.dp),
                             )
@@ -634,10 +670,12 @@ private fun ChapterView(
         sel?.let { s ->
             val r = s.range
             val hardHere = hardWords.firstOrNull { it.start.toInt() == r.first && it.end.toInt() == r.last + 1 }
+            val selPara = (paras.lastOrNull { it.start <= r.first } ?: paras.first()).index
             SelectionBar(
                 text = body.substring(r.first, r.last + 1),
                 mode = s.mode,
                 marked = hardHere != null,
+                bookmarked = bookmarks.any { it.chapter_id == chapter.id && it.paragraph.toInt() == selPara },
                 modifier = Modifier.align(Alignment.BottomCenter),
                 onGrow = { right ->
                     sel =
@@ -683,6 +721,10 @@ private fun ChapterView(
                         }
                 },
                 onCancel = { sel = null },
+                onBookmark = { on ->
+                    scope.launch { words.toggleBookmark(chapter.id, selPara, on) }
+                    sel = null
+                },
                 onHighlight = {
                     scope.launch { repo.addHighlight(chapter.id, r.first, r.last + 1, body.substring(r.first, r.last + 1)) }
                     sel = null
@@ -775,11 +817,13 @@ private fun SelectionBar(
     text: String,
     mode: SelMode,
     marked: Boolean,
+    bookmarked: Boolean,
     modifier: Modifier,
     onGrow: (right: Boolean) -> Unit,
     onShrink: () -> Unit,
     onMode: () -> Unit,
     onCancel: () -> Unit,
+    onBookmark: (on: Boolean) -> Unit,
     onHighlight: () -> Unit,
     onExplain: () -> Unit,
     onMark: () -> Unit,
@@ -795,6 +839,13 @@ private fun SelectionBar(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
+                IconButton(onClick = { onBookmark(!bookmarked) }) {
+                    Icon(
+                        if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                        if (bookmarked) "Remove the bookmark here" else "Bookmark this paragraph",
+                        tint = if (bookmarked) c.card3 else c.text,
+                    )
+                }
                 IconButton(onClick = onCancel) { Icon(Icons.Rounded.Close, "Cancel", tint = c.muted) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -872,8 +923,7 @@ fun ThemePicker(theme: ThemeState) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ThemeId.entries.forEach { t ->
             val tc =
-                app.fasaha.ui.theme
-                    .colorsFor(t)
+                colorsFor(t)
             val on = theme.id == t
             Column(
                 Modifier
@@ -902,7 +952,7 @@ fun ThemePicker(theme: ThemeState) {
                     t.label,
                     style = uiStyle(11, if (on) FontWeight.Bold else FontWeight.Normal, if (on) c.text else c.muted),
                     maxLines = 2,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    textAlign = TextAlign.Center,
                 )
             }
         }

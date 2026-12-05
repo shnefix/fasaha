@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -107,8 +108,7 @@ internal fun MiniPlayer(
                 onClick = { picking = "speed" },
                 modifier = Modifier.weight(1f),
                 contentPadding =
-                    androidx.compose.foundation.layout
-                        .PaddingValues(horizontal = 2.dp),
+                    PaddingValues(horizontal = 2.dp),
             ) { Text(speedText(s.rate), color = c.text, maxLines = 1, softWrap = false) }
             IconButton(modifier = Modifier.size(42.dp), onClick = {
                 picking = "voice"

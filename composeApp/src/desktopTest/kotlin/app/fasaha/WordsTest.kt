@@ -33,6 +33,7 @@ private class FakeAi : Ai {
         calls++
         if (offline) throw AiException("offline", offline = true)
         return when {
+            user.contains("Chapter: Broken") -> "Sorry, no JSON today."
             user.startsWith("Read this chapter") ->
                 """```json
                 {"level":"C1","summary":"Machines and minds.","words":[
@@ -68,6 +69,33 @@ class WordsTest {
 
     @AfterTest
     fun tearDown() = Secrets.setApiKey(null)
+
+    @Test
+    fun aChapterThatFailsDoesNotBlockTheOthers() =
+        runBlocking {
+            // Sorted first, so it is tried first.
+            db.fasahaQueries.insertChapter(1, -1, "Broken", "Some text.")
+            words.scanPending()
+            assertEquals(4, words.hardWords(1).first().size, "the good chapter was still scanned")
+            assertTrue(words.lastError.value != null, "the broken chapter's error is shown")
+            val before = ai.calls
+            repeat(5) { words.scanPending() }
+            assertEquals(before + 2, ai.calls, "the broken chapter is tried at most 3 times in all")
+        }
+
+    @Test
+    fun structuredOutputSchemasRequireEveryField() {
+        val s =
+            app.fasaha.ai
+                .schemaOf(
+                    app.fasaha.ai.ChapterScan
+                        .serializer()
+                        .descriptor,
+                ).toString()
+        assertTrue(s.contains("\"required\":[\"level\",\"summary\",\"words\"]"), s)
+        assertTrue(s.contains("\"additionalProperties\":false"), s)
+        assertTrue(s.contains("\"type\":\"array\""), s)
+    }
 
     @Test
     fun scanMarksEveryPlaceSkipsKnownAndStoresSummaryAndLevel() =

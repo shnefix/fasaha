@@ -14,7 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,15 +44,17 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.fasaha.ai.HighlightCard
 import app.fasaha.data.Repository
 import app.fasaha.data.Sighting
 import app.fasaha.db.Chapter
 import app.fasaha.db.Highlight
 import app.fasaha.db.Sentence_note
 import app.fasaha.db.Word_entry
-import app.fasaha.platform.Speech
+import app.fasaha.listen.Speech
 import app.fasaha.ui.SheetShape
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.FasahaColors
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.LocalFonts
@@ -134,7 +135,7 @@ internal fun WordSheet(
 ) {
     val words = repo.words
     val scope = rememberCoroutineScope()
-    val savedList by words.saved().collectAsState(emptyList())
+    val savedList by rememberFlowState(emptyList()) { words.saved() }
     val savedRow = savedList.firstOrNull { it.lemma == req.lemma }
     val isSaved = savedRow != null
     var mnemoMsg by remember { mutableStateOf<String?>(null) }
@@ -166,7 +167,7 @@ internal fun WordSheet(
                     )
                 }
             }
-            IconButton(onClick = { Speech.speak(req.surface) }) { Icon(Icons.Rounded.VolumeUp, "Say it", tint = ink) }
+            IconButton(onClick = { Speech.speak(req.surface) }) { Icon(Icons.AutoMirrored.Rounded.VolumeUp, "Say it", tint = ink) }
         }
         Spacer(Modifier.height(12.dp))
         val e = entry
@@ -359,7 +360,7 @@ internal fun HighlightSheet(
     val scope = rememberCoroutineScope()
     var note by remember(h.id) { mutableStateOf(h.note.orEmpty()) }
     // Make a card: null = not started; then loading, a preview, or an error.
-    var card by remember(h.id) { mutableStateOf<app.fasaha.ai.HighlightCard?>(null) }
+    var card by remember(h.id) { mutableStateOf<HighlightCard?>(null) }
     var cardBusy by remember(h.id) { mutableStateOf(false) }
     var cardMsg by remember(h.id) { mutableStateOf<String?>(null) }
 
@@ -463,7 +464,7 @@ internal fun BookmarksSheet(
     onClose: () -> Unit,
 ) {
     val c = LocalColors.current
-    val marks by repo.words.bookmarks(scriptId).collectAsState(emptyList())
+    val marks by rememberFlowState(emptyList(), scriptId) { repo.words.bookmarks(scriptId) }
     ModalBottomSheet(onDismissRequest = onClose, containerColor = c.screen, shape = SheetShape) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 28.dp)) {
             Text("Bookmarks", style = headingStyle(20))

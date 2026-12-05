@@ -13,10 +13,11 @@ import kotlinx.serialization.json.longOrNull
 
 /**
  * Merges two backups (see [Backup]) when both phones changed since the last sync. Rows are
- * matched by what they are, not by id (ids differ between phones): a script by its title and
- * creation time, a chapter by its script and number, a highlight by its place, a word by its
+ * matched by what they are, not by id (ids differ between phones): a script by its catalog id (or
+ * its title and length), a chapter by its script and number, a highlight by its place, a word by its
  * lemma. Remote rows that are new get fresh ids, and their links are re-pointed. Nothing is
- * deleted here; when only one phone changed, the sync takes that side whole instead.
+ * deleted here except what either phone recorded as deleted (its tombstones); when only one phone
+ * changed, the sync takes that side whole instead.
  */
 object SyncMerge {
     private class Spec(
@@ -53,7 +54,7 @@ object SyncMerge {
 
     private val specs =
         listOf(
-            Spec("topic", true, key = { it.s("name").lowercase() }),
+            Spec("topic", true, key = { SyncKeys.topic(it.s("name")) }),
             Spec(
                 "script",
                 true,
@@ -62,7 +63,7 @@ object SyncMerge {
                 key = ::scriptKey,
                 both = { local, r ->
                     // A phone on an older app has not marked its built-in stories yet.
-                    val l = local.keepFilled(r, "catalog_id", "catalog_version")
+                    val l = local.keepFilled(r, "catalog_id", "catalog_version", "finished_at")
                     // The reading place: whichever phone opened it last.
                     if ((r.l("opened_at") ?: 0) > (l.l("opened_at") ?: 0)) {
                         l.with("opened_at" to r["opened_at"], "last_chapter" to r["last_chapter"], "last_paragraph" to r["last_paragraph"])
@@ -136,18 +137,17 @@ object SyncMerge {
             ),
             Spec("practice", true, key = { "${it.s("lemma")}|${it.s("created_at")}" }),
             Spec("quick_check", false, links = mapOf("chapter_id" to "chapter"), key = { it.s("chapter_id") }),
+            Spec(
+                "tombstone",
+                false,
+                key = { "${it.s("tbl")}|${it.s("key")}" },
+                both = { l, r -> if ((r.l("at") ?: 0) > (l.l("at") ?: 0)) r else l },
+            ),
         )
 
     private val json = Json { prettyPrint = false }
 
-    /**
-     * A catalog story is one story whatever its version (or whether the other phone has marked it
-     * yet: built-in stories are known by title); any other script by its title and length.
-     */
-    private fun scriptKey(row: JsonObject): String {
-        val id = row.s("catalog_id").ifEmpty { Catalog.LEGACY[row.s("title")].orEmpty() }
-        return if (id.isNotEmpty()) "catalog:$id" else "${row.s("title")}|${row.s("raw_text").length}"
-    }
+    private fun scriptKey(row: JsonObject): String = SyncKeys.script(row.s("catalog_id"), row.s("title"), row.s("raw_text"))
 
     private fun JsonObject.version() = l("catalog_version") ?: 1L
 
@@ -207,15 +207,92 @@ object SyncMerge {
         return JsonObject(out)
     }
 
+    private fun rows(
+        o: JsonObject,
+        t: String,
+    ) = (o[t] as? JsonArray)?.map { it.jsonObject }.orEmpty()
+
+    /** When each table's rows were made, to tell a row deleted later from one added again after. */
+    private val madeAt =
+        mapOf(
+            "topic" to "created_at",
+            "script" to "created_at",
+            "highlight" to "created_at",
+            "bookmark" to "created_at",
+            "saved_word" to "saved_at",
+            "known_word" to "added_at",
+        )
+
+    /** Every deletion either phone recorded: table|key to when (the latest one wins). */
+    private fun tombstones(vararg sides: JsonObject): Map<String, Long> {
+        val out = mutableMapOf<String, Long>()
+        for (o in sides) {
+            for (r in rows(o, "tombstone")) {
+                val k = "${r.s("tbl")}|${r.s("key")}"
+                val at = r.l("at") ?: 0
+                if (at > (out[k] ?: Long.MIN_VALUE)) out[k] = at
+            }
+        }
+        return out
+    }
+
+    /**
+     * [o] without the rows deleted on either phone after they were made (a row made again after its
+     * deletion stays). A deleted topic takes its scripts with it, and a script its chapters.
+     */
+    private fun withoutDeleted(
+        o: JsonObject,
+        dead: Map<String, Long>,
+    ): JsonObject {
+        if (dead.isEmpty()) return o
+
+        fun gone(
+            table: String,
+            key: String,
+            row: JsonObject,
+        ): Boolean = dead["$table|$key"]?.let { at -> (row.l(madeAt.getValue(table)) ?: 0) <= at } ?: false
+        val topics = rows(o, "topic")
+        val scripts = rows(o, "script")
+        val deadTopics = topics.filter { gone("topic", SyncKeys.topic(it.s("name")), it) }.mapNotNull { it.l("id") }.toSet()
+        val deadScripts =
+            scripts
+                .filter { it.l("topic_id") in deadTopics || gone("script", scriptKey(it), it) }
+                .mapNotNull { it.l("id") }
+                .toSet()
+        val scriptKeys = scripts.associate { it.l("id") to scriptKey(it) }
+        val places =
+            rows(o, "chapter").associate { c ->
+                c.l("id") to scriptKeys[c.l("script_id")]?.let { SyncKeys.chapter(it, c.s("idx")) }
+            }
+        val out = without(o, deadScripts).toMutableMap()
+        out["topic"] = JsonArray(topics.filter { it.l("id") !in deadTopics })
+        out["highlight"] =
+            JsonArray(
+                rows(JsonObject(out), "highlight").filterNot { h ->
+                    val place = places[h.l("chapter_id")] ?: return@filterNot false
+                    gone("highlight", SyncKeys.highlight(place, h.s("start"), h.s("end")), h)
+                },
+            )
+        out["bookmark"] =
+            JsonArray(
+                rows(JsonObject(out), "bookmark").filterNot { b ->
+                    val place = places[b.l("chapter_id")] ?: return@filterNot false
+                    gone("bookmark", SyncKeys.bookmark(place, b.s("paragraph")), b)
+                },
+            )
+        out["saved_word"] = JsonArray(rows(JsonObject(out), "saved_word").filterNot { gone("saved_word", it.s("lemma"), it) })
+        out["known_word"] = JsonArray(rows(JsonObject(out), "known_word").filterNot { gone("known_word", it.s("lemma"), it) })
+        return JsonObject(out)
+    }
+
     fun merge(
         local: String,
         remote: String,
     ): String {
-        val (lo, re) =
-            dropOlderStories(
-                json.parseToJsonElement(local).jsonObject,
-                json.parseToJsonElement(remote).jsonObject,
-            )
+        val l0 = json.parseToJsonElement(local).jsonObject
+        val r0 = json.parseToJsonElement(remote).jsonObject
+        val dead = tombstones(l0, r0)
+        val (lo, re) = dropOlderStories(withoutDeleted(l0, dead), withoutDeleted(r0, dead))
         val out = lo.toMutableMap()
         // Remote id to local id, per table.
         val ids = mutableMapOf<String, MutableMap<Long, Long>>()

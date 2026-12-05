@@ -31,12 +31,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.fasaha.data.CatalogState
 import app.fasaha.data.Repository
 import app.fasaha.platform.Prefs
 import app.fasaha.platform.Updater
 import app.fasaha.platform.nowMillis
+import app.fasaha.platform.writeAppFile
 import app.fasaha.ui.BottomNav
 import app.fasaha.ui.screens.AddScriptScreen
+import app.fasaha.ui.screens.GetStoriesScreen
 import app.fasaha.ui.screens.HighlightsScreen
 import app.fasaha.ui.screens.LibraryScreen
 import app.fasaha.ui.screens.ManageScreen
@@ -48,8 +51,12 @@ import app.fasaha.ui.screens.WordsScreen
 import app.fasaha.ui.theme.FasahaTheme
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeState
+import app.fasaha.ui.update.UpdateCenter
+import app.fasaha.ui.update.UpdateSheetHost
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 
 sealed interface Screen {
     data object Library : Screen
@@ -122,15 +129,15 @@ fun App(
     val scope = rememberCoroutineScope()
     // The story list, so the home page can say when stories have new versions.
     LaunchedEffect(Unit) {
-        app.fasaha.data.CatalogState
+        CatalogState
             .refresh()
     }
     // A newer version on GitHub: offer it once per launch (unless that version was skipped).
     LaunchedEffect(Unit) {
         if (Updater.supported) {
             delay(2_000)
-            Updater.check()?.let {
-                app.fasaha.ui.update.UpdateCenter
+            Updater.check().getOrNull()?.let {
+                UpdateCenter
                     .show(it, manual = false)
             }
         }
@@ -139,8 +146,8 @@ fun App(
     LaunchedEffect(Unit) {
         val last = Prefs.get("backup.autoAt")?.toLongOrNull() ?: 0
         if (nowMillis() - last > 24 * 3600_000L) {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                runCatching { app.fasaha.platform.writeAppFile("backup-auto.json", repo.backup.export()) }
+            withContext(Dispatchers.Default) {
+                runCatching { writeAppFile("backup-auto.json", repo.backup.export()) }
                     .onSuccess { Prefs.set("backup.autoAt", nowMillis().toString()) }
             }
         }
@@ -177,8 +184,7 @@ fun App(
                         Screen.Search -> SearchScreen(repo, nav)
                         Screen.Manage -> ManageScreen(repo, nav)
                         Screen.GetStories ->
-                            app.fasaha.ui.screens
-                                .GetStoriesScreen(repo, nav)
+                            GetStoriesScreen(repo, nav)
                         is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter, s.paragraph)
                     }
                 }
@@ -192,8 +198,7 @@ fun App(
             ) {
                 BottomNav(nav, Modifier.widthIn(max = 480.dp).fillMaxWidth())
             }
-            app.fasaha.ui.update
-                .UpdateSheetHost()
+            UpdateSheetHost()
         }
     }
 }

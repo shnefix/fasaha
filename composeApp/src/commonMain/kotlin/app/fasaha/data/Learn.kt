@@ -2,6 +2,7 @@ package app.fasaha.data
 
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
+import app.fasaha.ai.AiAccess
 import app.fasaha.ai.AiException
 import app.fasaha.ai.AiTasks
 import app.fasaha.ai.HighlightCard
@@ -14,9 +15,10 @@ import app.fasaha.db.RecentSaved
 import app.fasaha.platform.MnemoCard
 import app.fasaha.platform.MnemoLink
 import app.fasaha.platform.Prefs
-import app.fasaha.platform.Secrets
+import app.fasaha.platform.isAvailable
 import app.fasaha.platform.mnemoLink
 import app.fasaha.platform.nowMillis
+import app.fasaha.platform.refreshWidgets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
@@ -54,13 +56,9 @@ class Learn(
 ) {
     private val io = Dispatchers.IO
     private val json = Json { ignoreUnknownKeys = true }
-    private var cached: Pair<String, AiTasks>? = null
+    private val ai = AiAccess(aiFactory)
 
-    private fun tasks(): AiTasks {
-        val key = Secrets.apiKey() ?: throw AiException("Add your AI key in Settings to use this.")
-        cached?.let { (k, t) -> if (k == key) return t }
-        return aiFactory(key).also { cached = key to it }
-    }
+    private fun tasks(): AiTasks = ai.tasks()
 
     // ---- Reading log, stats and streak ----
 
@@ -83,7 +81,7 @@ class Learn(
         _changes.value++
         // The streak widget: redraw every 5 minutes of reading (and the first minute, when a day starts counting).
         logged += seconds
-        if (seconds > 0 && (logged % 300 == 0L || logged == 60L)) runCatching { app.fasaha.platform.refreshWidgets() }
+        if (seconds > 0 && (logged % 300 == 0L || logged == 60L)) runCatching { refreshWidgets() }
     }
 
     suspend fun stats(): ReadingStats =
@@ -114,7 +112,7 @@ class Learn(
             val states =
                 runCatching {
                     if (!mnemo.available()) return@withContext
-                    mnemo.status(sent.map { it.mnemo_note_id!! }.toLongArray())
+                    mnemo.status(sent.map { it.mnemo_note_id }.toLongArray())
                 }.getOrNull() ?: return@withContext
             q.transaction {
                 sent.forEachIndexed { i, w -> states.getOrNull(i)?.let { q.setMnemoState(it.toLong(), w.lemma) } }
@@ -156,7 +154,7 @@ class Learn(
         )
     }
 
-    fun mnemoAvailable(): Boolean = runCatching { mnemo.available() }.getOrDefault(false)
+    fun mnemoAvailable(): Boolean = mnemo.isAvailable()
 
     // ---- Quick check after a chapter ----
 
@@ -240,4 +238,3 @@ fun localDay(): Long =
         .toLocalDateTime(TimeZone.currentSystemDefault())
         .date
         .toEpochDays()
-        .toLong()

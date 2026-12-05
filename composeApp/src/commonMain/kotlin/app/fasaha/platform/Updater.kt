@@ -35,8 +35,11 @@ expect object Updater {
 
     fun currentVersionName(): String
 
-    /** The newest release when it is newer than this build, else null (also on network errors). */
-    suspend fun check(): AppUpdate?
+    /**
+     * The newest release when it is newer than this build, null when this build is the newest,
+     * or a failure when GitHub couldn't be reached (so "up to date" is never said offline).
+     */
+    suspend fun check(): Result<AppUpdate?>
 
     /**
      * Downloads the APK (picking up a cut-off download where it stopped) and opens the system

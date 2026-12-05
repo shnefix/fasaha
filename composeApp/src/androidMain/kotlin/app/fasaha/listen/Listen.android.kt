@@ -16,6 +16,7 @@ private object AndroidSpeech : SpeechEngine {
     private var ready = false
     private var pending: (() -> Unit)? = null
     private val callbacks = mutableMapOf<String, (Boolean) -> Unit>()
+    private val starts = mutableMapOf<String, () -> Unit>()
     private var n = 0
 
     private fun engine(): TextToSpeech =
@@ -34,7 +35,9 @@ private object AndroidSpeech : SpeechEngine {
             tts = t
             t.setOnUtteranceProgressListener(
                 object : UtteranceProgressListener() {
-                    override fun onStart(id: String) {}
+                    override fun onStart(id: String) {
+                        synchronized(callbacks) { starts.remove(id) }?.invoke()
+                    }
 
                     override fun onDone(id: String) {
                         synchronized(callbacks) { callbacks.remove(id) }?.invoke(false)
@@ -49,7 +52,10 @@ private object AndroidSpeech : SpeechEngine {
                         id: String,
                         interrupted: Boolean,
                     ) {
-                        synchronized(callbacks) { callbacks.remove(id) }
+                        synchronized(callbacks) {
+                            callbacks.remove(id)
+                            starts.remove(id)
+                        }
                     }
                 },
             )
@@ -71,6 +77,26 @@ private object AndroidSpeech : SpeechEngine {
         engine()
         if (ready) go() else pending = go
     }
+
+    override fun queue(
+        text: String,
+        rate: Float,
+        onStart: () -> Unit,
+        onDone: (Boolean) -> Unit,
+    ): Boolean {
+        val t = tts ?: return false
+        if (!ready) return false
+        val id = "s${++n}"
+        synchronized(callbacks) {
+            callbacks[id] = onDone
+            starts[id] = onStart
+        }
+        t.setSpeechRate(rate)
+        return t.speak(text, TextToSpeech.QUEUE_ADD, Bundle(), id) == TextToSpeech.SUCCESS
+    }
+
+    /** One word or sentence, in the narrator's voice, at normal speed. */
+    fun say(text: String) = speak(text, 1f) {}
 
     private fun applyVoice(name: String?) {
         val t = tts ?: return
@@ -132,7 +158,10 @@ private object AndroidSpeech : SpeechEngine {
 
     override fun stop() {
         pending = null
-        synchronized(callbacks) { callbacks.clear() }
+        synchronized(callbacks) {
+            callbacks.clear()
+            starts.clear()
+        }
         tts?.stop()
     }
 }
@@ -144,3 +173,5 @@ actual fun listenActive(playing: Boolean) {
         ContextCompat.startForegroundService(appContext, Intent(appContext, ListenService::class.java))
     }
 }
+
+internal actual fun sayAloud(text: String) = AndroidSpeech.say(text)

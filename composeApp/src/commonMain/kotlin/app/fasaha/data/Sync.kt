@@ -66,35 +66,51 @@ class Sync(
             }
         }
 
+    /** One sync; done again (up to 3 times) when the library changed while it ran. */
     private suspend fun run(): Outcome {
+        repeat(2) {
+            try {
+                return runOnce()
+            } catch (e: Backup.LocalChanged) {
+                // Something was saved here during the sync: start again from the new state.
+            }
+        }
+        return runOnce()
+    }
+
+    private suspend fun runOnce(): Outcome {
         val local = backup.export()
         val localHash = cloud.hash(local)
         val remoteHash = cloud.remoteHash()
         val localChanged = localHash != Prefs.get(LAST_LOCAL)
         val remoteChanged = remoteHash != null && remoteHash != Prefs.get(LAST_REMOTE)
+        // A restore only goes ahead if nothing was saved here since [local] was read.
+        val unchanged = { current: String -> cloud.hash(current) == localHash }
         val outcome =
             when {
                 remoteHash == null -> {
-                    cloud.upload(local, localHash)
+                    // An empty cloud (new account, or cleared): every text goes up again.
+                    SentBlobs.clear()
+                    upload(local, localHash)
                     Prefs.set(LAST_REMOTE, localHash)
                     Outcome.Uploaded
                 }
                 !localChanged && !remoteChanged -> Outcome.Nothing
                 !localChanged -> {
-                    backup.restore(cloud.download() ?: error("The cloud copy could not be read."))
+                    backup.restore(download(local), unchanged)
                     Prefs.set(LAST_REMOTE, remoteHash)
                     Outcome.Downloaded
                 }
                 !remoteChanged -> {
-                    cloud.upload(local, localHash)
+                    upload(local, localHash)
                     Prefs.set(LAST_REMOTE, localHash)
                     Outcome.Uploaded
                 }
                 else -> {
-                    val merged = SyncMerge.merge(local, cloud.download() ?: error("The cloud copy could not be read."))
-                    backup.restore(merged)
+                    val merged = SyncMerge.merge(local, download(local))
+                    backup.restore(merged, unchanged)
                     val h = cloud.hash(merged)
-                    cloud.upload(merged, h)
+                    upload(merged, h)
                     Prefs.set(LAST_REMOTE, h)
                     Outcome.Merged
                 }
@@ -104,10 +120,34 @@ class Sync(
         return outcome
     }
 
+    /** Sends the snapshot, with the story texts the cloud doesn't have yet. */
+    private suspend fun upload(
+        full: String,
+        hash: String,
+    ) {
+        val packed = SyncBlobs.pack(full, cloud::hash)
+        val missing = packed.blobs.filterKeys { it !in SentBlobs.all() }
+        if (missing.isNotEmpty()) cloud.putBlobs(missing)
+        SentBlobs.add(missing.keys)
+        cloud.upload(packed.json, hash)
+    }
+
+    /** The cloud's snapshot with its texts filled in: from this phone where it has them, else downloaded. */
+    private suspend fun download(local: String): String {
+        val packed = cloud.download() ?: error("The cloud copy could not be read.")
+        val need = SyncBlobs.hashesIn(packed)
+        if (need.isEmpty()) return packed
+        val have = SyncBlobs.texts(local, cloud::hash).filterKeys { it in need }
+        val fetched = if (need.size > have.size) cloud.getBlobs(need - have.keys) else emptyMap()
+        SentBlobs.add(need)
+        return SyncBlobs.unpack(packed, have + fetched)
+    }
+
     suspend fun signIn(): Result<String> {
         val r = cloud.signIn()
         if (r.isSuccess) {
             // A new account or a fresh phone: treat both sides as changed, so they're merged first.
+            SentBlobs.clear()
             Prefs.set(LAST_LOCAL, "")
             Prefs.set(LAST_REMOTE, "")
             sync()
@@ -117,6 +157,7 @@ class Sync(
 
     suspend fun signOut() {
         cloud.signOut()
+        SentBlobs.clear()
         Prefs.set(LAST_LOCAL, "")
         Prefs.set(LAST_REMOTE, "")
         _status.value = Status.Off

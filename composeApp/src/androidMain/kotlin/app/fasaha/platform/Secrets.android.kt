@@ -2,11 +2,9 @@ package app.fasaha.platform
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
-import android.speech.tts.TextToSpeech
 import android.util.Base64
-import kotlinx.coroutines.launch
+import app.fasaha.WidgetsWorker
 import java.security.KeyStore
-import java.util.Locale
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -30,7 +28,20 @@ actual object Secrets {
         return gen.generateKey()
     }
 
-    actual fun apiKey(): String? =
+    /** The decrypted key, kept in memory: a Keystore decryption is too slow to repeat on every screen. */
+    @Volatile private var cached: String? = null
+
+    @Volatile private var loaded = false
+
+    actual fun apiKey(): String? {
+        if (!loaded) {
+            cached = decrypt()?.ifBlank { null }
+            loaded = true
+        }
+        return cached
+    }
+
+    private fun decrypt(): String? =
         runCatching {
             val stored = Prefs.get(PREF) ?: return null
             val (iv, data) = stored.split(':').map { Base64.decode(it, Base64.NO_WRAP) }
@@ -40,6 +51,8 @@ actual object Secrets {
         }.getOrNull()
 
     actual fun setApiKey(key: String?) {
+        cached = key?.trim()?.ifBlank { null }
+        loaded = true
         if (key.isNullOrBlank()) {
             Prefs.set(PREF, "")
             return
@@ -52,39 +65,4 @@ actual object Secrets {
     }
 }
 
-actual object Speech {
-    private var tts: TextToSpeech? = null
-    private var ready = false
-    private var pending: String? = null
-
-    actual val available: Boolean = true
-
-    actual fun speak(text: String) {
-        val t = tts
-        if (t == null) {
-            pending = text
-            tts =
-                TextToSpeech(appContext) { status ->
-                    ready = status == TextToSpeech.SUCCESS
-                    if (ready) {
-                        tts?.language = Locale.UK
-                        // The narrator picked in the player reads words here too.
-                        Prefs.get(app.fasaha.listen.Listener.VOICE)?.ifBlank { null }?.let { n ->
-                            tts?.voices?.firstOrNull { it.name == n }?.let { tts?.voice = it }
-                        }
-                        pending?.let { tts?.speak(it, TextToSpeech.QUEUE_FLUSH, null, "fasaha") }
-                        pending = null
-                    }
-                }
-        } else if (ready) {
-            Prefs.get(app.fasaha.listen.Listener.VOICE)?.ifBlank { null }?.let { n ->
-                t.voices?.firstOrNull { it.name == n }?.let { if (t.voice?.name != n) t.voice = it }
-            }
-            t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "fasaha")
-        }
-    }
-}
-
-actual fun refreshWidgets() {
-    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch { app.fasaha.updateWidgets(appContext) }
-}
+actual fun refreshWidgets() = WidgetsWorker.enqueue(appContext)

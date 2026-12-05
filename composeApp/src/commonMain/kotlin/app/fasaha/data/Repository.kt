@@ -7,11 +7,17 @@ import app.fasaha.db.AllHighlights
 import app.fasaha.db.AllScripts
 import app.fasaha.db.Chapter
 import app.fasaha.db.FasahaDatabase
+import app.fasaha.db.FasahaQueries
 import app.fasaha.db.Highlight
+import app.fasaha.db.SavedWords
 import app.fasaha.db.Script
 import app.fasaha.db.Topic
 import app.fasaha.domain.SplitChapter
 import app.fasaha.domain.Splitter
+import app.fasaha.listen.Listener
+import app.fasaha.listen.Speech
+import app.fasaha.listen.listenActive
+import app.fasaha.listen.speechEngine
 import app.fasaha.platform.Prefs
 import app.fasaha.platform.nowMillis
 import kotlinx.coroutines.Dispatchers
@@ -45,14 +51,22 @@ class Repository(
     /** Downloadable stories (`catalog/` on GitHub). */
     val catalog = Catalog(db, words)
 
+    /** Story downloads that keep going when you leave the Get stories page. */
+    val downloads by lazy { Downloads(catalog) }
+
     /** Listen (phase 5): one player for the whole app, shared with the Android media service. */
     private val listenerLazy =
         lazy {
-            app.fasaha.listen.Listener(this, app.fasaha.listen.speechEngine()).also { l ->
-                l.onActive = { app.fasaha.listen.listenActive(it) }
+            Listener(this, speechEngine()).also { l ->
+                l.onActive = { listenActive(it) }
             }
         }
-    val listener: app.fasaha.listen.Listener by listenerLazy
+    val listener: Listener by listenerLazy
+
+    init {
+        // "Say it" on a word pauses Listen first, so the two never talk over each other.
+        Speech.beforeSpeak = { if (listenerLazy.isInitialized() && listener.state.value.playing) listener.pause() }
+    }
 
     /** After a delete: stops Listen if the story it was reading is gone. */
     private fun stopListenIfGone() {
@@ -96,7 +110,11 @@ class Repository(
 
     suspend fun deleteTopic(id: Long) =
         withContext(io) {
-            q.deleteTopic(id)
+            db.transaction {
+                q.topicName(id).executeAsOneOrNull()?.let { q.tombstone("topic", SyncKeys.topic(it)) }
+                q.scriptsOfTopic(id).executeAsList().forEach { q.tombstoneScript(it.id) }
+                q.deleteTopic(id)
+            }
             stopListenIfGone()
         }
 
@@ -132,7 +150,10 @@ class Repository(
 
     suspend fun deleteScript(id: Long) =
         withContext(io) {
-            q.deleteScript(id)
+            db.transaction {
+                q.tombstoneScript(id)
+                q.deleteScript(id)
+            }
             stopListenIfGone()
         }
 
@@ -141,6 +162,21 @@ class Repository(
         chapter: Int,
         paragraph: Int,
     ) = withContext(io) { q.savePosition(chapter.toLong(), paragraph.toLong(), nowMillis(), scriptId) }
+
+    /** The story was read or heard to its last line: it moves to the Finished shelf. */
+    suspend fun markFinished(scriptId: Long) =
+        withContext(io) {
+            if (q.scriptById(scriptId).executeAsOneOrNull()?.finished_at == null) q.setFinished(nowMillis(), scriptId)
+        }
+
+    /** Opening a finished story reads it again from the start. */
+    suspend fun startAgain(scriptId: Long) =
+        withContext(io) {
+            db.transaction {
+                q.setFinished(null, scriptId)
+                q.savePosition(0, 0, nowMillis(), scriptId)
+            }
+        }
 
     suspend fun addHighlight(
         chapterId: Long,
@@ -154,7 +190,16 @@ class Repository(
         note: String?,
     ) = withContext(io) { q.updateNote(note?.trim()?.ifBlank { null }, id) }
 
-    suspend fun deleteHighlight(id: Long) = withContext(io) { q.deleteHighlight(id) }
+    suspend fun deleteHighlight(id: Long) =
+        withContext(io) {
+            db.transaction {
+                q.highlightPlace(id).executeAsOneOrNull()?.let { h ->
+                    val chapter = SyncKeys.chapter(SyncKeys.script(h.catalog_id, h.title, h.raw_text), h.chapter_idx.toString())
+                    q.tombstone("highlight", SyncKeys.highlight(chapter, h.start.toString(), h.end.toString()))
+                }
+                q.deleteHighlight(id)
+            }
+        }
 
     /**
      * On every start. The first start adds the default topics and the AI history story; stories
@@ -162,6 +207,9 @@ class Repository(
      */
     suspend fun seedIfNeeded() =
         withContext(io) {
+            // The library itself says whether this is a first start: lost preferences must
+            // never add the starter topics and story a second time.
+            if (Prefs.get(Prefs.SEEDED) == null && q.allTopics().executeAsList().isNotEmpty()) Prefs.set(Prefs.SEEDED, "6")
             if (Prefs.get(Prefs.SEEDED) == null) {
                 val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
                 val split = Splitter.split(SeedScript.TEXT)
@@ -189,18 +237,18 @@ data class SearchResults(
     val scripts: List<AllScripts> = emptyList(),
     val text: List<TextHit> = emptyList(),
     val highlights: List<AllHighlights> = emptyList(),
-    val words: List<app.fasaha.db.SavedWords> = emptyList(),
+    val words: List<SavedWords> = emptyList(),
 ) {
     val isEmpty get() = scripts.isEmpty() && text.isEmpty() && highlights.isEmpty() && words.isEmpty()
 }
 
 /** Searches titles, chapter text, highlights and saved words for [query] (case-insensitive). */
-fun app.fasaha.db.FasahaQueries.search(query: String): SearchResults {
+fun FasahaQueries.search(query: String): SearchResults {
     val q = query.trim()
     if (q.length < 2) return SearchResults()
     val hits =
         chaptersContaining(q).executeAsList().flatMap { c ->
-            app.fasaha.data.Words
+            Words
                 .findAll(c.body, q)
                 .ifEmpty { Regex(Regex.escape(q), RegexOption.IGNORE_CASE).findAll(c.body).map { it.range }.toList() }
                 .take(3)

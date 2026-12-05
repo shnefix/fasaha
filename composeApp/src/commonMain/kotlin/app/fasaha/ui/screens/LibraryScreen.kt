@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,16 +22,20 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,15 +54,18 @@ import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
 import app.fasaha.data.CatalogState
+import app.fasaha.data.ReadingStats
 import app.fasaha.data.Repository
 import app.fasaha.db.AllScripts
 import app.fasaha.platform.Prefs
 import app.fasaha.ui.CardShape
+import app.fasaha.ui.EmptyState
 import app.fasaha.ui.FCard
 import app.fasaha.ui.ProgressLine
 import app.fasaha.ui.RoundIconButton
 import app.fasaha.ui.ScreenHeader
 import app.fasaha.ui.headingStyle
+import app.fasaha.ui.rememberFlowState
 import app.fasaha.ui.theme.Illustration
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeId
@@ -68,16 +77,16 @@ fun LibraryScreen(
     repo: Repository,
     nav: Nav,
 ) {
-    val c = LocalColors.current
-    val scope = rememberCoroutineScope()
-    val all by repo.scripts().collectAsState(null)
+    val all by rememberFlowState(null) { repo.scripts() }
     val scripts = all?.let { homeOrder(it) }
 
     val index by CatalogState.index.collectAsState()
     val installed by produceState(emptyMap<String, Int>(), all, index) { value = repo.catalog.installed() }
     val updates = remember(installed, index) { CatalogState.updates(installed) }
 
-    val cont = scripts.orEmpty().firstOrNull { it.opened_at != null } ?: scripts.orEmpty().firstOrNull()
+    // Continue skips finished stories: the next one begun, or else the next one not started.
+    val unfinished = scripts.orEmpty().filter { it.finished_at == null }
+    val cont = unfinished.firstOrNull { it.opened_at != null } ?: unfinished.firstOrNull()
     // The story on the Continue card isn't listed again below it.
     val shown = scripts.orEmpty().filter { it.id != cont?.id }
 
@@ -85,12 +94,13 @@ fun LibraryScreen(
         LazyColumn(
             Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.TopCenter),
             contentPadding =
-                androidx.compose.foundation.layout
-                    .PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 110.dp),
+                PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 110.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
                 ScreenHeader("Fasaha") {
+                    RoundIconButton(Icons.Rounded.Search, "Search", filled = false) { nav.go(Screen.Search) }
+                    Spacer(Modifier.width(8.dp))
                     RoundIconButton(Icons.Rounded.Download, "Get stories", filled = false) { nav.go(Screen.GetStories) }
                     Spacer(Modifier.width(8.dp))
                     RoundIconButton(Icons.Rounded.Tune, "Manage stories", filled = false) { nav.go(Screen.Manage) }
@@ -102,9 +112,10 @@ fun LibraryScreen(
             if (cont != null) {
                 item { ContinueCard(cont) { nav.go(Screen.Reader(cont.id)) } }
             }
-            if (scripts != null && cont == null) {
+            if (!scripts.isNullOrEmpty()) item(key = "stats") { ReadingCard(repo) { nav.go(Screen.Stats) } }
+            if (scripts != null && scripts.isEmpty()) {
                 item {
-                    app.fasaha.ui.EmptyState(
+                    EmptyState(
                         Icons.Rounded.AutoStories,
                         "No stories here",
                         "Add a story, or change what the home page shows.",
@@ -112,11 +123,13 @@ fun LibraryScreen(
                     ) { nav.go(Screen.Manage) }
                 }
             }
-            // Two shelves: stories already begun, then the ones not started yet.
-            val started = shown.filter { it.opened_at != null }
-            val fresh = shown.filter { it.opened_at == null }
+            // Three shelves: stories already begun, the ones not started yet, and the finished ones.
+            val done = shown.filter { it.finished_at != null }
+            val started = shown.filter { it.finished_at == null && it.opened_at != null }
+            val fresh = shown.filter { it.finished_at == null && it.opened_at == null }
             if (started.isNotEmpty()) item(key = "shelf-started") { Shelf("In progress", started) { nav.go(Screen.Reader(it)) } }
             if (fresh.isNotEmpty()) item(key = "shelf-new") { Shelf("Not started", fresh) { nav.go(Screen.Reader(it)) } }
+            if (done.isNotEmpty()) item(key = "shelf-done") { Shelf("Finished", done) { nav.go(Screen.Reader(it)) } }
         }
     }
 }
@@ -145,8 +158,7 @@ private fun Shelf(
                     layout(p.width - extra * 2, p.height) { p.place(-extra, 0) }
                 },
             contentPadding =
-                androidx.compose.foundation.layout
-                    .PaddingValues(horizontal = 20.dp),
+                PaddingValues(horizontal = 20.dp),
         ) {
             items(list, key = { it.id }) { s -> Book(s) { open(s.id) } }
         }
@@ -162,12 +174,13 @@ private fun Book(
     val c = LocalColors.current
     // Covers take the theme's card colours: started stories like the Continue card, new ones like other cards.
     val started = s.opened_at != null
+    val finished = s.finished_at != null
     val oled = c.id == ThemeId.OledTidepool
     val cover = if (started) c.card1 else c.card2
     val outline = if (started) c.card1Outline else c.card2Outline
     val ink = if (started && !oled) c.onCard1 else c.text
     val ring = if (oled || !started) c.accent else ink
-    val progress = if (s.opened_at == null || s.chapters == 0L) 0f else (s.last_chapter + 1f) / s.chapters
+    val progress = storyProgress(s)
     Box(
         Modifier
             .width(112.dp)
@@ -199,12 +212,24 @@ private fun Book(
             Text(s.title, style = headingStyle(15).copy(color = ink, lineHeight = 18.sp), maxLines = 4, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(4.dp))
             Text(
-                if (s.opened_at == null) "${s.chapters} chapters" else "Ch ${s.last_chapter + 1} of ${s.chapters}",
+                when {
+                    finished -> "Finished · read again"
+                    s.opened_at == null -> "${s.chapters} chapters"
+                    else -> "Ch ${s.last_chapter + 1} of ${s.chapters}"
+                },
                 style = uiStyle(12, color = ink.copy(alpha = 0.75f)),
             )
         }
     }
 }
+
+/** How far into the story: the chapters before the current one, or all of it when finished. */
+internal fun storyProgress(s: AllScripts): Float =
+    when {
+        s.finished_at != null -> 1f
+        s.opened_at == null || s.chapters == 0L -> 0f
+        else -> s.last_chapter.toFloat() / s.chapters
+    }
 
 /** The stories the home page shows, in the order chosen on the Manage page. */
 internal fun homeOrder(all: List<AllScripts>): List<AllScripts> {
@@ -254,12 +279,37 @@ private fun ContinueCard(
                 )
                 Spacer(Modifier.height(14.dp))
                 ProgressLine(
-                    if (s.chapters == 0L) 0f else (s.last_chapter + (if (s.opened_at == null) 0f else 1f)) / s.chapters,
+                    storyProgress(s),
                     onCard.copy(alpha = 0.2f),
                     if (oled) c.accent else onCard,
                     Modifier.fillMaxWidth(),
                 )
             }
+        }
+    }
+}
+
+/** The streak and this week's minutes; opens the full stats. */
+@Composable
+private fun ReadingCard(
+    repo: Repository,
+    onOpen: () -> Unit,
+) {
+    val c = LocalColors.current
+    val changes by repo.learn.changes.collectAsState()
+    var stats by remember { mutableStateOf<ReadingStats?>(null) }
+    LaunchedEffect(changes) { stats = repo.learn.stats() }
+    val s = stats ?: return
+    FCard(Modifier.fillMaxWidth(), onClick = onOpen) {
+        Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Reading stats", style = uiStyle(13, FontWeight.Bold, c.muted))
+                Text(
+                    "${s.streak}-day streak · ${s.minutesThisWeek} min this week",
+                    style = uiStyle(15, FontWeight.Bold),
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = c.muted)
         }
     }
 }

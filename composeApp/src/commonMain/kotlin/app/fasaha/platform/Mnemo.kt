@@ -37,6 +37,9 @@ interface MnemoLink {
     ): Boolean
 }
 
+/** [MnemoLink.available], false when asking fails. */
+fun MnemoLink.isAvailable(): Boolean = runCatching { available() }.getOrDefault(false)
+
 /** No Mnemo here (desktop, tests). */
 object NoMnemo : MnemoLink {
     override fun available() = false

@@ -19,7 +19,7 @@ actual fun writeAppFile(
     name: String,
     text: String,
 ) {
-    File(appDataDir(), name).writeText(text)
+    writeFileAtomically(File(appDataDir(), name), text)
 }
 
 @Composable

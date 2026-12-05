@@ -1,5 +1,7 @@
 package app.fasaha
 
+import app.fasaha.ai.ChapterScan
+import app.fasaha.ai.FoundWord
 import app.fasaha.data.Backup
 import app.fasaha.data.Catalog
 import app.fasaha.data.DriverFactory
@@ -127,7 +129,38 @@ class CatalogTest {
                     .size,
                 "the bookmark stays",
             )
+            assertEquals(2L, repo.script(id)!!.last_chapter, "your place stays where it was")
             assertEquals(Catalog.Result.Same, repo.catalog.install(v2))
+        }
+
+    @Test
+    fun aPackWithScansIsReadyWithoutAnAiCall() =
+        runBlocking {
+            val (repo, _) = phone()
+            val scans =
+                Splitter.split(v1.text).chapters.map {
+                    ChapterScan(level = "B2", summary = "About ${it.title}.", words = listOf(FoundWord("rocks", "rock")))
+                }
+            val before = repo.words.scanRequests.value
+            assertEquals(Catalog.Result.Added, repo.catalog.install(v1.copy(scans = scans)))
+            assertEquals(before, repo.words.scanRequests.value, "nothing to scan on the phone")
+            val ch =
+                repo.chapters(
+                    repo
+                        .scripts()
+                        .first()
+                        .single()
+                        .id,
+                )
+            assertEquals(
+                listOf("rock"),
+                repo.words
+                    .hardWords(ch[0].id)
+                    .first()
+                    .map { it.lemma },
+            )
+            assertEquals(1L, ch[0].let { repo.chapters(it.script_id).first().scanned })
+            assertEquals("About ${ch[1].title}.", repo.words.summary(ch[1].id).first())
         }
 
     @Test
