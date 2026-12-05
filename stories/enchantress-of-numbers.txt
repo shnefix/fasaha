@@ -1,0 +1,25 @@
+topic: History of tech
+version: 1
+
+The Enchantress of Numbers
+Ada Lovelace and the first vision of the computer
+
+[NARRATOR: elegant and admiring. A Victorian drawing room, a ticking clock.]
+
+CHAPTER 1: A POET'S DAUGHTER
+
+Ada Lovelace was born in 1815, the only legitimate child of the poet Lord Byron. Her mother, determined that Ada should not inherit her father's volatile temperament, had her tutored rigorously in mathematics and science.
+
+The result was a rare combination. Ada possessed a disciplined, analytical mind, yet she never lost her father's imagination. She later described her own approach as "poetical science".
+
+CHAPTER 2: THE ANALYTICAL ENGINE
+
+At the age of seventeen, Ada met the mathematician Charles Babbage, who showed her a working fragment of his calculating machine. She was captivated. Babbage went on to design something far more ambitious: the Analytical Engine, a general-purpose mechanical computer that could, in principle, be programmed with punched cards.
+
+In 1843, Ada translated an article about the engine from French into English. Her own notes, added to the translation, turned out to be three times longer than the original. Among them was a detailed method for calculating a sequence of numbers known as Bernoulli numbers, often described as the first published computer program.
+
+CHAPTER 3: BEYOND NUMBERS
+
+What makes Ada's notes truly remarkable is not the program but the vision. She suggested that the engine might manipulate not only numbers but any symbols, and that it might one day compose elaborate pieces of music. In other words, she glimpsed the idea of a universal computer more than a century before one was built.
+
+The Analytical Engine was never completed, and Ada died in 1852, at only thirty-six. Today, a programming language bears her name, and the second Tuesday of October is celebrated as Ada Lovelace Day, honouring women in science and technology.

@@ -1,0 +1,3 @@
+-- Story catalog: which downloadable story a script is, and the version installed.
+ALTER TABLE script ADD COLUMN catalog_id TEXT;
+ALTER TABLE script ADD COLUMN catalog_version INTEGER;

@@ -1,0 +1,27 @@
+topic: Science
+version: 1
+
+The Mould on the Plate
+The accidental discovery of penicillin, and the long road to a cure
+
+[NARRATOR: brisk and curious. The clink of laboratory glass.]
+
+CHAPTER 1: A FORTUNATE MESS
+
+In September 1928, the Scottish bacteriologist Alexander Fleming returned to his London laboratory after a summer holiday. Among the clutter on his bench were dishes of bacteria he had left behind. On one of them, a fluffy patch of mould had appeared, and around it, the bacteria had mysteriously vanished.
+
+Many scientists would have thrown the contaminated dish away. Fleming, however, was intrigued. He identified the mould as a species of Penicillium and named the substance it produced penicillin.
+
+CHAPTER 2: A DISCOVERY ALMOST FORGOTTEN
+
+Fleming published his findings in 1929, but progress stalled. Penicillin was difficult to purify and unstable, and he struggled to produce it in useful quantities. For about a decade, the discovery attracted little attention.
+
+The breakthrough came at Oxford University, where a team led by Howard Florey and Ernst Chain, with the vital help of the biochemist Norman Heatley, found ways to extract and concentrate the drug. In 1940, they showed that penicillin could protect infected mice. Soon afterwards, they tested it on human patients, with remarkable results.
+
+CHAPTER 3: A MIRACLE AND A WARNING
+
+During the Second World War, companies in the United States developed methods to produce penicillin on an industrial scale. By the time of the D-Day landings in 1944, it was available to treat wounded soldiers, saving countless lives. In 1945, Fleming, Florey and Chain shared the Nobel Prize.
+
+Antibiotics transformed medicine. Infections that had once been death sentences became easily treatable. Yet in his Nobel lecture, Fleming offered a prescient warning: if the drug were misused, bacteria could become resistant to it.
+
+That warning has proved all too accurate. Today, antibiotic resistance is one of the most serious threats to global health, a reminder that even our greatest gifts must be used wisely.

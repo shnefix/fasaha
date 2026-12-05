@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.fasaha.data.Repository
-import app.fasaha.platform.AppUpdate
 import app.fasaha.platform.Prefs
 import app.fasaha.platform.Updater
 import app.fasaha.platform.nowMillis
@@ -51,7 +50,6 @@ import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 
 sealed interface Screen {
     data object Library : Screen
@@ -70,6 +68,8 @@ sealed interface Screen {
 
     data object Manage : Screen
 
+    data object GetStories : Screen
+
     data class Reader(
         val scriptId: Long,
         val chapter: Int? = null,
@@ -81,7 +81,7 @@ enum class Move { Forward, Back, Tab }
 
 private val tabs = setOf(Screen.Library, Screen.Highlights, Screen.Words, Screen.Settings)
 
-/** Back stack and the pending update, shared by every screen. */
+/** The back stack, shared by every screen. */
 class Nav {
     val stack = mutableStateListOf<Screen>(Screen.Library)
     val current: Screen get() = stack.last()
@@ -111,8 +111,6 @@ class Nav {
         } else {
             false
         }
-
-    var update by mutableStateOf<AppUpdate?>(null)
 }
 
 @Composable
@@ -122,13 +120,18 @@ fun App(
     nav: Nav = remember { Nav() },
 ) {
     val scope = rememberCoroutineScope()
+    // The story list, so the home page can say when stories have new versions.
     LaunchedEffect(Unit) {
-        // At most once a day on start; Settings has a button for a check right now.
-        val last = Prefs.get(Prefs.UPDATE_CHECKED_AT)?.toLongOrNull() ?: 0
-        if (Updater.supported && nowMillis() - last > 24 * 3600_000L) {
-            scope.launch {
-                nav.update = Updater.check()
-                Prefs.set(Prefs.UPDATE_CHECKED_AT, nowMillis().toString())
+        app.fasaha.data.CatalogState
+            .refresh()
+    }
+    // A newer version on GitHub: offer it once per launch (unless that version was skipped).
+    LaunchedEffect(Unit) {
+        if (Updater.supported) {
+            delay(2_000)
+            Updater.check()?.let {
+                app.fasaha.ui.update.UpdateCenter
+                    .show(it, manual = false)
             }
         }
     }
@@ -173,6 +176,9 @@ fun App(
                         Screen.Stats -> StatsScreen(repo, nav)
                         Screen.Search -> SearchScreen(repo, nav)
                         Screen.Manage -> ManageScreen(repo, nav)
+                        Screen.GetStories ->
+                            app.fasaha.ui.screens
+                                .GetStoriesScreen(repo, nav)
                         is Screen.Reader -> ReaderScreen(repo, nav, theme, s.scriptId, s.chapter, s.paragraph)
                     }
                 }
@@ -186,6 +192,8 @@ fun App(
             ) {
                 BottomNav(nav, Modifier.widthIn(max = 480.dp).fillMaxWidth())
             }
+            app.fasaha.ui.update
+                .UpdateSheetHost()
         }
     }
 }

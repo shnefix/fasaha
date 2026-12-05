@@ -73,6 +73,12 @@ object Prefs {
     /** Show only this topic's stories on the home page (a topic id), or every story when unset. */
     const val HOME_TOPIC = "home.topic"
     const val UPDATE_CHECKED_AT = "update.checkedAt"
+
+    /** A version the user chose to skip: not offered again on launch. */
+    const val UPDATE_SKIPPED = "update.skipped"
     const val LAST_VERSION = "lastVersion"
     const val SUMMARIES = "summaries"
 }
+
+/** Downloads [url] (a public GitHub file); throws on a network error or a non-200 answer. */
+expect suspend fun httpGet(url: String): ByteArray

@@ -96,7 +96,12 @@ fun ManageScreen(
                     .PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { AccentButton("Add a story", Modifier.fillMaxWidth()) { nav.go(Screen.Add) } }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AccentButton("Get stories", Modifier.weight(1f)) { nav.go(Screen.GetStories) }
+                    AccentButton("Add your own", Modifier.weight(1f)) { nav.go(Screen.Add) }
+                }
+            }
 
             item { Label("Home page order") }
             item {

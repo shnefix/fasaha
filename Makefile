@@ -1,4 +1,4 @@
-.PHONY: dev test lint android phone phone-test release clean
+.PHONY: dev test lint android phone phone-test release catalog clean
 
 ## Run the desktop app
 dev:
@@ -29,9 +29,15 @@ phone:
 phone-test:
 	./gradlew :composeApp:connectedDebugAndroidTest
 
-## Publish the current commit as an in-app update: make release NOTES="What changed"
+## Publish the current commit as an in-app update, one line per change:
+##   scripts/release.sh "First change" "Second change"   (make release NOTES="One change" for one line)
 release:
 	scripts/release.sh "$(NOTES)"
+
+## Rebuild the downloadable stories from stories/*.txt: catalog/index.json, packs and covers
+catalog:
+	python3 scripts/catalog/covers.py
+	./gradlew :composeApp:desktopTest --tests app.fasaha.CatalogExportTest -PcatalogOut=catalog
 
 clean:
 	./gradlew clean

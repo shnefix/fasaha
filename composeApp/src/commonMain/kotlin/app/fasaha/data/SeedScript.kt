@@ -8,6 +8,9 @@ object SeedScript {
     const val TITLE = "The Long Road to Thinking Machines"
     const val TOPIC = "History of tech"
 
+    /** The same story in the catalog (`stories/long-road-to-thinking-machines.txt`). */
+    const val CATALOG_ID = "long-road-to-thinking-machines"
+
     val TEXT =
         """
 The Long Road to Thinking Machines

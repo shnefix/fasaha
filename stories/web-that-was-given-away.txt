@@ -1,0 +1,27 @@
+topic: History of tech
+version: 1
+
+The Web That Was Given Away
+How a proposal at a physics laboratory connected the world
+
+[NARRATOR: friendly and optimistic. The faint hum of an office.]
+
+CHAPTER 1: A PROBLEM OF INFORMATION
+
+In the late 1980s, CERN, the European physics laboratory near Geneva, was home to thousands of scientists from around the world. They used many different computers, and sharing information between them was a constant headache.
+
+A British software engineer named Tim Berners-Lee had an idea. In March 1989, he wrote a proposal for a system that would link documents together using hypertext, so that a reader could jump from one page to another with a single click. His supervisor famously scribbled on the cover: "Vague but exciting".
+
+CHAPTER 2: THE FIRST WEBSITE
+
+By the end of 1990, Berners-Lee had built the essential pieces: a language for writing pages, known as HTML; a set of rules for transferring them, called HTTP; a system of addresses, now called URLs; and the first web browser and web server. The world's first website explained what the web was and how to use it.
+
+It is important to distinguish the web from the internet. The internet, a global network of computers, already existed. The web was a new way of using it, an easy, visual layer of linked pages built on top.
+
+CHAPTER 3: A GIFT TO THE WORLD
+
+The most consequential decision came in April 1993, when CERN made the web's software available to everyone, free of charge and without royalties. Anyone, anywhere, could build a website or a browser without asking permission.
+
+The effect was explosive. Within a few years, millions of people were online, and the web transformed commerce, education, politics and daily life.
+
+Berners-Lee could have become immensely wealthy. Instead, he chose openness. Today he continues to campaign for a web that is free, open and respectful of its users, a reminder that some of the most valuable inventions are those that are shared.

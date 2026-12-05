@@ -264,3 +264,12 @@ tasks.withType<Test>().configureEach {
             .asFile.absolutePath,
     )
 }
+
+// `make catalog` (`-PcatalogOut=<dir>`): CatalogExportTest writes the downloadable stories there.
+tasks.withType<Test>().configureEach {
+    systemProperty("fasaha.repoDir", rootProject.projectDir.absolutePath)
+    (findProperty("catalogOut") as String?)?.let {
+        systemProperty("fasaha.catalogOut", it)
+        outputs.upToDateWhen { false }
+    }
+}

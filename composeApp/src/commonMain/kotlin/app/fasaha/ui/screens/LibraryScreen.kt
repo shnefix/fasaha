@@ -21,11 +21,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,11 +47,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.fasaha.Nav
 import app.fasaha.Screen
+import app.fasaha.data.CatalogState
 import app.fasaha.data.Repository
 import app.fasaha.db.AllScripts
 import app.fasaha.platform.Prefs
-import app.fasaha.platform.Updater
-import app.fasaha.ui.AccentButton
 import app.fasaha.ui.CardShape
 import app.fasaha.ui.FCard
 import app.fasaha.ui.ProgressLine
@@ -59,7 +61,6 @@ import app.fasaha.ui.theme.Illustration
 import app.fasaha.ui.theme.LocalColors
 import app.fasaha.ui.theme.ThemeId
 import app.fasaha.ui.uiStyle
-import kotlinx.coroutines.launch
 
 /** The home page: kept as plain as possible. Organising happens on the Manage page. */
 @Composable
@@ -71,6 +72,10 @@ fun LibraryScreen(
     val scope = rememberCoroutineScope()
     val all by repo.scripts().collectAsState(null)
     val scripts = all?.let { homeOrder(it) }
+
+    val index by CatalogState.index.collectAsState()
+    val installed by produceState(emptyMap<String, Int>(), all, index) { value = repo.catalog.installed() }
+    val updates = remember(installed, index) { CatalogState.updates(installed) }
 
     val cont = scripts.orEmpty().firstOrNull { it.opened_at != null } ?: scripts.orEmpty().firstOrNull()
     // The story on the Continue card isn't listed again below it.
@@ -86,11 +91,13 @@ fun LibraryScreen(
         ) {
             item {
                 ScreenHeader("Fasaha") {
+                    RoundIconButton(Icons.Rounded.Download, "Get stories", filled = false) { nav.go(Screen.GetStories) }
+                    Spacer(Modifier.width(8.dp))
                     RoundIconButton(Icons.Rounded.Tune, "Manage stories", filled = false) { nav.go(Screen.Manage) }
                 }
             }
-            nav.update?.let { u ->
-                item { UpdateCard(u.versionName, u.notes) { scope.launch { Updater.install(u) } } }
+            if (updates.isNotEmpty()) {
+                item { NewVersionsCard(updates.size) { nav.go(Screen.GetStories) } }
             }
             if (cont != null) {
                 item { ContinueCard(cont) { nav.go(Screen.Reader(cont.id)) } }
@@ -257,19 +264,20 @@ private fun ContinueCard(
     }
 }
 
+/** Stories on the shelf have newer versions in the catalog. */
 @Composable
-private fun UpdateCard(
-    version: String,
-    notes: String,
-    onUpdate: () -> Unit,
+private fun NewVersionsCard(
+    count: Int,
+    onClick: () -> Unit,
 ) {
     val c = LocalColors.current
-    FCard(Modifier.fillMaxWidth(), fill = c.card3, outline = null) {
+    FCard(Modifier.fillMaxWidth(), fill = c.card3, outline = null, onClick = onClick) {
         Column(Modifier.padding(18.dp)) {
-            Text("$version is ready", style = headingStyle(20).copy(color = c.background))
-            if (notes.isNotBlank()) Text(notes, style = uiStyle(14, color = c.background), maxLines = 4)
-            Spacer(Modifier.height(10.dp))
-            AccentButton("Update", onClick = onUpdate)
+            Text(
+                if (count == 1) "A story has a new version" else "$count stories have new versions",
+                style = headingStyle(20).copy(color = c.background),
+            )
+            Text("Your highlights stay. Tap to see them.", style = uiStyle(14, color = c.background))
         }
     }
 }

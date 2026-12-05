@@ -1,0 +1,25 @@
+topic: True crime
+version: 1
+
+The Family Tree That Caught a Killer
+The Golden State Killer and a new kind of detective work
+
+[NARRATOR: focused and quietly determined. Keyboards clicking late at night.]
+
+CHAPTER 1: A DECADE OF TERROR
+
+Between 1974 and 1986, a series of violent crimes spread fear across California. The offender committed dozens of burglaries and attacks and at least thirteen murders, and he was never identified. Different police forces gave him different names, and for years nobody was sure the crimes were connected.
+
+Eventually, DNA testing proved that a single man was responsible. The writer Michelle McNamara, who investigated the case for years, called him the Golden State Killer, and her book brought it back to public attention.
+
+CHAPTER 2: A NEW IDEA
+
+The police had the killer's DNA, but it matched nobody in criminal databases. Then investigators, including the detective Paul Holes and the genealogist Barbara Rae-Venter, tried something new.
+
+They uploaded the DNA profile to a public genealogy website, where people share their DNA to find relatives. It matched distant cousins of the killer. By building family trees going back generations, the team narrowed the search to a handful of men of the right age who had lived in the right places.
+
+CHAPTER 3: CAUGHT AT LAST
+
+One name stood out: Joseph James DeAngelo, a seventy-two-year-old former police officer. Detectives secretly collected his DNA from the door handle of his car and from a discarded tissue. It matched.
+
+He was arrested in April 2018, more than forty years after the first crimes. In 2020 he pleaded guilty and was sentenced to life in prison without parole. The method used to catch him, genetic genealogy, has since helped to solve hundreds of cold cases, though it has also raised important questions about privacy.

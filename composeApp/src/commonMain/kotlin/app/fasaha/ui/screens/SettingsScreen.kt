@@ -169,14 +169,14 @@ fun SettingsScreen(
                         updateStatus = "Checking…"
                         scope.launch {
                             val u = Updater.check()
-                            nav.update = u
-                            updateStatus = if (u == null) "You have the latest version." else "${u.versionName} is ready."
-                        }
-                    }
-                    nav.update?.let { u ->
-                        Spacer(Modifier.height(8.dp))
-                        AccentButton("Install ${u.versionName}") {
-                            scope.launch { Updater.install(u).onFailure { updateStatus = it.message } }
+                            updateStatus =
+                                if (u == null) {
+                                    "You have the latest version."
+                                } else {
+                                    app.fasaha.ui.update.UpdateCenter
+                                        .show(u, manual = true)
+                                    null
+                                }
                         }
                     }
                 } else {

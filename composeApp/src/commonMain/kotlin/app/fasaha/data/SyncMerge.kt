@@ -59,8 +59,10 @@ object SyncMerge {
                 true,
                 links = mapOf("topic_id" to "topic"),
                 // Not the creation time: the same script added on two phones (like the starter one) is one script.
-                key = { "${it.s("title")}|${it.s("raw_text").length}" },
-                both = { l, r ->
+                key = ::scriptKey,
+                both = { local, r ->
+                    // A phone on an older app has not marked its built-in stories yet.
+                    val l = local.keepFilled(r, "catalog_id", "catalog_version")
                     // The reading place: whichever phone opened it last.
                     if ((r.l("opened_at") ?: 0) > (l.l("opened_at") ?: 0)) {
                         l.with("opened_at" to r["opened_at"], "last_chapter" to r["last_chapter"], "last_paragraph" to r["last_paragraph"])
@@ -138,12 +140,82 @@ object SyncMerge {
 
     private val json = Json { prettyPrint = false }
 
+    /**
+     * A catalog story is one story whatever its version (or whether the other phone has marked it
+     * yet: built-in stories are known by title); any other script by its title and length.
+     */
+    private fun scriptKey(row: JsonObject): String {
+        val id = row.s("catalog_id").ifEmpty { Catalog.LEGACY[row.s("title")].orEmpty() }
+        return if (id.isNotEmpty()) "catalog:$id" else "${row.s("title")}|${row.s("raw_text").length}"
+    }
+
+    private fun JsonObject.version() = l("catalog_version") ?: 1L
+
+    /** Tables whose rows hang off a chapter: they go with it. */
+    private val chapterChildren = listOf("highlight", "hard_word", "summary", "sentence_note", "bookmark", "quick_check")
+
+    /**
+     * When the phones have different versions of a catalog story, the older copy goes before the
+     * merge, so the newer text and its chapters come through whole instead of mixing with the old.
+     */
+    private fun dropOlderStories(
+        lo: JsonObject,
+        re: JsonObject,
+    ): Pair<JsonObject, JsonObject> {
+        fun scripts(o: JsonObject) =
+            (o["script"] as? JsonArray)
+                ?.map { it.jsonObject }
+                .orEmpty()
+                .filter { scriptKey(it).startsWith("catalog:") }
+                .associateBy(::scriptKey)
+        val a = scripts(lo)
+        val b = scripts(re)
+        val dropLocal = mutableSetOf<Long>()
+        val dropRemote = mutableSetOf<Long>()
+        for ((k, l) in a) {
+            val r = b[k] ?: continue
+            when {
+                l.version() < r.version() -> l.l("id")?.let { dropLocal += it }
+                r.version() < l.version() -> r.l("id")?.let { dropRemote += it }
+            }
+        }
+        return without(lo, dropLocal) to without(re, dropRemote)
+    }
+
+    /** [o] without the scripts [ids], their chapters and everything on those chapters. */
+    private fun without(
+        o: JsonObject,
+        ids: Set<Long>,
+    ): JsonObject {
+        if (ids.isEmpty()) return o
+
+        fun rows(t: String) = (o[t] as? JsonArray)?.map { it.jsonObject }.orEmpty()
+        val chapters = rows("chapter").filter { it.l("script_id") in ids }.mapNotNull { it.l("id") }.toSet()
+        val out = o.toMutableMap()
+        out["script"] = JsonArray(rows("script").filter { it.l("id") !in ids })
+        out["chapter"] = JsonArray(rows("chapter").filter { it.l("script_id") !in ids })
+        chapterChildren.forEach { t -> out[t] = JsonArray(rows(t).filter { it.l("chapter_id") !in chapters }) }
+        out["saved_word"] =
+            JsonArray(
+                rows("saved_word").map { w ->
+                    var r = w
+                    if (w.l("script_id") in ids) r = r.with("script_id" to JsonNull)
+                    if (w.l("chapter_id") in chapters) r = r.with("chapter_id" to JsonNull)
+                    r
+                },
+            )
+        return JsonObject(out)
+    }
+
     fun merge(
         local: String,
         remote: String,
     ): String {
-        val lo = json.parseToJsonElement(local).jsonObject
-        val re = json.parseToJsonElement(remote).jsonObject
+        val (lo, re) =
+            dropOlderStories(
+                json.parseToJsonElement(local).jsonObject,
+                json.parseToJsonElement(remote).jsonObject,
+            )
         val out = lo.toMutableMap()
         // Remote id to local id, per table.
         val ids = mutableMapOf<String, MutableMap<Long, Long>>()

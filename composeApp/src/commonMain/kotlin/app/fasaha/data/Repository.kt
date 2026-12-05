@@ -42,6 +42,9 @@ class Repository(
     /** Phase 5: reading stats, highlight cards, quick checks, practice and learned words. */
     val learn = Learn(q)
 
+    /** Downloadable stories (`catalog/` on GitHub). */
+    val catalog = Catalog(db, words)
+
     /** Listen (phase 5): one player for the whole app, shared with the Android media service. */
     private val listenerLazy =
         lazy {
@@ -153,42 +156,20 @@ class Repository(
 
     suspend fun deleteHighlight(id: Long) = withContext(io) { q.deleteHighlight(id) }
 
-    /** First start: the default topics and the AI history script. */
+    /**
+     * On every start. The first start adds the default topics and the AI history story; stories
+     * from the built-in days are marked as catalog stories, so their new versions show as updates.
+     */
     suspend fun seedIfNeeded() =
         withContext(io) {
-            val seeded = Prefs.get(Prefs.SEEDED)?.toIntOrNull() ?: 0
-            if (seeded >= 5) return@withContext
-            if (seeded == 0) {
+            if (Prefs.get(Prefs.SEEDED) == null) {
                 val topicIds = listOf(SeedScript.TOPIC, "Science", "Psychology").map { addTopic(it) }
                 val split = Splitter.split(SeedScript.TEXT)
-                addScript(topicIds.first(), SeedScript.TITLE, "paste", SeedScript.TEXT, split.chapters)
+                val id = addScript(topicIds.first(), SeedScript.TITLE, "catalog", SeedScript.TEXT, split.chapters)
+                q.setCatalog(SeedScript.CATALOG_ID, 1, id)
+                Prefs.set(Prefs.SEEDED, "6")
             }
-            // Added in an update: the extra scripts, unless a script with the same title is already
-            // there (for example from another device through sync).
-            val titles =
-                q
-                    .allScripts()
-                    .executeAsList()
-                    .map { it.title }
-                    .toSet()
-            // Each update adds only its own batch, so a story you deleted never comes back.
-            val batch =
-                (if (seeded < 2) MoreScripts.all else emptyList()) +
-                    (if (seeded < 3) Stories1.all + Stories2.all else emptyList()) +
-                    (if (seeded < 4) Stories3.all else emptyList()) +
-                    Stories4.all
-            for (s in batch) {
-                if (s.title in titles) continue
-                val topicId =
-                    q
-                        .allTopics()
-                        .executeAsList()
-                        .firstOrNull { it.name.equals(s.topic, ignoreCase = true) }
-                        ?.id
-                        ?: addTopic(s.topic)
-                addScript(topicId, s.title, "paste", s.text, Splitter.split(s.text).chapters)
-            }
-            Prefs.set(Prefs.SEEDED, "5")
+            catalog.adoptLegacy()
         }
 }
 

@@ -1,0 +1,25 @@
+topic: Ancient mysteries
+version: 1
+
+The Computer From a Shipwreck
+The Antikythera mechanism, a machine two thousand years ahead of its time
+
+[NARRATOR: hushed and intrigued. Waves above, then the silence of the deep.]
+
+CHAPTER 1: TREASURE ON THE SEABED
+
+In 1900, a group of sponge divers sheltering from a storm near the Greek island of Antikythera discovered an ancient shipwreck. Over the following months they recovered bronze statues, glassware and pottery from a Roman-era ship that had sunk around 70 BC.
+
+Among the finds were a few shapeless lumps of corroded bronze and wood. At first, nobody paid them much attention.
+
+CHAPTER 2: A GEAR WHEEL
+
+In 1902, the archaeologist Valerios Stais noticed something extraordinary in one of the lumps: a gear wheel. Ancient machines with precise gears were thought not to exist, and many experts doubted the object could really be so old.
+
+In the twentieth century, the physicist Derek de Solla Price studied the fragments with X-rays and argued that they formed a calculating device. Since 2005, detailed scans have revealed at least thirty bronze gears and thousands of tiny inscriptions inside.
+
+CHAPTER 3: THE UNIVERSE IN A BOX
+
+The mechanism was a kind of analogue computer. Turning a handle moved dials that showed the positions of the sun and moon, the phases of the moon, and the dates of future eclipses. It even tracked the four-year cycle of the ancient Olympic Games.
+
+Nothing as complex is known again for more than a thousand years, until the astronomical clocks of medieval Europe. Who built it, and how many others existed, remains one of archaeology's great mysteries.

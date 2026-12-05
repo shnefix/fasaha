@@ -1,0 +1,31 @@
+topic: History
+version: 1
+
+The Map That Stopped a Plague
+A London doctor, a deadly outbreak and the birth of modern epidemiology
+
+[NARRATOR: measured and serious. Distant street noise of old London.]
+
+CHAPTER 1: A CITY IN FEAR
+
+In the late summer of 1854, cholera swept through the London district of Soho with terrifying speed. Within ten days, more than five hundred people had died. Families fled their homes, and the streets fell eerily silent.
+
+At the time, most experts believed that diseases like cholera were spread by a miasma, a poisonous vapour rising from rotting matter. It was a plausible theory. London was filthy, and the stench in summer was overwhelming. If bad air caused illness, then the cure was to clear the air.
+
+One physician, John Snow, was unconvinced. He had studied earlier outbreaks and suspected that cholera was carried not by air but by contaminated water.
+
+CHAPTER 2: THE DOTS ON THE MAP
+
+Snow set out to gather evidence, going from door to door and recording where each victim had lived. When he marked the deaths on a map of the neighbourhood, a striking pattern emerged. The cases clustered tightly around a single public water pump on Broad Street.
+
+The exceptions were just as revealing. Workers at a nearby brewery, who drank beer rather than water, were largely spared. A woman who lived far away yet died of cholera turned out to have had water from Broad Street delivered to her house, because she liked its taste.
+
+Snow presented his findings to the local authorities. Sceptical but alarmed, they agreed to remove the handle from the pump, making it impossible to use.
+
+CHAPTER 3: A NEW WAY OF SEEING
+
+The outbreak, which was already waning, came to an end. It was later discovered that the well had been contaminated by a cesspit only a few feet away, where a baby's soiled nappies had been washed.
+
+Snow's ideas were not widely accepted in his lifetime, and he died only four years later. Yet his careful method of tracking where and among whom a disease occurs became the foundation of epidemiology, the science that guides public health to this day.
+
+His story carries a lesson that reaches well beyond medicine. Sometimes the most powerful discoveries come not from a new instrument, but from patiently collecting the facts and having the courage to follow them wherever they lead.

@@ -1,0 +1,27 @@
+topic: History of tech
+version: 1
+
+The Phone That Fit in a Pocket
+From a brick-sized handset to a computer in every hand
+
+[NARRATOR: upbeat and conversational. The ring of an old telephone.]
+
+CHAPTER 1: THE FIRST CALL
+
+On the third of April 1973, on a street in New York, an engineer from Motorola named Martin Cooper made the first public call from a handheld mobile phone. Rather mischievously, he called a rival engineer at Bell Labs, which was racing to build its own device.
+
+The phone weighed more than a kilogram and was roughly the size of a brick. Its battery lasted for about thirty minutes of conversation and took around ten hours to recharge.
+
+CHAPTER 2: FROM LUXURY TO NECESSITY
+
+It took another decade for the first commercial handheld phone to reach the market, in 1983. It was extraordinarily expensive, and for years mobile phones remained a symbol of wealth and status.
+
+Gradually, however, they became smaller, cheaper and far more capable. The arrival of digital networks in the 1990s brought clearer calls and a new, unexpected favourite: the text message. The first one was sent in December 1992. It simply said "Merry Christmas".
+
+CHAPTER 3: A COMPUTER IN EVERY HAND
+
+In 2007, Apple introduced the iPhone, with a large touchscreen and a full web browser. It was not the first smartphone, but it changed what people expected a phone to be. Android phones followed, and app stores opened the door to millions of programs.
+
+Today, billions of people carry a smartphone, far more powerful than the computers that guided the first astronauts to the Moon. It has become our camera, map, bank and library, and for many people around the world, it is their only connection to the internet.
+
+The journey from Cooper's brick to the slim device in your pocket took only a few decades, yet it has reshaped the way humanity lives, works and communicates.

@@ -1,0 +1,27 @@
+topic: History of tech
+version: 1
+
+The Machine That Broke the Code
+The secret war of the codebreakers at Bletchley Park
+
+[NARRATOR: tense and hushed. The clatter of machinery behind closed doors.]
+
+CHAPTER 1: AN UNBREAKABLE CIPHER
+
+During the Second World War, the German armed forces relied on a cipher machine called Enigma. It looked rather like a typewriter, but inside, a set of rotating wheels scrambled every letter in a different way, each time a key was pressed. The settings changed every day, and the number of possible combinations was astronomical.
+
+German commanders were confident that the code could never be broken.
+
+CHAPTER 2: A HEAD START FROM POLAND
+
+In fact, the first breakthrough came before the war even began. In the early 1930s, a brilliant Polish mathematician, Marian Rejewski, working with his colleagues Jerzy Różycki and Henryk Zygalski, had worked out how the machine was wired. In 1939, weeks before the invasion of Poland, they shared their findings with British and French intelligence.
+
+At Bletchley Park, a country house north of London, the British built on this work. Alan Turing and Gordon Welchman designed an electromechanical device called the Bombe, which could rapidly test possible settings and eliminate the wrong ones.
+
+CHAPTER 3: SECRETS KEPT FOR DECADES
+
+By the height of the war, thousands of people, the majority of them women, worked at Bletchley Park, decoding messages around the clock. Later, to attack an even more complex German cipher, the engineer Tommy Flowers built Colossus, one of the world's first programmable electronic computers.
+
+Historians generally agree that the codebreakers' work shortened the war, perhaps by a considerable time, and saved many lives. Yet everyone involved was sworn to secrecy, and their story remained hidden until the 1970s.
+
+The legacy of Bletchley Park reaches far beyond the war. It helped give birth to the computer age, and it showed what can be achieved when talented people from very different backgrounds work together on a single, urgent problem.

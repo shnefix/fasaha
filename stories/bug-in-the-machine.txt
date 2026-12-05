@@ -1,0 +1,27 @@
+topic: History of tech
+version: 1
+
+The Bug in the Machine
+Grace Hopper and the art of talking to computers
+
+[NARRATOR: lively and witty. The whirr of an old computer.]
+
+CHAPTER 1: A MOTH IN THE RELAY
+
+In September 1947, engineers working on the Harvard Mark II computer found the cause of a malfunction: a moth trapped in one of the machine's relays. They taped it into the logbook with a wry note describing it as the "first actual case of bug being found".
+
+The word "bug" had in fact been used for technical faults since at least the days of Thomas Edison. But the story became a favourite of Grace Hopper, a mathematician and naval officer who worked on the team, and she told it often.
+
+CHAPTER 2: TEACHING COMPUTERS ENGLISH
+
+In the early days, programming meant writing long strings of numbers or cryptic codes that only specialists could understand. Hopper believed that this was unnecessary. Computers, she argued, should be made to understand something closer to human language.
+
+Many colleagues insisted it was impossible. Undeterred, she developed one of the first compilers, a program that translates human-readable instructions into the machine's own code. Her work strongly influenced COBOL, a programming language designed for business, which used words such as "add" and "move". Remarkably, programs written in COBOL are still running in banks and governments today.
+
+CHAPTER 3: A LEGENDARY CAREER
+
+Hopper served in the United States Navy for decades and retired as a rear admiral, one of the oldest serving officers of her time. She was a gifted teacher, famous for handing out pieces of wire about thirty centimetres long to show audiences how far light travels in a nanosecond.
+
+She also loved to challenge conventional thinking. One of her favourite sayings was that it is easier to ask forgiveness than permission.
+
+Every time someone writes code in a readable language, they are, in a small way, following the path that Grace Hopper cleared.

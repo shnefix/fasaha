@@ -1,0 +1,27 @@
+topic: History of tech
+version: 1
+
+The Tiny Switch That Changed Everything
+From the transistor to the microchip
+
+[NARRATOR: energetic and clear. A soft electronic pulse.]
+
+CHAPTER 1: THE TROUBLE WITH VACUUM TUBES
+
+The earliest electronic computers were enormous. ENIAC, completed in 1945, filled a large room and used around eighteen thousand vacuum tubes, glass bulbs that acted as electronic switches. The tubes were fragile, consumed vast amounts of power, and burned out with frustrating regularity.
+
+If computers were ever to become smaller and more reliable, they needed a better switch.
+
+CHAPTER 2: A BREAKTHROUGH AT BELL LABS
+
+In December 1947, at Bell Laboratories in New Jersey, John Bardeen and Walter Brattain, working in a group led by William Shockley, demonstrated the first working transistor. It was a small, rather awkward-looking device, made from a crystal of germanium, but it could amplify and switch electrical signals without a glowing tube.
+
+The three men shared the Nobel Prize in Physics in 1956. Transistors soon appeared in hearing aids and portable radios, and gradually replaced vacuum tubes in computers.
+
+CHAPTER 3: A WHOLE CIRCUIT ON A CHIP
+
+The next leap came in 1958 and 1959, when Jack Kilby at Texas Instruments and Robert Noyce at Fairchild Semiconductor independently found ways to build many transistors, and the connections between them, on a single piece of material. This was the integrated circuit, or microchip.
+
+In 1965, Gordon Moore observed that the number of components on a chip was doubling at a steady pace, a trend later known as Moore's law. For decades, it held remarkably well. Today, a single chip in a smartphone can contain many billions of transistors, each far smaller than a virus.
+
+Almost every device we use, from cars to coffee machines, depends on these tiny switches, quietly turning on and off billions of times every second.
