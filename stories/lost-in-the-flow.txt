@@ -1,27 +1,65 @@
 topic: Psychology
-version: 1
+version: 2
 
 Lost in the Flow
 The science of being completely absorbed
 
 [NARRATOR: relaxed and inspiring. A smooth, flowing melody.]
 
-CHAPTER 1: WHEN TIME DISAPPEARS
+CHAPTER 1: A CHILDHOOD IN THE RUINS
 
-Most of us have experienced it. We become so absorbed in an activity, whether painting, playing music, climbing or writing code, that hours pass like minutes. Our worries fade, and we feel completely in control.
+Mihaly Csikszentmihalyi, whose surname is pronounced roughly "cheek-sent-me-high", was born in 1934 in the city of Fiume, on the Adriatic coast, into a Hungarian family. He was a child during the Second World War, and he watched the adult world around him collapse. Families lost their homes, their savings, their jobs and their relatives. Many grown-ups who had seemed confident and successful before the war were left broken and lost.
 
-The psychologist Mihaly Csikszentmihalyi spent decades studying this state. He called it flow, because many of the people he interviewed described it as being carried along by a current.
+The young Mihaly began to wonder what makes a life worth living. Money and status had vanished overnight. What, he asked himself, was left?
 
-CHAPTER 2: THE RIGHT KIND OF CHALLENGE
+One of the few things that offered him comfort was chess. When he played, he found that he forgot about hunger, fear and the chaos around him. For hours at a time, nothing existed but the board and the next move. Years later, that simple experience would become the subject of his life's work.
 
-Flow does not happen at random. Csikszentmihalyi found that it tends to occur when the challenge of a task closely matches our level of skill. If a task is too easy, we become bored. If it is too difficult, we become anxious. In the narrow channel between the two, flow becomes possible.
+CHAPTER 2: THE PAINTERS WHO DIDN'T CARE
 
-Clear goals and immediate feedback also help. A climber knows at once whether a hold is secure; a musician hears instantly whether a note is right.
+As a teenager in Switzerland, Csikszentmihalyi happened to attend a lecture by the famous psychiatrist Carl Jung, and it inspired him to study psychology. He moved to the United States and, in the 1960s, began studying artists at work.
 
-CHAPTER 3: A KEY TO A GOOD LIFE
+He noticed something puzzling. When painters were working on a canvas, they were totally absorbed. They forgot to eat. They lost track of time. They worked for hours, despite discomfort and exhaustion. Yet as soon as a painting was finished, many lost interest in it. They propped it against a wall and started on the next.
 
-Surprisingly, Csikszentmihalyi found that people often experienced flow more frequently at work than during their leisure time, when they were more likely to drift passively in front of a screen.
+If they were not working for the finished painting, or for fame or money, why did they work so hard? The answer, Csikszentmihalyi concluded, was the experience of painting itself. The activity was its own reward. He went on to interview rock climbers, chess players, dancers, surgeons and composers, and they described the same feeling in remarkably similar words. Many said it felt like being carried along by a current, like flowing water. So he called it flow.
 
-His research suggests that happiness is not simply a matter of relaxation. It often comes from stretching ourselves in pursuit of something difficult and worthwhile.
+CHAPTER 3: THE BEEPING PAGERS
 
-To invite more flow into your life, choose activities that demand your full attention, remove distractions, and gradually raise the challenge as your skills improve. The reward is not only better work, but a richer experience of being alive.
+To study flow scientifically, Csikszentmihalyi needed to know how people felt during ordinary life, not just in memory. So he invented a new research method. Volunteers carried electronic pagers, the small beeping devices used before mobile phones. At random moments throughout the day, the pagers beeped, and the volunteers wrote down what they were doing, how challenged they felt, how skilled they felt and how happy they were.
+
+Thousands of these reports revealed a clear pattern. Flow happened when two things were in balance: the challenge of an activity, and a person's skill at meeting it. If the challenge was too high for their skills, people felt anxious. If it was too low, they felt bored. But in the narrow channel between anxiety and boredom, where a task stretched them just enough, they experienced flow.
+
+[MUSIC SWELLS]
+
+People in flow described clear goals and immediate feedback, knowing what to do next and how well they were doing. They felt in control. Their worries faded. Their sense of self seemed to disappear, and time behaved strangely, hours passing like minutes, or a single moment stretching out in slow motion.
+
+CHAPTER 4: THE PARADOX OF WORK
+
+The pager studies produced a surprise. Most people imagine that they are happiest when they are relaxing at home, free from work. But Csikszentmihalyi's volunteers reported flow far more often at work than during their leisure time.
+
+Watching television, one of the most popular leisure activities, rarely produced flow at all. People felt passive and somewhat flat. Yet when asked what they would rather be doing, many workers still wished they were at home. Csikszentmihalyi called this the paradox of work: we often feel our best while working, but we do not realise it.
+
+He also found that flow did not depend on having a glamorous job. One of his favourite examples was a factory worker who performed the same repetitive task on an assembly line hundreds of times a day. Rather than suffering from boredom, the man treated every cycle like an athlete trying to beat a personal record, constantly finding faster, smoother ways to do it. Over years, he had become a master of his small craft, and he enjoyed it more than his evenings at home.
+
+CHAPTER 5: THE QUIET BRAIN
+
+What happens in the brain during flow? Scientists are still exploring the question, but one intriguing idea is that parts of the brain's frontal regions, which are involved in self-criticism and conscious control, become temporarily less active. With the inner critic quieted, the brain can focus fully on the task.
+
+This might explain one of the strangest features of flow: the loss of self-consciousness. Musicians describe their hands seeming to play by themselves. Athletes speak of being "in the zone", where every movement feels effortless. Writers talk of words pouring out faster than they can think.
+
+Game designers have studied flow carefully. The best video games increase their difficulty gradually as the player improves, always keeping the challenge just beyond the player's current skill. That is part of what makes them so absorbing, and sometimes so hard to put down.
+
+CHAPTER 6: FINDING MORE FLOW
+
+Csikszentmihalyi published his ideas in a book called Flow in 1990, and it became a worldwide bestseller, read by athletes, business leaders, teachers and artists. Its message was hopeful. Happiness, he argued, is not something that simply happens to us. It is something we can cultivate, by shaping our activities and our attention.
+
+How can we find more flow? Choose activities that have clear goals and give quick feedback. Look for challenges that stretch your skills a little, not too much. Reduce distractions, because flow needs uninterrupted attention, and a single notification can break it. And when a task becomes boring, find a way to make it more demanding; when it becomes overwhelming, break it into smaller steps.
+
+Flow is not always good, of course. People can lose themselves in gambling or in endless gaming. But at its best, it is a state in which we grow, becoming more skilled and more complex with every challenge we master.
+
+CONCLUSION
+
+Mihaly Csikszentmihalyi died in 2021, at the age of eighty-seven. He had spent his life answering the question he first asked as a child in a world torn apart by war: what makes a life worth living?
+
+His answer was surprisingly simple. The best moments of our lives are not usually the passive, relaxing ones. They are the moments when we are stretched to our limits in a voluntary effort to accomplish something difficult and worthwhile.
+
+Whether it is a game of chess, a piece of music, a difficult climb or a well-made piece of work, flow is there waiting, in the narrow channel between boredom and anxiety. All we have to do is step into the current.

@@ -1,39 +1,63 @@
 topic: Science
-version: 1
+version: 2
 
 The Ocean Above Us
 A short journey through the atmosphere that keeps us alive
 
 [NARRATOR: calm and wondering. Wind in the background.]
 
-CHAPTER 1: THE INVISIBLE SEA
+CHAPTER 1: THE WEIGHT OF NOTHING
 
-We live at the bottom of an ocean. It is not made of water but of air, and it is so familiar that we scarcely notice it. Yet it presses on every square centimetre of your body with a weight of roughly one kilogram, the burden of a column of air reaching all the way to the edge of space.
+In 1643, in the Italian city of Florence, a young mathematician named Evangelista Torricelli filled a long glass tube with mercury, the heavy, silvery liquid metal, and turned it upside down into a bowl. The mercury began to fall, but not all the way. It stopped at a height of about seventy-six centimetres and stayed there, leaving an empty space at the top of the tube.
 
-You do not feel crushed because the air inside you pushes back with equal force. Only when the balance shifts, as your ears pop on a descending aeroplane, do you catch a glimpse of the enormous pressure you carry through every ordinary day.
+What was holding it up? Torricelli realised that it was the air itself, pressing down on the mercury in the bowl. Air, which seems to weigh nothing at all, was heavy enough to support a column of metal. He had invented the barometer, and in a letter to a friend, he described his discovery with a beautiful image. We live, he wrote, submerged at the bottom of an ocean of air.
 
-In 1643, Evangelista Torricelli filled a glass tube with mercury, turned it upside down in a dish, and watched the column fall to about seventy-six centimetres and stop. The weight of the atmosphere, he realised, was holding it up. He had built the first barometer, and with it, proved that air has weight.
+It is a startling thought. Above your head right now stretches a column of air reaching to the edge of space. It presses on every square centimetre of your body with a weight of about one kilogram. We do not feel it only because the air inside us pushes back with equal force. Like fish in the sea, we have never known anything else.
 
-CHAPTER 2: A THIN AND FRAGILE SKIN
+CHAPTER 2: THE PROOF ON THE MOUNTAIN
 
-For all its importance, the atmosphere is astonishingly thin. If the Earth were the size of an apple, the breathable part of the air would be thinner than its skin. Half of all the air on the planet lies below about five and a half kilometres, lower than the summit of Everest.
+If Torricelli was right, then the pressure should be lower high up, where there is less air above. In 1648, the French philosopher Blaise Pascal asked his brother-in-law to test the idea. Florin Périer carried a barometer up the Puy de Dôme, a mountain in central France, while a second instrument stayed in the town below.
 
-This shallow layer is not uniform. In the lowest part, the troposphere, the air grows steadily colder as you climb, and nearly all our weather unfolds: clouds, storms, rain and snow. Above it lies the stratosphere, where a thin veil of ozone absorbs much of the sun's harmful ultraviolet light. Without that veil, life on land would be all but impossible.
+As he climbed, the mercury steadily fell. At the summit, it was several centimetres lower than at the bottom. The ocean of air was thinner at the top.
 
-Higher still, the air becomes so sparse that the boundary with space is a matter of definition rather than a clear edge. Meteors burn up there, and the shimmering curtains of the aurora are painted by particles from the sun.
+A few years later, a German mayor and inventor named Otto von Guericke gave a far more dramatic demonstration. He fitted together two large copper half-spheres and pumped out the air inside. Then he harnessed teams of horses to each side and drove them in opposite directions. Pulling with all their strength, they could not separate the spheres. Only the pressure of the outside air held them together. When he opened a valve and let the air back in, the spheres simply fell apart.
 
-CHAPTER 3: A GIFT FROM LIFE ITSELF
+CHAPTER 3: INTO THE THIN AIR
 
-The air we breathe was not always breathable. For the first half of Earth's history, there was almost no free oxygen at all. It was tiny organisms in the oceans, cyanobacteria, that changed everything. Through photosynthesis, they released oxygen as a waste product, and over hundreds of millions of years it accumulated in the sea and then in the sky.
+In the nineteenth century, scientists began to explore the ocean above by rising into it. On the fifth of September, 1862, two British balloonists, the scientist James Glaisher and the pilot Henry Coxwell, climbed higher than anyone had ever gone.
 
-Scientists call this the Great Oxidation Event, which began around two and a half billion years ago. For many early life forms, oxygen was a poison, and they retreated or perished. For others, it was an opportunity: a powerful new source of energy that would eventually fuel complex life, including us.
+As they rose beyond eight kilometres, the air grew bitterly cold and dangerously thin. Glaisher's arms became useless, his sight failed and he lost consciousness. Coxwell's hands were frozen, and he could not reach the cord that would release gas and bring the balloon down. In desperation, he grabbed it with his teeth and pulled. The balloon began to descend, and both men survived. They had reached a height of perhaps eleven kilometres, higher than the summit of Everest, without oxygen or protection.
 
-Every breath you take, then, is a legacy of microscopic creatures that lived and died long before the first animal crawled out of the sea.
+[MUSIC SWELLS]
 
-CHAPTER 4: A DELICATE BALANCE
+Their experience revealed a frightening truth. Almost all the air we need is packed into a thin layer close to the ground. Half of the entire atmosphere lies below about five and a half kilometres. The ocean above us is not deep at all. If the Earth were the size of an apple, the atmosphere would be thinner than its skin.
 
-Today, nitrogen makes up about seventy-eight per cent of the air and oxygen about twenty-one per cent. Carbon dioxide accounts for a tiny fraction, little more than four hundredths of one per cent, yet its influence is out of all proportion to its size. It traps heat, keeping the planet warm enough to sustain life.
+CHAPTER 4: THE LAYERS OF THE SKY
 
-That same property is why the steady rise in carbon dioxide since the Industrial Revolution matters so much. Small changes to this thin, invisible sea can have far-reaching consequences for the climate, the oceans and every living thing.
+As instruments improved, scientists discovered that the atmosphere is arranged in layers. At the bottom lies the troposphere, about twelve kilometres deep, where nearly all our weather happens: the clouds, the rain and the storms. Here, the air grows colder the higher you go.
 
-The next time you step outside and take a deep breath, it is worth pausing for a moment. Above you lies a vast and ancient ocean, shaped by life, sustained by balance, and far more fragile than it appears.
+In 1902, the French meteorologist Léon Teisserenc de Bort sent hundreds of unmanned balloons into the sky and found something unexpected. Above a certain height, the temperature stopped falling. He had discovered a new layer, calm and dry, which he named the stratosphere. Today, long-distance jets fly at its lower edge, above most of the turbulence of the weather.
+
+Within the stratosphere lies something precious: a thin layer of ozone, a form of oxygen that absorbs most of the Sun's harmful ultraviolet radiation. Without it, life on land would be scorched. Above, the air thins further, into layers where meteors burn up as shooting stars and where the shimmering lights of the aurora dance. There is no sharp edge, but by tradition, space begins at a height of a hundred kilometres.
+
+CHAPTER 5: THE HOLE IN THE SKY
+
+In the mid-1980s, three British scientists working in Antarctica, Joe Farman, Brian Gardiner and Jonathan Shanklin, noticed something alarming in their measurements. Each spring, the ozone over the South Pole was dropping dramatically. A hole was opening in the protective layer.
+
+The culprits were chemicals called CFCs, used in refrigerators and aerosol sprays. When they drifted into the stratosphere, sunlight broke them apart, releasing chlorine that destroyed ozone. The discovery, published in 1985, shocked the world, and the response was remarkably swift. In 1987, nations signed the Montreal Protocol, agreeing to phase out the chemicals. Today, the ozone layer is slowly healing, and scientists expect it to recover over Antarctica within a few decades. It is one of the greatest environmental success stories in history.
+
+CHAPTER 6: THE BLANKET GROWS THICKER
+
+The atmosphere does more than shield us. It also keeps us warm. Certain gases, such as carbon dioxide and water vapour, let sunlight pass in but trap some of the heat that rises back from the ground, like a blanket around the planet. Without this natural greenhouse effect, the Earth would be a frozen world.
+
+In 1856, an American scientist named Eunice Foote filled glass cylinders with different gases and placed them in the sun. The one filled with carbon dioxide grew the hottest. A few years later, the Irish physicist John Tyndall showed in detail how these gases absorb heat.
+
+In 1958, the American scientist Charles David Keeling began measuring carbon dioxide on the slopes of Mauna Loa, a volcano in Hawaii. His readings started at about three hundred and fifteen parts per million. They have risen every year since, passing four hundred and twenty in the 2020s, as we burn coal, oil and gas. The blanket is growing thicker, and the planet is warming.
+
+CONCLUSION
+
+From space, astronauts often describe the same overwhelming feeling. Looking back at the Earth, they see the atmosphere as a thin, glowing blue line on the horizon, impossibly delicate against the blackness beyond. Everything that has ever lived on land has depended on that fragile line.
+
+Torricelli was right. We live at the bottom of an ocean, an ocean of air that gives us breath, shelters us from the Sun, carries our weather and keeps us warm.
+
+We cannot see it, and we rarely think about it. But it is the shallowest, most precious ocean on our planet, and it is the only one we cannot live without.

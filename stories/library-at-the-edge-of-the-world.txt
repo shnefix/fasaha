@@ -1,27 +1,65 @@
 topic: History
-version: 1
+version: 2
 
 The Library at the Edge of the World
 The rise and slow fading of the great Library of Alexandria
 
 [NARRATOR: reverent and a little wistful. The rustle of papyrus.]
 
-CHAPTER 1: A CITY OF SCHOLARS
+CHAPTER 1: A CITY BUILT FOR GREATNESS
 
-In the third century before the common era, the Egyptian city of Alexandria, founded by Alexander the Great, became one of the most ambitious centres of learning the world had ever seen. Its rulers, the Ptolemies, set out to gather every book worth reading under one roof.
+In 331 BC, Alexander the Great stood on a strip of land between the Mediterranean Sea and a large lake on the coast of Egypt and decided to build a city. According to legend, his architects ran out of chalk while marking the outline of the streets, so they used barley flour instead. Birds swooped down and ate it. The soothsayers declared it a good omen: the city would one day feed the world.
 
-Their methods were sometimes ruthless. According to one ancient account, ships arriving in the harbour were searched for scrolls. Any that were found were copied, and the library kept the originals, returning only the copies to their owners.
+Alexander did not live to see his city grow. He died eight years later, and his vast empire was divided among his generals. Egypt fell to Ptolemy, a shrewd and ambitious soldier who founded a dynasty that would rule for three centuries, ending with the famous Cleopatra.
 
-CHAPTER 2: THE MINDS IT NURTURED
+Ptolemy and his successors wanted Alexandria to be more than a capital. They wanted it to be the intellectual centre of the world, a place where all human knowledge would be gathered under one roof. Their creation would become the most famous library in history.
 
-The library was part of a larger institution, the Mouseion, where scholars were paid to study, write and debate. The results were extraordinary. Eratosthenes estimated the circumference of the Earth with surprising accuracy using nothing more than shadows and geometry. Scholars produced careful editions of Homer and translated texts from other languages into Greek.
+CHAPTER 2: EVERY BOOK IN THE WORLD
 
-It was, in effect, one of the world's first research universities: a place where knowledge was not merely stored but actively expanded.
+The Library was part of a larger institution called the Mouseion, the shrine of the Muses, the goddesses of art and learning. It is the origin of our word museum. Scholars lived there at royal expense, with free meals, lecture halls and covered walkways for thinking and conversation.
 
-CHAPTER 3: A SLOW DECLINE
+The ambition was breathtaking: to collect a copy of every book ever written. And the Ptolemies were prepared to be ruthless. By royal decree, every ship that entered the harbour of Alexandria was searched for books. Any scrolls found were taken to the Library and copied. The owners received the copies. The Library kept the originals, labelled "from the ships".
 
-Popular imagination holds that the library was destroyed in a single, dramatic fire. The truth appears to be both less cinematic and more sobering. Julius Caesar's forces did start a fire in the city in 48 BCE that may have destroyed some books. But the library's real decline seems to have been gradual, the result of political turmoil, shrinking funds and the persecution of scholars over several centuries.
+The most famous story concerns the great tragedies of Athens. Ptolemy the Third persuaded the Athenians to lend him the official copies of the plays of Aeschylus, Sophocles and Euripides, leaving an enormous deposit of fifteen talents of silver as security. He then kept the originals, sent back copies, and cheerfully forfeited the deposit. Estimates of the Library's size vary wildly, from tens of thousands of scrolls to several hundred thousand.
 
-By the time the ancient world gave way to the medieval one, the great collection had faded away, and much of what it held was lost forever.
+CHAPTER 3: THE SCHOLARS
 
-Perhaps that is its most important lesson. Knowledge rarely vanishes in a single blaze. More often, it disappears quietly, through neglect, when a society stops valuing and protecting it.
+What made the Library extraordinary was not just its books, but the people who used them.
+
+Callimachus, a poet and scholar, created the Pinakes, a catalogue of the collection that filled a hundred and twenty scrolls. It organised authors by subject and listed their works, making it one of the first library catalogues in history. Other scholars compared different copies of Homer, line by line, trying to recover the original text from centuries of copying errors. In doing so, they invented much of the craft of textual criticism.
+
+Eratosthenes, who became chief librarian, performed one of the most elegant experiments of the ancient world. He knew that at noon on the summer solstice, the sun shone straight down a well in the southern city of Syene, while in Alexandria it cast a small shadow. By measuring the angle of that shadow and the distance between the cities, he calculated the circumference of the Earth. His answer was remarkably close to the truth.
+
+[MUSIC SWELLS]
+
+Euclid wrote his foundations of geometry in Alexandria. Physicians there dissected human bodies and discovered how nerves connect to the brain. For a few remarkable centuries, the city at the edge of Africa was the brightest light of learning in the Western world.
+
+CHAPTER 4: RIVALS AND EXILES
+
+Such brilliance attracted rivals. The kings of Pergamon, in what is now Turkey, built a library of their own and competed fiercely for books and scholars. According to an ancient story, Egypt responded by banning the export of papyrus, the reed-based paper on which scrolls were written. Pergamon, the story goes, perfected an alternative made from treated animal skin: parchment, a name that may come from Pergamon itself.
+
+The Library also depended on the goodwill of kings, and that goodwill could vanish. In 145 BC, the king Ptolemy the Eighth, locked in a violent power struggle, turned against the intellectuals of Alexandria. Many scholars were expelled. The chief librarian, Aristarchus, fled the city. It was a warning of how fragile even the greatest institution could be when it relied on the favour of the powerful.
+
+CHAPTER 5: FIRE IN THE HARBOUR
+
+In 48 BC, Julius Caesar found himself trapped in Alexandria, caught in a civil war between Cleopatra and her brother. Surrounded, he set fire to ships in the harbour. The flames spread to buildings near the docks. Ancient writers report that tens of thousands of scrolls were destroyed, though historians still argue about whether they were in the Library itself or in warehouses by the water.
+
+For centuries, popular history told the story as a single dramatic catastrophe: one terrible fire, and the knowledge of the ancient world went up in smoke. Other versions blamed later villains. A widely repeated tale claims that the Library was finally burned on the orders of a Muslim caliph in the seventh century, but that story first appears hundreds of years after the events, and most historians regard it as a legend.
+
+The truth, it seems, was slower, and in some ways sadder.
+
+CHAPTER 6: THE SLOW FADING
+
+Papyrus does not last forever. In the damp air of a seaside city, scrolls slowly rot, and they must be copied again and again to survive. That requires money, scholars and stable government, and over the centuries, Alexandria gradually lost all three.
+
+Roman emperors cared less for the Library than the Ptolemies had. Funding dried up. In the 270s AD, fighting during a rebellion devastated the palace quarter where the Library had stood. A smaller daughter library, housed in a temple called the Serapeum, survived until 391 AD, when it was destroyed during a period of religious conflict.
+
+In 415 AD, the mathematician and philosopher Hypatia, one of the last great scholars of Alexandria, was murdered by a mob. For many historians, her death marks the symbolic end of the city's age as a capital of learning. There was no single moment of destruction. There was simply a long, quiet decline, as care and attention slowly drained away.
+
+CONCLUSION
+
+We will never know exactly what was lost in Alexandria. Countless works of literature, science and history that the Library once held have vanished forever, known to us only by their titles or a few quoted lines.
+
+Yet the Library's greatest lesson may lie in how it faded. Knowledge is not destroyed only by fire and war. It can disappear through neglect, when societies stop paying for scholars, stop copying old books and stop believing that learning matters.
+
+In 2002, Egypt opened a magnificent new library in Alexandria, near the site of the old. Its message is simple. The great library was never really a building. It was a promise to remember, and that promise must be renewed by every generation.

@@ -21,9 +21,11 @@ apps. After that, Fasaha tells you when a new version is ready and updates itsel
 
 ## What it does
 
-- **A library of stories:** 47 built-in stories in 11 topics: History, Science, Psychology,
-  Nature, Ideas, History of tech, Language, Explorers, Everyday inventions, Ancient
-  mysteries and True crime. Add your own by pasting text, or write one with AI.
+- **A library of stories:** 47 stories to download from **Get stories**, in 11 topics:
+  History, Science, Psychology, Nature, Ideas, History of tech, Language, Explorers,
+  Everyday inventions, Ancient mysteries and True crime. Each one is told in six chapters
+  and a conclusion. When a story gets a new version, Fasaha offers it, and your highlights,
+  bookmarks and shelf stay where they were. Add your own by pasting text, or write one with AI.
 - **A calm reader:** chapters, adjustable fonts, focus mode, bookmarks, and your place saved
   where you stopped.
 - **Hard words, explained:** words at B2 level and above are underlined. Tap one for a simple
@@ -52,6 +54,7 @@ You need JDK 17 or newer and the Android SDK.
 
 ```bash
 ./gradlew :composeApp:assembleRelease   # the Android APK
+make catalog                            # rebuild catalog/ from stories/*.txt
 make dev                                # the desktop version, for quick testing
 make test                               # tests
 ```

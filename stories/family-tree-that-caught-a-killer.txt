@@ -1,5 +1,5 @@
 topic: True crime
-version: 1
+version: 2
 
 The Family Tree That Caught a Killer
 The Golden State Killer and a new kind of detective work
@@ -8,18 +8,58 @@ The Golden State Killer and a new kind of detective work
 
 CHAPTER 1: A DECADE OF TERROR
 
-Between 1974 and 1986, a series of violent crimes spread fear across California. The offender committed dozens of burglaries and attacks and at least thirteen murders, and he was never identified. Different police forces gave him different names, and for years nobody was sure the crimes were connected.
+In the mid-1970s, a wave of fear swept through the quiet suburbs east of Sacramento, the capital of California. A masked man was breaking into homes at night, attacking the people inside. He seemed to know the neighbourhoods intimately. He often struck in houses where a husband was present, and sometimes broke in days before an attack to prepare. Residents bought guns, locks and guard dogs. Many could not sleep.
 
-Eventually, DNA testing proved that a single man was responsible. The writer Michelle McNamara, who investigated the case for years, called him the Golden State Killer, and her book brought it back to public attention.
+The newspapers called him the East Area Rapist. Then, around 1979, the attacks in Sacramento stopped, and a new series of crimes began further south, in the cities along the coast. This time, the victims were murdered. Police there called the killer the Original Night Stalker.
 
-CHAPTER 2: A NEW IDEA
+For years, nobody realised that these were the same man. Different police departments kept their own files, and they rarely shared information. Then, in 1986, the attacks simply stopped.
 
-The police had the killer's DNA, but it matched nobody in criminal databases. Then investigators, including the detective Paul Holes and the genealogist Barbara Rae-Venter, tried something new.
+CHAPTER 2: THE CASE THAT WOULD NOT DIE
 
-They uploaded the DNA profile to a public genealogy website, where people share their DNA to find relatives. It matched distant cousins of the killer. By building family trees going back generations, the team narrowed the search to a handful of men of the right age who had lived in the right places.
+When DNA testing became possible in the 1990s and early 2000s, investigators tested old evidence from the crime scenes. In 2001, the results showed that the attacks in the north and the murders in the south had all been committed by the same person.
 
-CHAPTER 3: CAUGHT AT LAST
+In total, he was believed to have committed at least thirteen murders, around fifty rapes and more than a hundred burglaries across California between 1974 and 1986. But although investigators now had his DNA, it did not match anyone in the criminal databases. Whoever he was, he had never been arrested for a crime that put his DNA on file.
 
-One name stood out: Joseph James DeAngelo, a seventy-two-year-old former police officer. Detectives secretly collected his DNA from the door handle of his car and from a discarded tissue. It matched.
+The case was kept alive by dedicated investigators, among them a criminologist named Paul Holes, who spent much of his career pursuing the killer, and by the persistence of the victims and their families.
 
-He was arrested in April 2018, more than forty years after the first crimes. In 2020 he pleaded guilty and was sentenced to life in prison without parole. The method used to catch him, genetic genealogy, has since helped to solve hundreds of cold cases, though it has also raised important questions about privacy.
+CHAPTER 3: A WRITER'S OBSESSION
+
+The case also gained a new champion: a writer named Michelle McNamara. She ran a website about unsolved crimes, and she became fascinated by this one. She spent years researching it, studying old police files, tracking down witnesses and working late into the night at her computer.
+
+It was McNamara who gave the killer a new name, to bring all his crimes together and draw public attention: the Golden State Killer. She wrote about him in a magazine article in 2013, and she began writing a book.
+
+Tragically, Michelle McNamara died in her sleep in April 2016, at the age of forty-six, before her book was finished. Her husband and colleagues completed it, and it was published in 2018 under the title "I'll Be Gone in the Dark", a phrase taken from something the killer had once said to a victim. It became a bestseller, and brought the case to a huge new audience.
+
+CHAPTER 4: A NEW IDEA
+
+By then, a different kind of DNA database had appeared. Millions of people were sending samples of their saliva to companies that offered to trace their family history and find their relatives. Some people uploaded their results to a free public website called GEDmatch, so they could find distant cousins.
+
+Paul Holes and his colleagues had an idea. If the killer himself had never given his DNA, perhaps one of his relatives had. They worked with a genetic genealogist, Barbara Rae-Venter, an expert in building family trees from DNA. They created a profile from the killer's DNA and uploaded it to GEDmatch.
+
+[MUSIC SWELLS]
+
+There was no direct match. But there were matches to people who appeared to be distant cousins, people who shared a great-great-great-grandparent with the killer. It was like finding a few distant branches of a tree, and trying to work back to the trunk.
+
+CHAPTER 5: BUILDING THE TREE
+
+The team began the painstaking work of genealogy. Starting from the distant cousins, they went back in time to their ancestors, more than a century earlier, and then forward again, through every branch of the family, using birth records, marriage certificates, newspaper notices and old census records. Eventually, they built family trees containing thousands of people.
+
+Then they narrowed the search. The killer was a man, probably born in the late 1940s or early 1950s, who had lived in the areas where the crimes took place. One name stood out: Joseph James DeAngelo, a seventy-two-year-old retired mechanic living in Citrus Heights, a suburb of Sacramento.
+
+His background was chilling. In the 1970s, he had been a police officer, until he was fired in 1979 after being caught shoplifting. Detectives began watching his house. They collected a swab from the door handle of his car, and later a discarded tissue from his rubbish bin. The DNA matched.
+
+CHAPTER 6: CAUGHT AT LAST
+
+On the twenty-fourth of April, 2018, DeAngelo was arrested at his home. For more than thirty years, he had lived quietly among his neighbours, raising a family and working ordinary jobs. Those around him were shocked.
+
+In June 2020, in a hearing held in a university ballroom to allow for social distancing during the coronavirus pandemic, DeAngelo pleaded guilty to thirteen murders and admitted dozens of other crimes. In August, after survivors and families spoke in court about how his crimes had changed their lives, he was sentenced to life in prison without the possibility of release.
+
+Many of the survivors had waited more than forty years to see him face justice.
+
+CONCLUSION
+
+The capture of the Golden State Killer started a revolution in detective work. Since 2018, genetic genealogy has helped to identify suspects in hundreds of cold cases, and to give names to unidentified victims who had been buried as unknown for decades.
+
+It has also raised difficult questions. People who share their DNA to find relatives may not expect it to be used by the police. After the case, GEDmatch changed its rules so that users must choose whether to allow their data to be used in police searches.
+
+Michelle McNamara never saw the man she pursued for so long brought to justice. But her book ends with a promise to him: that one day, he would hear footsteps coming up his path. In the end, those footsteps came, guided by the branches of his own family tree.

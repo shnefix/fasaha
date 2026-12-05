@@ -1,27 +1,65 @@
 topic: History of tech
-version: 1
+version: 2
 
 The Machine That Broke the Code
 The secret war of the codebreakers at Bletchley Park
 
 [NARRATOR: tense and hushed. The clatter of machinery behind closed doors.]
 
-CHAPTER 1: AN UNBREAKABLE CIPHER
+CHAPTER 1: THE UNBREAKABLE MACHINE
 
-During the Second World War, the German armed forces relied on a cipher machine called Enigma. It looked rather like a typewriter, but inside, a set of rotating wheels scrambled every letter in a different way, each time a key was pressed. The settings changed every day, and the number of possible combinations was astronomical.
+In the 1930s, the German military adopted a cipher machine that its commanders believed no enemy could ever crack. It was called Enigma. It looked like a typewriter in a wooden box. When an operator pressed a key, an electrical current passed through a series of rotating wheels, called rotors, and a different letter lit up on a panel. Press the same key again, and the rotors turned, producing a completely different letter.
 
-German commanders were confident that the code could never be broken.
+Each day, operators set up their machines according to secret instructions, choosing which rotors to use, how to position them, and how to connect a panel of cables at the front. The number of possible settings was almost beyond imagination: about a hundred and fifty-nine million million million. Even if an enemy captured a machine, without the day's settings it would be useless.
 
-CHAPTER 2: A HEAD START FROM POLAND
+German messages, carrying orders to armies, submarines and air squadrons, flew through the airwaves in streams of meaningless letters. Anyone could listen. No one, the Germans believed, could understand.
 
-In fact, the first breakthrough came before the war even began. In the early 1930s, a brilliant Polish mathematician, Marian Rejewski, working with his colleagues Jerzy Różycki and Henryk Zygalski, had worked out how the machine was wired. In 1939, weeks before the invasion of Poland, they shared their findings with British and French intelligence.
+CHAPTER 2: THE POLISH MATHEMATICIANS
 
-At Bletchley Park, a country house north of London, the British built on this work. Alan Turing and Gordon Welchman designed an electromechanical device called the Bombe, which could rapidly test possible settings and eliminate the wrong ones.
+The first people to break Enigma were not British, but Polish. In the early 1930s, a team of young mathematicians at the Polish Cipher Bureau, led by Marian Rejewski and including Jerzy Różycki and Henryk Zygalski, attacked the problem with pure mathematics. Using brilliant reasoning and a few documents obtained by French intelligence, Rejewski worked out the internal wiring of the machine. The Poles built replicas and invented devices to help find the daily settings.
 
-CHAPTER 3: SECRETS KEPT FOR DECADES
+For years, Poland secretly read German messages. But the Germans kept making Enigma more complicated, and by 1939, with war approaching, the Poles could no longer keep up alone.
 
-By the height of the war, thousands of people, the majority of them women, worked at Bletchley Park, decoding messages around the clock. Later, to attack an even more complex German cipher, the engineer Tommy Flowers built Colossus, one of the world's first programmable electronic computers.
+In July 1939, just weeks before Germany invaded Poland, the Polish codebreakers invited their British and French counterparts to a secret meeting in a forest outside Warsaw. To the astonishment of their guests, they revealed everything they had achieved, and gave each country a replica of Enigma. It was one of the most generous gifts in the history of intelligence.
 
-Historians generally agree that the codebreakers' work shortened the war, perhaps by a considerable time, and saved many lives. Yet everyone involved was sworn to secrecy, and their story remained hidden until the 1970s.
+CHAPTER 3: THE HOUSE IN THE COUNTRY
 
-The legacy of Bletchley Park reaches far beyond the war. It helped give birth to the computer age, and it showed what can be achieved when talented people from very different backgrounds work together on a single, urgent problem.
+The British codebreaking operation moved to Bletchley Park, a large Victorian country house about eighty kilometres north-west of London, chosen partly because it lay close to main railway lines. When the first team arrived, they pretended to be a group of friends on a shooting holiday.
+
+Bletchley recruited an unusual mix of people: mathematicians, linguists, chess champions and experts in ancient languages. Some were recruited after solving a fiendishly difficult crossword puzzle published in the Daily Telegraph newspaper in under twelve minutes. As the war went on, the staff grew to around ten thousand people, about three quarters of them women, working in shifts day and night in wooden huts on the lawns.
+
+Among the early recruits was a brilliant, eccentric young mathematician from Cambridge named Alan Turing. He chained his tea mug to a radiator to stop people stealing it, and he sometimes cycled to work wearing a gas mask to protect himself from hay fever.
+
+CHAPTER 4: THE BOMBE
+
+Turing realised that Enigma had a weakness. Because of the way it was built, no letter could ever be encrypted as itself. An A could become any letter except A. And German operators were human. They often used predictable phrases: weather reports, routine greetings or the words "nothing to report". The codebreakers called these guessed fragments of text "cribs".
+
+Building on the Polish work, Turing designed an electromechanical machine to exploit these weaknesses. It was called the Bombe. With an important improvement suggested by his colleague Gordon Welchman, it could rapidly test thousands of possible Enigma settings, rejecting those that contradicted the crib, until only a few possibilities remained. The first Bombe went into operation in 1940.
+
+[MUSIC SWELLS]
+
+Rows of Bombes, each about the size of a large wardrobe, soon clattered day and night, operated mostly by women of the Women's Royal Naval Service. Every morning, the race began again to find the new day's settings. When they succeeded, the decrypted messages were passed on under the code name Ultra, one of the most closely guarded secrets of the war.
+
+CHAPTER 5: THE BATTLE OF THE ATLANTIC
+
+The most desperate struggle was at sea. Britain depended on convoys of ships bringing food, fuel and weapons across the Atlantic, and German submarines, the U-boats, were sinking them in terrifying numbers. The German navy used a more complex version of Enigma, which proved especially hard to break.
+
+Captured materials made all the difference. In May 1941, the Royal Navy seized code books and settings from a damaged U-boat before it sank. In October 1942, two British sailors, Tony Fasson and Colin Grazier, swam to a sinking U-boat and climbed inside to rescue secret documents, passing them up to a young canteen assistant named Tommy Brown. The submarine sank suddenly, and Fasson and Grazier drowned. The documents they saved helped Bletchley break back into the naval codes.
+
+Knowing where the U-boats were waiting allowed convoys to be steered away from them, saving countless ships and lives.
+
+CHAPTER 6: COLOSSUS
+
+Enigma was not the only challenge. Hitler and his top generals used an even more complex machine, which the British called Tunny. In 1942, a young mathematician named Bill Tutte worked out the structure of the Tunny machine without ever having seen one, purely by studying intercepted messages.
+
+Breaking Tunny messages quickly required enormous computing power. A Post Office engineer named Tommy Flowers proposed a radical solution: a machine built from well over a thousand vacuum tubes, the glowing glass valves of early electronics. Many experts doubted it would work, but Flowers pressed on, partly with his own money. In early 1944, his machine, Colossus, began operating at Bletchley. It is now recognised as the world's first programmable electronic digital computer.
+
+An improved Colossus was ready just days before the D-Day landings in June 1944. It helped confirm that Hitler had been fooled by an Allied deception into expecting the main invasion elsewhere.
+
+CONCLUSION
+
+Some historians have estimated that the work at Bletchley Park shortened the war by as much as two years, saving millions of lives. Yet for decades, almost nobody knew. The codebreakers kept their secret, and most Colossus machines were destroyed after the war. Winston Churchill called them the geese that laid the golden eggs and never cackled.
+
+For Alan Turing, the story ended in tragedy. In 1952, he was prosecuted for homosexuality, then a crime in Britain, and forced to undergo chemical treatment. He died in 1954, at the age of forty-one. Decades later, the British government apologised, he received a royal pardon, and in 2021 his face appeared on the fifty-pound note.
+
+The war of the codebreakers was fought not with guns, but with patience, logic and machines. Its greatest weapon, in the end, was the human mind.

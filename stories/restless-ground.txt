@@ -1,27 +1,67 @@
 topic: Science
-version: 1
+version: 2
 
 The Restless Ground
 How a mocked idea became the foundation of modern geology
 
 [NARRATOR: deep and patient. The low rumble of the earth.]
 
-CHAPTER 1: A JIGSAW PUZZLE
+CHAPTER 1: THE PUZZLE ON THE MAP
 
-Look at a map of the world and you may notice something curious. The east coast of South America and the west coast of Africa fit together almost like pieces of a jigsaw puzzle. Many people had noticed this before, but in 1912 a German scientist named Alfred Wegener took the observation seriously.
+Look at a map of the world and something strange leaps out. The bulging east coast of South America seems to fit neatly into the curve of West Africa, like two pieces of a jigsaw puzzle that have drifted apart.
 
-He proposed that the continents had once been joined in a single giant landmass, which he called Pangaea, and had slowly drifted apart. He gathered evidence from many fields: matching rock formations, identical fossils of land animals on opposite sides of oceans, and traces of ancient glaciers in places that are now tropical.
+People noticed this almost as soon as decent maps existed. In 1596, the Flemish mapmaker Abraham Ortelius suggested that the Americas might have been torn away from Europe and Africa. But for more than three centuries, the idea remained a curiosity. The ground beneath our feet, everyone agreed, was solid and fixed. Continents did not move. Mountains rose and fell, perhaps, as the Earth slowly cooled and shrank like a drying apple. But continents wandering across the globe? That was fantasy.
 
-CHAPTER 2: REJECTED AND RIDICULED
+Then, in the early twentieth century, a young German scientist looked at the same map and refused to accept that the fit was a coincidence.
 
-Most geologists dismissed the idea. Their objection was reasonable: Wegener could not explain what force could possibly push entire continents across the surface of the Earth. Without a mechanism, his theory seemed little more than fantasy.
+CHAPTER 2: THE ADVENTURER
 
-Wegener died in 1930 on an expedition across the Greenland ice sheet, his idea still widely rejected. For decades afterwards, continental drift was regarded as a fringe theory.
+Alfred Wegener was not a geologist. He was a meteorologist, a scientist of the weather, and an adventurer of remarkable courage. In 1906, he and his brother Kurt stayed aloft in a hot-air balloon for fifty-two hours, setting a world record. He took part in daring expeditions across the ice sheet of Greenland, studying the polar atmosphere in some of the harshest conditions on Earth.
 
-CHAPTER 3: THE SEA FLOOR SPEAKS
+In 1910, Wegener noticed the fit of the continents on a world map. A year later, he came across a scientific paper describing identical fossils found on opposite sides of the Atlantic Ocean. Most scientists explained such fossils with land bridges, long strips of land that had supposedly once linked the continents before sinking beneath the sea.
 
-The evidence that vindicated him came from the bottom of the ocean. After the Second World War, scientists mapping the sea floor discovered long mountain ranges running through the middle of the oceans. They found that new crust was forming along these ridges and spreading outwards, carrying the continents with it.
+Wegener found that explanation unconvincing. On the sixth of January, 1912, he presented a radical alternative to a meeting of geologists in Frankfurt. The continents, he argued, had once been joined together in a single giant landmass. Over millions of years, they had slowly drifted apart.
 
-By the late 1960s, these findings had been brought together into the theory of plate tectonics. The Earth's surface, it turned out, is broken into enormous plates that move a few centimetres each year, about as fast as your fingernails grow.
+CHAPTER 3: THE EVIDENCE
 
-The theory explains earthquakes, volcanoes and the rise of great mountain ranges like the Himalayas. And it stands as a powerful example of how a bold idea, once mocked, can be proved right when the evidence finally arrives.
+In 1915, Wegener published his ideas in a book called The Origin of Continents and Oceans. He gathered evidence from many different sciences, like a detective building a case.
+
+There were the fossils. Remains of Mesosaurus, a small freshwater reptile, were found only in southern Africa and in South America. It could never have swum across an ocean. There were the rocks. Mountain ranges in the eastern United States matched those in Scotland and Scandinavia, as if they had once formed a single chain. There were the traces of ancient climates: scratches carved by glaciers in the hot lands of India and Africa, and seams of coal, formed from tropical forests, buried beneath the ice of Antarctica.
+
+To Wegener, the conclusion was obvious. The continents had once been joined in a supercontinent, which he later called Pangaea, meaning "all lands". It had broken apart, and its fragments had slowly wandered to their present positions.
+
+CHAPTER 4: THE RIDICULE
+
+The reaction from most geologists, especially in Britain and America, was harsh. Wegener was an outsider, a weatherman meddling in a science that was not his own. Some of his measurements were inaccurate, and he claimed the continents moved far faster than they actually do.
+
+Above all, he could not answer one crucial question: what force could possibly push entire continents across the solid rock of the ocean floor? His suggestions, based on the spin of the Earth and the pull of the Moon, were far too weak, and critics easily demolished them.
+
+At a famous meeting in New York in 1926, speaker after speaker attacked his theory. One geologist complained that if Wegener's idea was true, scientists would have to forget everything they had learned in the past seventy years and start all over again. For many, that was reason enough to reject it.
+
+[MUSIC SWELLS]
+
+Wegener never gave up. In 1930, he led another expedition to Greenland. In November, after his fiftieth birthday, he set out across the ice to return to the coast. He never arrived. His body was found the following spring, buried in the snow. He died without seeing his idea accepted.
+
+CHAPTER 5: THE MAP OF THE OCEAN FLOOR
+
+The answer to Wegener's riddle lay hidden at the bottom of the sea. After the Second World War, scientists began using sound waves to map the ocean floor in detail for the first time.
+
+At Columbia University, a geologist and gifted mapmaker named Marie Tharp worked through the readings, drawing the hidden landscape by hand. Running down the middle of the Atlantic, she found an enormous mountain range, and along its centre, a deep valley, like a crack in the Earth. She believed it was a rift where the ocean floor was splitting apart. Her colleague Bruce Heezen at first dismissed the idea as girl talk. Then the evidence became impossible to ignore.
+
+In the early 1960s, the American geologist Harry Hess proposed a bold explanation called seafloor spreading. Hot rock from deep inside the Earth rises at these mid-ocean ridges, cools and forms new ocean floor, which slowly moves away on both sides, like two conveyor belts running in opposite directions.
+
+CHAPTER 6: STRIPES OF PROOF
+
+The final proof came from magnetism. Every so often, over hundreds of thousands of years, the Earth's magnetic field flips, so that a compass needle would point south instead of north. As new rock cools at the ridges, tiny magnetic minerals inside it lock in the direction of the field at that moment.
+
+In 1963, scientists showed that the ocean floor was striped like a barcode, with bands of rock magnetised in alternating directions, perfectly mirrored on either side of the ridges. It was a recording of the seafloor being created and pushed apart over millions of years.
+
+By the end of the 1960s, a new theory, plate tectonics, had swept through geology. The Earth's outer shell is broken into giant plates that move a few centimetres each year, about as fast as your fingernails grow. Where they collide, they build mountains: the Himalayas are still rising as India pushes into Asia, and the summit of Mount Everest is made of limestone that once lay at the bottom of a sea. Where they grind past each other, they cause earthquakes.
+
+CONCLUSION
+
+Today, satellites can measure the movement of the continents directly. The Atlantic Ocean is widening by a couple of centimetres every year. In a few hundred million years, the continents will probably gather together again into a new supercontinent.
+
+Alfred Wegener's story is a reminder that science can be slow to accept new ideas, especially from outsiders. He was wrong about some details, and he could not explain the mechanism. But he was right about the big picture, and he was brave enough to say so when almost no one agreed.
+
+The ground beneath us feels solid and still. It is neither. It is restless, and it always has been, quietly moving beneath our feet.

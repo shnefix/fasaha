@@ -1,35 +1,67 @@
 topic: Psychology
-version: 1
+version: 2
 
 The Art of Paying Attention
 What the science of focus can teach us about a distracted age
 
 [NARRATOR: quiet and reflective. A slow piano.]
 
-CHAPTER 1: THE SPOTLIGHT
+CHAPTER 1: THE NOISY PARTY
 
-At this very moment, your senses are flooded with information: the pressure of the chair beneath you, the hum of distant traffic, the faint glow at the edge of your vision. Almost none of it reaches your awareness. Your brain is ruthlessly selective, and the faculty that does the selecting is attention.
+Imagine you are at a crowded party. Music is playing, glasses are clinking and dozens of conversations are going on at once. Yet somehow you can follow the words of the one person you are talking to, as if everyone else had faded into the background. Then, from across the room, someone says your name, and instantly your attention swings towards them.
 
-Psychologists often compare attention to a spotlight. Whatever falls within its beam is vivid and detailed; everything outside it fades into darkness. The comparison is imperfect, but it captures something essential. Attention is limited, and wherever we direct it, we are choosing, whether we realise it or not, what our experience will consist of.
+In 1953, a British scientist named Colin Cherry studied this everyday miracle, which became known as the cocktail party effect. He played two different messages to volunteers at the same time, one in each ear, and asked them to repeat only one. People managed surprisingly well. But afterwards, they could remember almost nothing about the other message. They often failed to notice when it switched to a different language or was played backwards.
 
-CHAPTER 2: THE GORILLA IN THE ROOM
+Our senses take in a vast flood of information every second, far more than the brain can possibly handle. Attention is the filter that decides what gets through. And as scientists would discover, that filter is both remarkably powerful and surprisingly blind.
 
-In 1999, Daniel Simons and Christopher Chabris asked volunteers to watch a short film of people passing a basketball and to count the passes made by the team in white. Midway through, a person in a gorilla costume strolled into the middle of the scene, thumped their chest and walked off.
+CHAPTER 2: THE INVISIBLE GORILLA
 
-Roughly half of the viewers never noticed.
+In 1999, two psychologists at Harvard University, Daniel Simons and Christopher Chabris, made a short film. In it, two teams of students, one dressed in white and one in black, pass basketballs to each other. Viewers were given a simple task: count how many passes the team in white makes.
 
-The phenomenon is called inattentional blindness, and it is both humbling and illuminating. We assume that we see whatever is in front of us, but in reality we see what we are looking for. When our attention is fully absorbed, even the most conspicuous event can pass unseen.
+Halfway through the film, a student wearing a full gorilla costume walks into the middle of the players, stops, faces the camera, thumps its chest and walks off. It is clearly visible for several seconds.
+
+Roughly half of the viewers did not see it at all. When told about the gorilla, many refused to believe it until they watched the film again. They had been looking directly at the screen, but their attention was busy counting passes, and the gorilla was simply filtered out.
+
+The effect is called inattentional blindness. It reveals a humbling truth: we do not see the world as it is. We see what we are paying attention to, and we are often completely unaware of how much we miss.
 
 CHAPTER 3: THE MYTH OF MULTITASKING
 
-Many of us take pride in juggling several tasks at once. The evidence suggests that we are fooling ourselves. For anything that demands real thought, the brain does not do two things simultaneously; it switches rapidly between them, and every switch carries a cost.
+Many people believe they are good at doing several things at once: answering emails during a meeting, texting while walking, listening to a lecture while scrolling through a phone. Research suggests that, for tasks that require thought, this is largely an illusion.
 
-These costs are small in isolation, a fraction of a second here, a lost thread there, but they accumulate. Studies have found that people who habitually divide their attention across many streams of media are often worse, not better, at filtering out irrelevant information. Practice, it seems, does not make perfect; it makes us more easily distracted.
+When we think we are multitasking, the brain is usually switching rapidly between tasks, and every switch has a cost. It takes time to refocus, and errors creep in. In 2009, researchers at Stanford University compared people who regularly used many forms of media at once with people who rarely did. Surprisingly, the heavy multitaskers were worse at ignoring irrelevant information and slower at switching between tasks. Practice, it seemed, had not made them better. It might even have made them more distractible.
 
-CHAPTER 4: RECLAIMING FOCUS
+[MUSIC SWELLS]
 
-The good news is that attention can be trained. Researchers studying meditation have found that even brief, regular practice can improve people's ability to sustain focus and to notice when their minds have wandered, which, by some estimates, happens nearly half of our waking hours.
+The psychologist Gloria Mark has spent years measuring how long people focus on a single screen before switching to something else. In the early 2000s, the average was around two and a half minutes. In more recent studies, it has fallen to well under one minute.
 
-Simpler habits help too. Working on one task at a time, putting the phone in another room, and allowing for genuine breaks all protect our limited capacity from being frittered away.
+CHAPTER 4: A WEALTH OF INFORMATION
 
-The philosopher and psychologist William James observed that our experience is what we agree to attend to. In an age engineered to capture our gaze, deciding where to place it may be one of the most important choices we make, many times a day, every day.
+In 1971, long before smartphones and social media, the economist and psychologist Herbert Simon made a remarkably prophetic observation. Information, he pointed out, consumes something: the attention of the people who receive it. A wealth of information, therefore, creates a poverty of attention.
+
+Today, that poverty has become an industry. Many apps and websites earn money by capturing our attention and selling it to advertisers. Notifications, endless feeds, autoplay videos and little red badges are carefully designed to pull us back again and again. Some of the engineers who built these features have since admitted that they were designed to be hard to resist.
+
+Even a phone lying silently on the table can be a distraction. Some studies suggest that the mere presence of a smartphone, turned face down and switched to silent, can slightly reduce people's ability to concentrate, as part of the mind stays alert to it, waiting.
+
+CHAPTER 5: THE WANDERING MIND
+
+But distraction does not only come from outside. Some of it comes from within. In 2010, two Harvard researchers, Matthew Killingsworth and Daniel Gilbert, built an app that contacted thousands of volunteers at random moments during their day. It asked what they were doing, whether they were thinking about something else, and how happy they felt.
+
+The results were striking. People's minds were wandering almost half of the time, whatever they were doing. And they were generally less happy when their minds wandered than when they were focused on the present, even when they were thinking about pleasant things. The researchers summed up their findings in a memorable phrase: a wandering mind is an unhappy mind.
+
+Yet mind-wandering is not always bad. A resting mind can be creative, solving problems and making unexpected connections. Many people have their best ideas in the shower or on a walk. The trouble is not that our minds wander, but that we rarely notice when they do.
+
+CHAPTER 6: TRAINING THE SPOTLIGHT
+
+The good news is that attention can be trained, like a muscle. One of the simplest methods is meditation, especially the practice of mindfulness: sitting quietly, paying attention to the breath, noticing when the mind has drifted away, and gently bringing it back. Studies suggest that even a few weeks of regular practice can improve focus and reduce stress.
+
+Nature can help, too. In the 1980s, the psychologists Rachel and Stephen Kaplan proposed that time spent in natural surroundings allows our tired attention to recover. A walk in a park, they argued, gently holds our interest without demanding effort, like a rest for the mind. Later experiments found that people performed better on tests of attention after a walk among trees than after a walk along busy city streets.
+
+Small changes in our environment also make a difference: turning off notifications, keeping the phone in another room, working on one task at a time, and setting aside periods of deep, undisturbed concentration.
+
+CONCLUSION
+
+More than a century ago, the American philosopher William James described attention as the mind taking possession of one thing out of many possible ones. In a world of endless information, that act of choosing has never been more important.
+
+What we pay attention to shapes what we learn, what we remember and, in the end, who we become. If we do not choose it ourselves, someone else, or something else, will choose it for us.
+
+Attention is not just a mental skill. It is, in a quiet way, the substance of our lives. Paying attention, after all, is how we spend them.

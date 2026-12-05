@@ -1,27 +1,65 @@
 topic: Ideas
-version: 1
+version: 2
 
 Do Words Shape What We See?
 The long debate over language and thought
 
 [NARRATOR: curious and balanced. A soft murmur of many voices.]
 
-CHAPTER 1: A BOLD CLAIM
+CHAPTER 1: THE EMPTY DRUMS
 
-In the first half of the twentieth century, the American linguist Benjamin Lee Whorf made a provocative claim: the language we speak shapes the way we think and perceive the world. Speakers of different languages, he suggested, might in a sense live in different worlds.
+In the 1920s and 1930s, a young man named Benjamin Lee Whorf worked as a fire prevention inspector for an insurance company in Connecticut. His job was to investigate the causes of fires, and he noticed something curious about how they started.
 
-The strongest version of this idea, that language completely determines thought, has been largely rejected. People can clearly think about things for which they have no word. But a weaker version has proved surprisingly interesting.
+In one warehouse, workers were careful around drums labelled as full of petrol. But around drums labelled "empty", they relaxed, smoked cigarettes and threw away their matches. In fact, the empty drums were far more dangerous, because they were filled with explosive vapour. The word "empty", Whorf concluded, had shaped how the workers behaved. It made them think of the drums as harmless.
 
-CHAPTER 2: THE COLOUR OF WORDS
+Whorf had a passion for languages, and in his spare time he studied with the linguist Edward Sapir, exploring the languages of Native American peoples. From this work emerged one of the most famous and controversial ideas in the study of the mind: the idea that the language we speak shapes the way we think and see the world.
 
-Consider the colour blue. English uses a single word for both light and dark shades. Russian, by contrast, has two basic words: "goluboy" for lighter blue and "siniy" for darker blue.
+CHAPTER 2: A BOLD CLAIM, AND A MYTH
 
-In a study published in 2007, researchers found that Russian speakers were slightly faster at telling apart two shades of blue when the shades fell on opposite sides of their linguistic boundary. English speakers showed no such advantage. The difference was small, but it suggested that words can subtly influence perception.
+Whorf argued that each language divides reality in its own way, and its speakers inherit that division without noticing. Most famously, he claimed that the Hopi language of Arizona had no words or grammar for referring to time as we know it, so Hopi speakers must experience time completely differently from speakers of English.
 
-CHAPTER 3: LEFT, RIGHT, NORTH, SOUTH
+The idea was exciting, and it spread far beyond linguistics. So did a related claim: that Eskimo languages have dozens or even hundreds of words for snow, proving how deeply language reflects and shapes experience.
 
-Even more striking are languages that describe space differently. Speakers of Guugu Yimithirr, an Aboriginal language in Australia, traditionally use compass directions rather than left and right. Instead of saying "the cup is to your left", they might say "the cup is to the north".
+Both claims turned out to be shaky. In 1983, a linguist named Ekkehart Malotki published a book of several hundred pages documenting the many ways the Hopi language talks about time. And the snow story had grown through repetition, like a game of whispers, from a modest observation by the anthropologist Franz Boas into a famous exaggeration. Linguists began to mock the whole idea, and for decades the theory of linguistic relativity, as it was called, fell out of fashion.
 
-Research suggests that speakers of such languages develop a remarkable sense of direction, staying oriented even in unfamiliar places.
+CHAPTER 3: THE UNIVERSAL RAINBOW
 
-Language may not imprison our thoughts, but it does seem to guide our attention. Learning a new language, then, is not only about acquiring new words. It may also be a way of learning to see the world a little differently.
+The strongest attack came from the study of colour. Languages differ enormously in their colour words. Some have only two or three basic terms; English has eleven. If language shaped perception, perhaps speakers of different languages literally saw colours differently.
+
+In 1969, two researchers at Berkeley, Brent Berlin and Paul Kay, studied colour terms in many languages and found a surprising pattern. Languages do not divide the rainbow at random. If a language has only two colour words, they are for dark and light. If it has three, the third is almost always red. Then come green and yellow, then blue, and so on, in a remarkably consistent order.
+
+Colour words, they argued, were based on the universal biology of the human eye, not the other way round. For many scientists, this seemed to settle the matter. Our brains, not our words, decided what we see.
+
+CHAPTER 4: THE TWO BLUES OF MOSCOW
+
+But the question did not go away. In the 2000s, researchers returned to it with new, carefully designed experiments, and they began finding subtle but real effects.
+
+Russian has no single word for blue. Instead, it has two separate basic words: goluboy for light blue and siniy for dark blue, as distinct to Russian speakers as green and blue are to English speakers. In 2007, a team of researchers showed Russian and English speakers squares in different shades of blue and asked them to pick which two matched.
+
+[MUSIC SWELLS]
+
+Russian speakers were faster at telling two blues apart when the shades fell on different sides of their language's boundary, one goluboy, one siniy. English speakers showed no such advantage. And when the Russian speakers were asked to repeat a string of numbers silently while doing the task, keeping the language part of their brain busy, the advantage disappeared. Language, it seemed, was quietly helping them see.
+
+CHAPTER 5: THE ANT ON YOUR SOUTHWEST LEG
+
+Some of the most striking evidence comes from languages that describe space in unusual ways. In the small community of Pormpuraaw, in northern Australia, people who speak the Kuuk Thaayorre language do not use words like left and right. Instead, they use compass directions for everything. They might say, "There's an ant on your southwest leg," or, "Move your cup a little to the north-northeast." Even a simple greeting can involve saying which direction you are heading.
+
+To speak this language, you must always know which way you are facing. And speakers do, with an accuracy that astonishes visitors, even inside unfamiliar buildings.
+
+The cognitive scientist Lera Boroditsky gave Kuuk Thaayorre speakers sets of cards showing a sequence over time, such as a man ageing, and asked them to arrange the cards in order. English speakers placed them from left to right, the direction in which they read. Kuuk Thaayorre speakers arranged them from east to west, whichever way they happened to be facing. Their language had shaped even their mental picture of time.
+
+CHAPTER 6: NUMBERS, ACCIDENTS AND BRIDGES
+
+Other studies have looked at numbers. The Pirahã people of the Amazon have no words for exact quantities, only words meaning roughly "few" and "many". In experiments, they found it difficult to match exact numbers of objects larger than about three. Without number words, it seems, precise counting becomes extremely hard.
+
+Language can also shape memory. In English, we usually say "John broke the vase", even if it was an accident. In Spanish or Japanese, it is more natural to say "the vase broke". In one study, English speakers were better at remembering who had caused accidental events than Spanish and Japanese speakers were.
+
+Not every claim has survived. A famous study once suggested that German speakers, whose word for bridge is feminine, describe bridges as elegant, while Spanish speakers, whose word is masculine, describe them as strong. Later attempts to repeat the experiment struggled to find the same effect. The debate continues, as good science should.
+
+CONCLUSION
+
+So does language shape what we see? The answer seems to lie somewhere in between the extremes. Whorf's boldest claims went too far. Language does not imprison us. We can think thoughts our language has no words for, and we can learn new words when we need them.
+
+But language is not a neutral window either. It guides our attention, highlights some distinctions and blurs others, and builds habits of thought that we rarely notice.
+
+Every language is a different way of being human, a different lens through which to view the world. When a language disappears, as thousands are expected to this century, we lose not only words, but a unique way of seeing. And when we learn a new language, we gain one.

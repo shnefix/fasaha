@@ -1,27 +1,65 @@
 topic: History of tech
-version: 1
+version: 2
 
 The Bug in the Machine
 Grace Hopper and the art of talking to computers
 
 [NARRATOR: lively and witty. The whirr of an old computer.]
 
-CHAPTER 1: A MOTH IN THE RELAY
+CHAPTER 1: THE GIRL WHO TOOK APART CLOCKS
 
-In September 1947, engineers working on the Harvard Mark II computer found the cause of a malfunction: a moth trapped in one of the machine's relays. They taped it into the logbook with a wry note describing it as the "first actual case of bug being found".
+When Grace Brewster Murray was seven years old, growing up in New York in the early 1910s, she became curious about how her alarm clock worked. So she took it apart. Unable to put it back together, she took apart another, and then another. By the time her mother discovered what was happening, seven alarm clocks in the house had been dismantled.
 
-The word "bug" had in fact been used for technical faults since at least the days of Thomas Edison. But the story became a favourite of Grace Hopper, a mathematician and naval officer who worked on the team, and she told it often.
+Her parents did not scold her. Instead, they encouraged her curiosity. Her father believed that his daughters deserved the same education as his son, an unusual view at the time.
 
-CHAPTER 2: TEACHING COMPUTERS ENGLISH
+Grace grew into a brilliant mathematician. She studied at Vassar College and went on to earn a doctorate in mathematics from Yale University in 1934, at a time when very few women did. She married, took the name Hopper, and returned to Vassar to teach. Her lessons were famous for their energy and practicality. She wanted her students to understand mathematics, not just memorise it.
 
-In the early days, programming meant writing long strings of numbers or cryptic codes that only specialists could understand. Hopper believed that this was unnecessary. Computers, she argued, should be made to understand something closer to human language.
+CHAPTER 2: THE NAVY AND THE MONSTER
 
-Many colleagues insisted it was impossible. Undeterred, she developed one of the first compilers, a program that translates human-readable instructions into the machine's own code. Her work strongly influenced COBOL, a programming language designed for business, which used words such as "add" and "move". Remarkably, programs written in COBOL are still running in banks and governments today.
+When the United States entered the Second World War, Grace Hopper wanted to serve. The Navy did not make it easy. At thirty-six, she was considered too old, and at about fifty kilograms, she was underweight for her height. Her job as a mathematics professor was also considered too valuable to give up. She persisted, and in December 1943 she joined the Navy's women's reserve.
 
-CHAPTER 3: A LEGENDARY CAREER
+In 1944, she was sent to Harvard University and introduced to an extraordinary machine called the Mark I. It was about fifteen metres long and two and a half metres high, a wall of switches, relays and rotating shafts containing hundreds of kilometres of wire. It made a constant clattering sound, like a room full of knitting needles.
 
-Hopper served in the United States Navy for decades and retired as a rear admiral, one of the oldest serving officers of her time. She was a gifted teacher, famous for handing out pieces of wire about thirty centimetres long to show audiences how far light travels in a nanosecond.
+Her commanding officer, Howard Aiken, gave her a task on her first day: to program the machine to calculate a set of mathematical values within a week. Hopper had never seen a computer before. She was one of the first people in the world ever to program one. She did it, and she went on to write a five-hundred-page manual explaining how the machine worked.
 
-She also loved to challenge conventional thinking. One of her favourite sayings was that it is easier to ask forgiveness than permission.
+CHAPTER 3: THE FIRST ACTUAL BUG
 
-Every time someone writes code in a readable language, they are, in a small way, following the path that Grace Hopper cleared.
+On the ninth of September, 1947, the team at Harvard was working on a newer machine, the Mark II, when it began to malfunction. The operators searched for the cause. Inside one of the machine's relays, they found a moth that had flown in and become trapped, causing the fault.
+
+They carefully removed it with tweezers and taped it into the logbook. Next to it, someone wrote: "First actual case of bug being found."
+
+[MUSIC SWELLS]
+
+The word "bug" had in fact been used for technical faults for decades. The inventor Thomas Edison had used it in the 1870s. That is exactly why the joke in the logbook was so funny: for once, the bug was a real insect. Grace Hopper loved the story and told it for the rest of her life, helping to make "bug" and "debugging" part of everyday language. The logbook, with the moth still taped inside, is now kept at the Smithsonian museum in Washington.
+
+CHAPTER 4: THE COMPILER NOBODY BELIEVED IN
+
+After the war, Hopper joined a small company building one of the first commercial computers, called UNIVAC. In those days, programming meant writing long sequences of numbers, called machine code, that the computer could understand directly. It was slow, difficult and full of errors.
+
+Hopper had a revolutionary idea. Why not write a program that would translate human instructions into machine code automatically? In 1952, she created what she called a compiler, a program that could gather and assemble other pieces of code. Many experts dismissed the idea. Computers, they insisted, could only do arithmetic. They could not write programs.
+
+"I had a running compiler," she later recalled, "and nobody would touch it." She went further. She believed that programs should be written in words that ordinary business people could read, not mathematical symbols. Her team created a language called FLOW-MATIC, which used English words such as ADD, COMPARE and TRANSFER.
+
+CHAPTER 5: GRANDMA COBOL
+
+In 1959, a committee of experts from the computer industry and the government met to create a common programming language for business. Hopper served as a technical adviser, and her FLOW-MATIC strongly influenced the result. The new language was called COBOL, short for Common Business-Oriented Language.
+
+COBOL could run on computers made by different companies, which was unusual at the time. It spread rapidly through banks, insurance companies and government departments, and Hopper earned the affectionate nickname "Grandma COBOL".
+
+Astonishingly, COBOL is still widely used today. A large share of the world's banking transactions still pass through COBOL programs written decades ago. In 2020, during the coronavirus pandemic, several American states urgently appealed for COBOL programmers when their old unemployment systems struggled under a flood of new claims.
+
+CHAPTER 6: THE ADMIRAL WITH THE NANOSECONDS
+
+Hopper retired from the Navy in 1966, but within a year she was called back to help standardise its computer languages. She ended up serving for almost twenty more years. When she finally retired in 1986, at the age of seventy-nine, she was a rear admiral and the oldest serving officer in the United States Navy.
+
+She became a famous public speaker, known for her humour and her impatience with the phrase "We've always done it this way." She kept a clock in her office that ran backwards, to remind people that things could be done differently. And she loved to say that it is often easier to ask forgiveness than to get permission.
+
+To explain why computers needed to be small, she handed out pieces of wire about thirty centimetres long. Each one, she explained, was a nanosecond: the distance light travels in a billionth of a second. Signals take time to travel, so the shorter the wires, the faster the computer.
+
+CONCLUSION
+
+Grace Hopper died on the first of January, 1992, at the age of eighty-five. A US Navy warship, the USS Hopper, was later named after her, and in 2016 she was awarded the Presidential Medal of Freedom, America's highest civilian honour.
+
+Her greatest legacy was an idea. She believed that computers should adapt to people, not the other way round, and that programming should be done in language humans could understand. Every modern programming language owes something to that conviction.
+
+The girl who took apart seven alarm clocks spent her life taking apart assumptions. And whenever a programmer today hunts down a bug, they are following, in a small way, in the footsteps of Grace Hopper.

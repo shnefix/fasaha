@@ -1,27 +1,65 @@
 topic: Psychology
-version: 1
+version: 2
 
 The Loop of Habit
 Why we do what we do without thinking
 
 [NARRATOR: practical and encouraging. A light, steady rhythm.]
 
-CHAPTER 1: LIFE ON AUTOPILOT
+CHAPTER 1: THE MAN WHO FORGOT EVERYTHING BUT HIS WALK
 
-Much of what we do each day happens almost automatically. We brush our teeth, check our phones and take the same route to work without making a conscious decision. Some researchers estimate that a large share of our daily actions are habits rather than deliberate choices.
+In 1992, a retired laboratory technician in California, known in scientific papers by his initials, E.P., fell seriously ill with a viral infection that attacked his brain. He survived, but the damage was severe. Parts of his brain responsible for forming new memories had been destroyed.
 
-This is not a flaw. Habits free up mental energy, allowing us to focus on new or difficult problems.
+E.P. could no longer remember anything new for more than a minute or so. He could not say where the kitchen was in the house he had moved into after his illness. When researchers asked him to draw a map of his neighbourhood, he had no idea where to begin.
 
-CHAPTER 2: CUE, ROUTINE, REWARD
+And yet, every day, E.P. went for a walk around the block, and every day, he came home without getting lost. He could find the jar of nuts in the kitchen whenever he felt hungry, though he could not say where it was kept. Some part of his brain had quietly learned his daily routines, without any conscious memory at all. E.P. had lost his ability to remember, but he had not lost his habits.
 
-Habits are often described as a loop with three parts. First comes a cue: a time, a place, a feeling or the presence of other people. Then comes the routine, the behaviour itself. Finally comes the reward, which teaches the brain that the loop is worth repeating.
+CHAPTER 2: MOST OF WHAT WE DO
 
-Over time, the brain begins to anticipate the reward as soon as it encounters the cue, and the behaviour becomes increasingly automatic. That is why it can feel so hard to resist reaching for a snack when you walk into the kitchen.
+E.P.'s case reveals something that is true for all of us. A surprisingly large part of our daily lives runs on autopilot. We brush our teeth, make our morning coffee, drive familiar routes and check our phones without really deciding to.
 
-CHAPTER 3: HOW LONG DOES IT TAKE?
+The psychologist Wendy Wood and her colleagues asked volunteers to record what they were doing and thinking throughout the day. They found that roughly forty percent of people's actions were performed almost every day, in the same place, often while they were thinking about something else entirely. These were habits.
 
-It is often said that a new habit takes twenty-one days to form. Research suggests otherwise. A study at University College London found that the time varied enormously, from a few weeks to most of a year, with an average of around two months.
+More than a century earlier, the American philosopher William James had reached a similar conclusion. Our lives, he wrote, are largely a mass of habits. He saw this as both a danger and a blessing. Habits can trap us in behaviour we wish we could change. But they also free the mind for more important things. Imagine having to think consciously about every step of tying your shoelaces, every morning, for the rest of your life.
 
-The good news is that missing a day now and then did not seriously disrupt the process. What mattered most was consistency over time.
+CHAPTER 3: THE RATS IN THE MAZE
 
-To build a good habit, experts suggest making the cue obvious, the routine easy and the reward satisfying. To break a bad one, do the opposite. Change is rarely instant, but small actions, repeated patiently, can reshape a life.
+How do habits form in the brain? In the 1990s, the neuroscientist Ann Graybiel and her team at the Massachusetts Institute of Technology studied rats learning to find chocolate in a simple T-shaped maze. A click sounded, a barrier lifted, and the rat ran down the corridor and turned left or right to find the reward.
+
+At first, the rats' brains were extremely busy throughout the run, as they sniffed, explored and made decisions. But as the route became familiar, something changed. Activity rose at the beginning of the run, when the click sounded, and at the end, when the chocolate appeared. In between, the brain grew quiet. The whole route had been bundled into a single automatic package, a process scientists call chunking.
+
+Deep inside the brain, a group of structures called the basal ganglia store these chunks of behaviour, freeing the thinking parts of the brain for other tasks. It is why we can drive home from work while planning dinner, and arrive with no memory of the journey.
+
+CHAPTER 4: CUE, ROUTINE, REWARD
+
+Researchers often describe a habit as a loop with three parts. First comes a cue: a trigger that tells the brain to start the automatic behaviour. It might be a time of day, a place, an emotion or the people around us. Then comes the routine: the behaviour itself. Finally comes the reward, something the brain enjoys, which helps it remember the loop for next time.
+
+Think of the afternoon snack. The cue might be the mid-afternoon dip in energy, or walking past the vending machine. The routine is buying a chocolate bar. The reward is a burst of sweetness, a break from work, perhaps a chat with colleagues. Repeat it often enough, and the brain begins to crave the reward as soon as it notices the cue.
+
+[MUSIC SWELLS]
+
+The writer Charles Duhigg made this loop famous in his bestselling book The Power of Habit, published in 2012. One of his key insights was that the easiest way to change a bad habit is not to fight the cue, but to keep the cue and the reward, and change the routine in between.
+
+CHAPTER 5: THE POWER OF PLACE
+
+One of the most striking discoveries about habits came from an unexpected source: the Vietnam War. In the early 1970s, American officials were alarmed to learn that large numbers of soldiers serving in Vietnam were using heroin. Many feared that hundreds of thousands of addicted veterans would return home.
+
+The researcher Lee Robins followed returning soldiers. She found that many who had been addicted in Vietnam stopped using heroin once they got home, and only a small minority relapsed in the following year. This was astonishing, because most addicts treated in American clinics relapsed.
+
+The explanation lay largely in the environment. In Vietnam, the soldiers had been surrounded by cues: stress, boredom, easy access to the drug and friends who used it. At home, those cues disappeared. Habits, it turns out, are deeply tied to the places and situations where they form. This is why it can be easier to change a habit when moving house, starting a new job or travelling.
+
+CHAPTER 6: HOW TO BUILD A BETTER HABIT
+
+How long does it take to form a new habit? A popular myth says twenty-one days. In 2009, researchers at University College London, led by Phillippa Lally, asked volunteers to adopt a new daily habit, such as eating a piece of fruit with lunch or running before dinner. On average, it took around sixty-six days for the behaviour to become automatic, but the range was enormous, from eighteen days to more than two hundred.
+
+Research suggests a few simple strategies help. Make the new habit small and easy at first. Attach it to an existing routine, for example by doing a few stretches straight after brushing your teeth. Use clear plans of the form "When this happens, I will do that". And change your surroundings: put the running shoes by the door, keep the fruit bowl on the table, and move the biscuits to a high shelf, out of sight.
+
+Small amounts of friction can make a big difference. We are far more likely to do what is easy and far less likely to do what takes effort, even if the effort is only a few seconds.
+
+CONCLUSION
+
+Habits are not a sign of weakness. They are one of the brain's most brilliant inventions, allowing us to perform complex tasks without thinking and saving our attention for what matters most.
+
+But because they run quietly in the background, we often forget that we built them, and that we can rebuild them. Every habit was once a choice, repeated until it no longer felt like one.
+
+E.P. could not remember his own kitchen, but his habits carried him safely around the block every day. Our habits carry us too, through every day of our lives. The question is simply where we want them to take us.

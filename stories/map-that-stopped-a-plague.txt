@@ -1,31 +1,67 @@
 topic: History
-version: 1
+version: 2
 
 The Map That Stopped a Plague
 A London doctor, a deadly outbreak and the birth of modern epidemiology
 
 [NARRATOR: measured and serious. Distant street noise of old London.]
 
-CHAPTER 1: A CITY IN FEAR
+CHAPTER 1: THE BLUE DEATH
 
-In the late summer of 1854, cholera swept through the London district of Soho with terrifying speed. Within ten days, more than five hundred people had died. Families fled their homes, and the streets fell eerily silent.
+In the summer of 1854, London was the largest and richest city on Earth, and one of the filthiest. Its two and a half million people produced a river of waste that flowed into cellars, cesspools and, eventually, the Thames, the same river from which much of the city drew its drinking water.
 
-At the time, most experts believed that diseases like cholera were spread by a miasma, a poisonous vapour rising from rotting matter. It was a plausible theory. London was filthy, and the stench in summer was overwhelming. If bad air caused illness, then the cure was to clear the air.
+Among the dangers lurking in that water was a disease Londoners had come to dread above all others: cholera. It arrived without warning. A healthy person could wake in the morning, be seized by violent sickness by noon, and be dead before nightfall, their skin turned a ghastly bluish grey by dehydration. Earlier waves had killed tens of thousands across Britain.
 
-One physician, John Snow, was unconvinced. He had studied earlier outbreaks and suspected that cholera was carried not by air but by contaminated water.
+Nobody knew what caused it. The leading theory, endorsed by the most respected doctors of the age, was miasma: the idea that disease rose from rotting matter as a poisonous, foul-smelling air. If you could smell the danger, the reasoning went, you were breathing it in. It was a plausible idea. It was also completely wrong, and it was about to be challenged by a quiet, stubborn doctor from York.
 
-CHAPTER 2: THE DOTS ON THE MAP
+CHAPTER 2: THE OUTSIDER
 
-Snow set out to gather evidence, going from door to door and recording where each victim had lived. When he marked the deaths on a map of the neighbourhood, a striking pattern emerged. The cases clustered tightly around a single public water pump on Broad Street.
+John Snow was not born into privilege. The son of a labourer, he was apprenticed to a surgeon at the age of fourteen, and as a young man he witnessed a cholera epidemic tearing through a coal-mining village in the north of England. Something about it troubled him. The miners ate their meals in the dark tunnels, with no water to wash their hands.
 
-The exceptions were just as revealing. Workers at a nearby brewery, who drank beer rather than water, were largely spared. A woman who lived far away yet died of cholera turned out to have had water from Broad Street delivered to her house, because she liked its taste.
+He eventually walked to London to complete his medical training, and he became one of the most respected doctors in the city, a pioneer of anaesthesia. In 1853 he gave chloroform to Queen Victoria herself during the birth of her eighth child.
 
-Snow presented his findings to the local authorities. Sceptical but alarmed, they agreed to remove the handle from the pump, making it impossible to use.
+But cholera never left his mind. In 1849 he published a short essay with a radical argument. The disease, he claimed, was not breathed in at all. It was swallowed. Something in the waste of sick people was getting into food and water, and multiplying in the gut of the next victim. Snow had no microscope image to prove it. What he had was logic, and an extraordinary patience for evidence.
 
-CHAPTER 3: A NEW WAY OF SEEING
+CHAPTER 3: A TALE OF TWO WATER COMPANIES
 
-The outbreak, which was already waning, came to an end. It was later discovered that the well had been contaminated by a cesspit only a few feet away, where a baby's soiled nappies had been washed.
+South London offered him a natural experiment. Two private companies supplied water to the same streets, sometimes to houses side by side. One, the Southwark and Vauxhall Company, drew its water from the Thames in central London, downstream from the sewers. The other, the Lambeth Company, had recently moved its intake far upriver, above the city's filth.
 
-Snow's ideas were not widely accepted in his lifetime, and he died only four years later. Yet his careful method of tracking where and among whom a disease occurs became the foundation of epidemiology, the science that guides public health to this day.
+Snow went door to door, asking a simple question: who supplies your water? Many residents had no idea, so he devised a clever chemical test, measuring the salt in a sample to tell the two sources apart.
 
-His story carries a lesson that reaches well beyond medicine. Sometimes the most powerful discoveries come not from a new instrument, but from patiently collecting the facts and having the courage to follow them wherever they lead.
+The results were striking. In the first weeks of the 1854 epidemic, houses supplied by Southwark and Vauxhall suffered roughly eight times as many deaths as those supplied by Lambeth. The people lived in the same neighbourhoods and breathed the same air. The only meaningful difference was the water flowing from their taps.
+
+CHAPTER 4: BROAD STREET
+
+Then, at the end of August 1854, cholera exploded in Soho, a crowded district only a short walk from Snow's own home. In three days, more than a hundred and twenty people died. Shops closed. Families fled. Streets that had been bustling a week earlier fell silent.
+
+Snow went straight to work. He obtained the list of the dead from the General Register Office and began walking the streets, knocking on doors, asking where each victim had drawn their water. Again and again, the answer pointed to one place: a public pump on Broad Street, prized by locals because its water was cool and clear.
+
+The exceptions made his case even stronger. A workhouse nearby, home to more than five hundred people, had its own well and suffered very few deaths. The workers at a local brewery were spared entirely: they were given free beer and rarely drank water at all. And in distant Hampstead, a widow who had moved away from Soho, but loved the taste of the Broad Street water so much that she had it delivered by cart, died of cholera, as did her niece who visited her.
+
+[MUSIC SWELLS]
+
+On the seventh of September, Snow presented his evidence to the local parish board. The members were sceptical, but they agreed to act. The next day, the handle of the Broad Street pump was removed.
+
+CHAPTER 5: THE CURATE AND THE CESSPOOL
+
+The epidemic, which killed more than six hundred people in all, was already fading by the time the handle came off, partly because so many residents had fled. Critics seized on this. The removal proved nothing, they argued.
+
+An unlikely ally came to Snow's aid. The Reverend Henry Whitehead, a young curate in Soho, set out to disprove Snow's theory. He knew the neighbourhood intimately, and he tracked down residents Snow had missed. To his own surprise, his investigation confirmed everything. Worse, he found the probable source: a baby at number forty Broad Street had fallen ill just before the outbreak, and her mother had soaked her nappies in water, then emptied it into a cesspool just a few feet from the well. The cesspool was leaking.
+
+Snow's famous map, published in 1855, showed each death as a small black bar beside its house. The bars clustered tightly around the pump, like iron filings around a magnet. It became one of the most celebrated images in the history of science.
+
+CHAPTER 6: AN IDEA AHEAD OF ITS TIME
+
+And yet the authorities were not convinced. In 1855, a government committee examined Snow's evidence and rejected it, preferring the comfortable certainty of miasma. Snow kept working, writing and arguing. He died of a stroke in 1858, at the age of only forty-five, his theory still widely dismissed.
+
+That same year, a hot summer turned the Thames into an open sewer, and the smell became so overpowering that Parliament could barely sit. The Great Stink, as it was called, finally pushed the government to fund a vast new sewer system designed by the engineer Joseph Bazalgette. Ironically, it was built to remove bad air, but by carrying waste away from the drinking water, it ended cholera in London.
+
+Unknown to Snow, an Italian scientist, Filippo Pacini, had already seen the cholera bacterium under his microscope in 1854. Few people noticed. It was not until Robert Koch identified it again in 1883 that the world finally accepted what John Snow had argued from street records and shoe leather decades earlier.
+
+CONCLUSION
+
+Today, epidemiology, the science of how diseases spread through populations, regards John Snow as one of its founders. His method seems almost obvious now: gather the facts, map them, look for the pattern, and test every exception.
+
+But it was not obvious in 1854. It required a man willing to trust evidence over authority, and to keep knocking on doors when nobody wanted to listen.
+
+On a quiet street in Soho today, a replica of the old pump stands without a handle. It is a small monument to a large idea: that sometimes the most powerful instrument in medicine is not a microscope, but a careful question, asked again and again.

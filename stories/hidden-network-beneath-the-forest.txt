@@ -1,27 +1,65 @@
 topic: Nature
-version: 1
+version: 2
 
 The Hidden Network Beneath the Forest
 Fungi, roots and the secret life of trees
 
 [NARRATOR: quiet and wondering. Birdsong and rustling leaves.]
 
-CHAPTER 1: MORE THAN MEETS THE EYE
+CHAPTER 1: THE GIRL WHO FELL INTO THE EARTH
 
-Walk through a forest and you will see trees standing alone, each competing for sunlight. Beneath your feet, however, an entirely different picture emerges. The soil is threaded with countless fungal filaments, far finer than a human hair, wrapped around and even inside the roots of the trees.
+When Suzanne Simard was a child in the mountains of British Columbia, in western Canada, her family's dog fell into an old outdoor toilet pit in the forest. To rescue him, her grandfather dug down into the soil, and the young girl stared, fascinated, at what the shovel revealed. The earth beneath the trees was laced with roots and threaded with fine white strands, like a tangle of cotton.
 
-This partnership is called a mycorrhiza, from the Greek words for fungus and root. It is ancient and astonishingly common: the great majority of land plants form such relationships.
+She never forgot it. Simard grew up to work in the forestry industry, which at the time followed a simple philosophy. Clear the land, plant rows of valuable trees such as Douglas fir, and remove the competition: the birch, the shrubs and the weeds that might steal their sunlight, water and nutrients.
 
-CHAPTER 2: A FAIR TRADE
+But Simard noticed something troubling. In some plantations, the young firs were sickly and dying, even after their rivals had been cleared away. Something important seemed to be missing, and she suspected it lay underground, in the hidden world she had glimpsed as a child.
 
-The arrangement benefits both sides. The fungi are excellent at drawing water and minerals such as phosphorus from the soil, which they pass to the trees. In return, the trees supply the fungi with sugars they produce through photosynthesis.
+CHAPTER 2: THE ANCIENT PARTNERSHIP
 
-In the 1990s, the Canadian ecologist Suzanne Simard published research suggesting that carbon could move between trees through these fungal links. Her work inspired a memorable nickname for the network: the wood wide web.
+Those fine white strands were the bodies of fungi. What we usually call a mushroom is only the fruit of a much larger organism. The rest of it lives underground as a vast web of microscopic threads called hyphae, so thin and so numerous that a single handful of forest soil can contain many metres of them.
 
-CHAPTER 3: A STORY STILL UNFOLDING
+Many of these fungi form an extraordinary partnership with plants, called a mycorrhiza, from the Greek words for "fungus" and "root". The fungal threads wrap around and even enter the roots of plants, extending their reach far into the soil. The fungi gather water and nutrients such as phosphorus and nitrogen, which roots struggle to collect on their own. In return, the plants pay them in sugar, made from sunlight through photosynthesis. A tree may hand over a large share of all the sugar it makes.
 
-The idea captured the public imagination. Popular books described mother trees nourishing their seedlings and forests that cooperate like communities. Some scientists, however, have urged caution. They argue that the evidence for widespread sharing between trees is weaker than is often claimed, and that much remains uncertain.
+This alliance is ancient. Fossils more than four hundred million years old show fungi living inside the tissues of some of the earliest land plants. The partnership may even have helped plants move out of the water and onto land in the first place. Today, the great majority of plant species depend on it.
 
-That debate is a healthy part of science. What is beyond doubt is that forests are far more interconnected than they appear, and that the health of trees depends on partners we rarely see.
+CHAPTER 3: THE EXPERIMENT
 
-The next time you walk among trees, it is worth remembering that the most important part of the forest may be the part beneath your feet.
+In the 1990s, Simard set out to test a daring question. If a single fungus could connect to the roots of several trees at once, could the trees use these connections to share resources with one another?
+
+She planted young birch and Douglas fir seedlings together in the forest. Then she covered them with plastic bags and filled the bags with carbon dioxide containing special forms of carbon that could be tracked, like a chemical label. Whatever sugar a tree made from that carbon could be traced wherever it travelled.
+
+The results astonished her. Carbon from the birch was turning up in the fir, and carbon from the fir in the birch. When she shaded the firs, so that they could make less sugar of their own, they received even more from their neighbours. The trees, it seemed, were not simply competing. They were trading through the fungal threads beneath the soil.
+
+[MUSIC SWELLS]
+
+In 1997, Simard's research was published in the leading scientific journal Nature, which featured it on its cover. The journal gave the hidden web a memorable name: the wood wide web.
+
+CHAPTER 4: MOTHER TREES
+
+Over the following years, Simard and her students mapped these underground networks in more detail. They found that the oldest, largest trees in a forest were often the most connected, linked to dozens or even hundreds of younger trees around them. Simard called them mother trees.
+
+According to her research, these great old trees might help seedlings growing in deep shade, sharing carbon and nutrients through the network. When a mother tree was injured or dying, it appeared to send some of its resources to its neighbours. Other scientists reported that plants attacked by insects could send chemical warning signals through fungal connections, prompting their neighbours to prepare their defences.
+
+The idea of a forest as a cooperative community, linked by a hidden web, captured the public imagination. It inspired bestselling books and novels, and it shaped the glowing, interconnected forest in the film Avatar. Simard's own book, Finding the Mother Tree, became an international success.
+
+CHAPTER 5: THE THIEVES AND THE GIANTS
+
+The underground network is not always a place of generosity. Some plants have learned to cheat. The ghost plant, a pale, waxy flower that grows in dark forests, has no green leaves at all and cannot make its own food. Instead, it taps into the fungal network and quietly steals sugar that the fungi have received from nearby trees. Many orchids begin life in the same way: their tiny seeds contain almost no food, and they can only sprout with the help of a fungus.
+
+And the fungi themselves can reach astonishing sizes. In the Blue Mountains of Oregon, in the United States, a single honey fungus spreads beneath the forest floor across an area of almost ten square kilometres. It is thought to be thousands of years old, and it may be one of the largest living organisms on Earth, though it is almost entirely invisible from above, revealing itself only in clusters of golden mushrooms in autumn.
+
+CHAPTER 6: A QUESTION OF EVIDENCE
+
+As the idea of the wood wide web grew more popular, some scientists began to urge caution. In 2023, a group of researchers led by the ecologist Justine Karst published a careful review of the evidence. They agreed that mycorrhizal fungi are vital to forests. But they argued that some of the most appealing claims, such as mother trees deliberately nurturing their offspring, had run ahead of what the experiments could actually prove.
+
+The networks are very difficult to study. It is hard to show that a fungus connects two particular trees, and harder still to prove which way resources travel, or why. Some of the carbon may simply benefit the fungi themselves. Forests, the critics pointed out, contain competition as well as cooperation.
+
+This kind of debate is not a failure of science. It is exactly how science is supposed to work: a bold idea is proposed, tested and challenged, and the truth slowly comes into sharper focus.
+
+CONCLUSION
+
+Whatever the details turn out to be, one thing is clear. A forest is far more than a collection of separate trees. Beneath our feet lies a living web of roots and fungi, a hidden partnership that has shaped life on land for hundreds of millions of years.
+
+Simard's work also changed how some forests are managed. Rather than clearing everything and planting neat rows, foresters increasingly leave old trees standing and protect the mix of species that keeps the soil alive.
+
+So the next time you walk through a forest, remember that only half of it is visible. The other half lies beneath you, silent and unseen, quietly holding the whole forest together.

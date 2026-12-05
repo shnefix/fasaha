@@ -1,25 +1,65 @@
 topic: Everyday inventions
-version: 1
+version: 2
 
 The War of the Currents
 Edison, Tesla, Westinghouse and the battle to light the world
 
 [NARRATOR: dramatic and brisk. The crackle of electricity.]
 
-CHAPTER 1: EDISON'S DIRECT CURRENT
+CHAPTER 1: THE SWITCH ON PEARL STREET
 
-In 1882, Thomas Edison opened the Pearl Street Station in New York, one of the first power stations in the world. It sent direct current, or DC, through wires to light the homes and offices around it.
+On the fourth of September, 1882, at three o'clock in the afternoon, Thomas Edison stood in the office of the banker J. P. Morgan in lower Manhattan and gave a signal. A few streets away, at a power station on Pearl Street, a switch was thrown, and around four hundred electric lamps in nearby buildings glowed into life.
 
-But direct current had a serious weakness. It could not travel far without losing its power, so a city lit by DC would need a power station every mile or so.
+It was the beginning of the electric age. Until then, homes and streets were lit by candles, oil lamps and gas, which were smoky, dim and dangerous. Edison had already developed a practical light bulb. Now he was building the system to power it: generators, cables, meters and switches, everything a city needed.
 
-CHAPTER 2: TESLA AND WESTINGHOUSE
+Edison was the most famous inventor in the world, the "Wizard of Menlo Park". But within a few years, his electric system would be challenged by a rival technology, and a fierce battle would begin over how the world would be powered.
 
-A brilliant Serbian-born inventor, Nikola Tesla, had a better idea: alternating current, or AC, which changes direction many times a second. Using devices called transformers, AC could be sent at high voltage across long distances and then reduced to a safe level for homes.
+CHAPTER 2: TWO KINDS OF CURRENT
 
-The businessman George Westinghouse bought Tesla's patents. Edison, who had invested heavily in DC, fought back with a public campaign warning that AC was deadly. His supporters staged frightening demonstrations, and AC was even used in the first electric chair in 1890.
+Edison's system used direct current, or DC. In direct current, electricity flows steadily in one direction, like water in a pipe. It worked well for light bulbs, and it was relatively safe at the low voltages Edison used.
 
-CHAPTER 3: THE LIGHTS OF NIAGARA
+But direct current had a serious weakness. It lost a great deal of energy as it travelled along wires, so it could only be sent about a kilometre and a half from the power station. To light a whole city, you would need a power station every few streets.
 
-The turning point came in 1893, when Westinghouse won the contract to light the World's Fair in Chicago. Around a hundred thousand lamps glowed with alternating current, amazing millions of visitors.
+The alternative was alternating current, or AC, in which the electricity rapidly switches direction back and forth, many times every second. Alternating current had a great advantage. Using a device called a transformer, its voltage could easily be raised very high for travelling long distances with little loss, and then lowered again to a safe level for use in homes. With alternating current, one big power station could serve an entire region.
 
-Soon after, Westinghouse built a great power plant at Niagara Falls, and in 1896 its electricity reached the city of Buffalo, more than twenty miles away. The war was over. Almost every power socket in the world today delivers alternating current.
+CHAPTER 3: THE YOUNG MAN FROM SERBIA
+
+In 1884, a tall, thin young man arrived in New York with a few coins in his pocket and a letter of introduction to Edison. His name was Nikola Tesla. Born in 1856 to a Serbian family in what is now Croatia, he was brilliant and eccentric, with a remarkable memory and the ability to picture complicated machines in his mind in perfect detail.
+
+Tesla went to work for Edison, but the two men were very different. Edison was a practical tinkerer, who tested thousands of ideas by trial and error. Tesla was a dreamer and a theorist. According to Tesla, Edison promised him fifty thousand dollars if he could improve the company's generators, then laughed it off as a joke when he succeeded. Whether or not that story is true, Tesla left within a year.
+
+Tesla was obsessed with alternating current. He designed an ingenious motor that ran on it, using a rotating magnetic field. In 1888, he patented his designs, and they caught the attention of a wealthy Pittsburgh industrialist named George Westinghouse, who bought the patents and hired Tesla to help develop them.
+
+CHAPTER 4: A WAR OF FEAR
+
+Westinghouse began building alternating current systems across America, and they spread rapidly because they were cheaper. Edison, whose business depended on direct current, fought back, not only with arguments, but with fear.
+
+Edison's company warned that alternating current, at its high voltages, was deadly. They were not entirely wrong, but the campaign went much further. An engineer named Harold Brown, quietly supported by Edison's allies, gave public demonstrations in which animals were killed with alternating current, to show how dangerous it was.
+
+[MUSIC SWELLS]
+
+The campaign reached its darkest point when New York State adopted a new method of execution, the electric chair. Edison's supporters made sure it used a Westinghouse alternating current generator, hoping the public would link Westinghouse's name with death. The first execution, in August 1890, went badly, and newspapers reported it in horrifying detail. Westinghouse remarked bitterly that it would have been done better with an axe.
+
+CHAPTER 5: THE LIGHTS OF CHICAGO
+
+Despite the fear, alternating current kept winning, because it simply worked better and cost less. Even Edison's own investors were losing patience. In 1892, Edison's company was merged with a rival to form General Electric, and Edison's name was dropped from it. The new company soon began building alternating current systems too.
+
+The turning point came in 1893, at the World's Columbian Exposition in Chicago, a great world fair celebrating four hundred years since Columbus reached the Americas. Westinghouse won the contract to light it, offering a much lower price than General Electric. When President Grover Cleveland pressed a button to open the fair, around a hundred thousand electric lamps blazed into light. Millions of visitors walked through the glowing "White City", and many saw electric light for the first time.
+
+It was a spectacular advertisement for alternating current.
+
+CHAPTER 6: THE POWER OF NIAGARA
+
+The final victory came at Niagara Falls. For years, engineers had dreamed of using the enormous power of the falls to produce electricity. In 1893, an international commission chose Westinghouse and Tesla's alternating current system for the project.
+
+The Adams Power Plant opened at Niagara in 1895, with huge generators driven by the rushing water. On the sixteenth of November, 1896, electricity was sent along wires to the city of Buffalo, about forty kilometres away, to power streetlights and trams. It was something direct current could never have done. Soon, power from Niagara was flowing to factories and homes across the region.
+
+The war of the currents was over. Alternating current had won, and it became the standard for electrical grids around the world.
+
+CONCLUSION
+
+The three men's stories ended very differently. Edison went on to other inventions, including the film camera and better batteries, and died in 1931 as one of the most celebrated people in America. Westinghouse built a huge business, but lost control of it in a financial crisis. Tesla continued to invent, dreaming of wireless power for the whole world, but he lost his money and died alone and poor in a New York hotel room in 1943. Today, his fame has grown far beyond what he enjoyed in life.
+
+There is one final twist. Edison's direct current never disappeared. It powers every phone, laptop and battery, and today, the most advanced power lines carry electricity over thousands of kilometres using high-voltage direct current.
+
+The battle is long over. But every time you flick a switch, you are using the winner, and charging your phone with the loser.

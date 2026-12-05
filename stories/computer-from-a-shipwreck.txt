@@ -1,5 +1,5 @@
 topic: Ancient mysteries
-version: 1
+version: 2
 
 The Computer From a Shipwreck
 The Antikythera mechanism, a machine two thousand years ahead of its time
@@ -8,18 +8,58 @@ The Antikythera mechanism, a machine two thousand years ahead of its time
 
 CHAPTER 1: TREASURE ON THE SEABED
 
-In 1900, a group of sponge divers sheltering from a storm near the Greek island of Antikythera discovered an ancient shipwreck. Over the following months they recovered bronze statues, glassware and pottery from a Roman-era ship that had sunk around 70 BC.
+In the spring of 1900, a small boat of Greek sponge divers was sailing home from the coast of North Africa when a storm forced them to take shelter beside a rocky island called Antikythera, between the Greek mainland and Crete.
 
-Among the finds were a few shapeless lumps of corroded bronze and wood. At first, nobody paid them much attention.
+When the weather calmed, one of the divers went down to look for sponges on the seabed, about forty-five metres below. He came back up within minutes, shaking and terrified. He said he had seen a heap of dead bodies, with horses, lying on the bottom of the sea.
 
-CHAPTER 2: A GEAR WHEEL
+The captain, Dimitrios Kontos, went down to see for himself. He returned holding the bronze arm of a statue. The "bodies" were ancient statues of bronze and marble, scattered across the wreck of a Roman-era ship that had sunk more than two thousand years earlier.
 
-In 1902, the archaeologist Valerios Stais noticed something extraordinary in one of the lumps: a gear wheel. Ancient machines with precise gears were thought not to exist, and many experts doubted the object could really be so old.
+CHAPTER 2: THE FIRST GREAT UNDERWATER DIG
 
-In the twentieth century, the physicist Derek de Solla Price studied the fragments with X-rays and argued that they formed a calculating device. Since 2005, detailed scans have revealed at least thirty bronze gears and thousands of tiny inscriptions inside.
+The divers reported their find to the Greek government, and in late 1900, with help from the Greek navy, they began to recover the treasure. It was the first major underwater archaeological excavation in history.
 
-CHAPTER 3: THE UNIVERSE IN A BOX
+The work was extremely dangerous. The divers wore heavy canvas suits and copper helmets, breathing air pumped down from the surface. At that depth, they could stay down for only a few minutes at a time, and nobody yet understood the dangers of rising too quickly. One diver died, and two others were left paralysed.
 
-The mechanism was a kind of analogue computer. Turning a handle moved dials that showed the positions of the sun and moon, the phases of the moon, and the dates of future eclipses. It even tracked the four-year cycle of the ancient Olympic Games.
+But the treasures they brought up were astonishing: bronze statues, including a beautiful young man now known as the Antikythera Youth, marble figures, fine glassware, pottery and coins. The coins and pottery suggested that the ship had sunk around seventy or sixty years before the birth of Christ, probably carrying luxury goods from the Greek world to wealthy Romans in Italy.
 
-Nothing as complex is known again for more than a thousand years, until the astronomical clocks of medieval Europe. Who built it, and how many others existed, remains one of archaeology's great mysteries.
+CHAPTER 3: A GEAR WHEEL
+
+Among the finds was a shapeless lump of corroded bronze and wood, about the size of a shoebox. Nobody paid it much attention. It was taken to the National Archaeological Museum in Athens and left in storage while experts focused on the statues.
+
+As it dried out, the lump began to crack and split apart. On the seventeenth of May, 1902, an archaeologist named Valerios Stais was examining the pieces when he noticed something extraordinary. Embedded in the bronze was a gear wheel, with precisely cut triangular teeth.
+
+This made no sense. Gear wheels of this complexity were not supposed to exist in the ancient world. Some experts suggested that the object must be much more recent, perhaps something that had fallen into the sea later and landed on the wreck by chance. For half a century, the mystery remained unsolved.
+
+CHAPTER 4: GEARS FROM THE GREEKS
+
+In the 1950s, a British historian of science named Derek de Solla Price began to study the fragments. Working with a Greek scientist, Charalambos Karakalos, he used X-rays and gamma rays to look inside the corroded metal, revealing gears hidden beneath the surface.
+
+In 1974, Price published a study called "Gears from the Greeks". He argued that the device was a kind of calculating machine, designed to show the movements of the Sun and Moon. Many scholars were sceptical. It seemed too advanced to be true.
+
+[MUSIC SWELLS]
+
+The real breakthrough came in 2005, when an international team of scientists, including the astronomer Mike Edmunds and the mathematician Tony Freeth, brought powerful new imaging equipment to Athens. Using X-ray scanning, they built detailed three-dimensional pictures of the inside of each fragment. They counted the teeth on every gear. And they discovered thousands of tiny letters engraved on the mechanism, hidden for two thousand years. These inscriptions were, in effect, an instruction manual.
+
+CHAPTER 5: THE UNIVERSE IN A BOX
+
+Today, we know that the Antikythera mechanism was a hand-powered model of the heavens, made of at least thirty interlocking bronze gears, housed in a wooden case. By turning a handle on the side, the user could move forwards or backwards in time and see what the sky would look like on any chosen date.
+
+On the front, pointers showed the position of the Sun and Moon against the stars of the zodiac, and the date in the Egyptian calendar of three hundred and sixty-five days. A small rotating ball, half silver and half dark, showed the phases of the Moon. Researchers believe it also showed the positions of the five planets known to the ancient Greeks: Mercury, Venus, Mars, Jupiter and Saturn.
+
+On the back, two spiral dials tracked long astronomical cycles. One followed a nineteen-year cycle that linked the solar year to the months of the Moon. The other predicted eclipses of the Sun and Moon, following a cycle of eighteen years. A smaller dial even showed the timing of the great athletic games of Greece, including the Olympic Games.
+
+CHAPTER 6: A PIN IN A SLOT
+
+The most remarkable feature is a tiny piece of engineering called a pin-and-slot mechanism. The ancient Greek astronomer Hipparchus had discovered that the Moon does not move across the sky at a steady speed. It speeds up and slows down during each month.
+
+The mechanism reproduced this. Two gears were mounted slightly off centre from one another, connected by a pin sliding in a slot, so that one turned at a constantly changing speed. In this way, a machine of bronze captured an irregular motion of the heavens with remarkable accuracy.
+
+Who made it? Nobody knows for certain. The design may come from a tradition of instrument makers linked to great scientists like Archimedes, who, according to the Roman writer Cicero, built a similar device showing the motions of the Sun, Moon and planets. Some scholars suggest it was made on the island of Rhodes, a famous centre of astronomy. Its date is also debated, but it was probably built in the second century before Christ.
+
+CONCLUSION
+
+The Antikythera mechanism is often called the world's first computer. It was not a computer in the modern sense, but it was an analogue calculating machine, using gears to model the world. Nothing of similar complexity is known to have survived from the following thousand years. Mechanical astronomical clocks of comparable sophistication did not appear in Europe until the Middle Ages.
+
+Its fragments now rest in the National Archaeological Museum in Athens, where visitors can see the worn green bronze and the tiny teeth of its gears.
+
+It reminds us that the ancient world was more inventive than we often imagine, and that much of what it knew has simply been lost. A single box, rescued by chance from the bottom of the sea, rewrote the history of technology. We can only wonder what else is still waiting down there in the dark.

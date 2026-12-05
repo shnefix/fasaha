@@ -1,29 +1,69 @@
 topic: History
-version: 1
+version: 2
 
 The Press That Changed the World
 How a goldsmith from Mainz made knowledge cheap
 
 [NARRATOR: lively and confident. The rhythmic clank of a wooden press.]
 
-CHAPTER 1: A WORLD OF SCARCE BOOKS
+CHAPTER 1: A WORLD OF HANDWRITTEN BOOKS
 
-Before the middle of the fifteenth century, every book in Europe had to be copied by hand. A single Bible could occupy a skilled scribe for many months, and the finished volume was so valuable that libraries sometimes chained their books to the shelves.
+Imagine a world where every book has been copied by hand. Not typed, not printed, but written out letter by letter, line by line, by a scribe hunched over a desk in flickering candlelight.
 
-Knowledge, as a result, was scarce and expensive. It belonged largely to monasteries, universities and the wealthy. For most people, the written word was something they might glimpse in church but would never own.
+That was Europe at the beginning of the fifteenth century. A single Bible could take a skilled scribe more than a year to complete. Books were so precious that libraries chained them to their shelves. A modest collection of a few dozen volumes was a sign of enormous wealth, and most people would never own a book in their lives.
 
-CHAPTER 2: THE GENIUS OF THE SMALL PIECE
+Knowledge, in other words, was scarce, slow and expensive. It travelled at the speed of a quill. And every copy introduced new mistakes, as tired scribes skipped lines or misread words, so that texts slowly drifted from their originals like a message whispered down a long line of people.
 
-Around 1440, a goldsmith in Mainz named Johannes Gutenberg began experimenting with a new approach. Printing itself was not new; carved wooden blocks had been used for centuries, and movable type had already been invented in China and Korea. Gutenberg's achievement was to combine several innovations into a system that was fast, durable and practical.
+Into this world, around the year 1400, a boy was born in the German city of Mainz. His name was Johannes Gensfleisch zur Laden zum Gutenberg, and he would change everything.
 
-He devised a hand mould for casting individual metal letters quickly and identically, an alloy that melted easily yet held its shape, an oil-based ink that clung to metal, and a press adapted from those used to make wine. Each letter could be arranged, printed, and then reused, again and again.
+CHAPTER 2: THE SECRET ENTERPRISE
 
-Around 1455, his workshop completed the famous Gutenberg Bible. Its pages are so beautifully made that they still astonish visitors to the museums where surviving copies are kept.
+Gutenberg trained as a goldsmith and metalworker, a craft that taught him how to cast metal with precision. Political troubles forced him to leave Mainz, and in the 1430s he was living in Strasbourg, where he became involved in a curious business venture.
 
-CHAPTER 3: AN EXPLOSION OF IDEAS
+Pilgrims were preparing to visit the city of Aachen, where holy relics would be displayed. Many believed that a small polished mirror, held up to catch the light of the relics, could capture some of their sacred power. Gutenberg and his partners planned to mass-produce these mirrors.
 
-The technology spread with remarkable speed. Within fifty years, printing presses were operating in hundreds of European towns, and millions of books had been produced. Prices fell dramatically, and reading began to spread beyond the elite.
+But court records from 1439, from a lawsuit after one partner died, hint at something more mysterious. Witnesses spoke of a secret "art and enterprise", of a press, of metal pieces and of forms that had to be hidden away. Historians believe Gutenberg was already experimenting with printing. He was a man with a big idea, and he guarded it jealously.
 
-The consequences were profound. Scientists could share their findings precisely, without the errors that crept into hand-copied texts. Reformers could spread their arguments faster than authorities could suppress them. Languages became more standardised as printers settled on common spellings.
+CHAPTER 3: THE THOUSAND LITTLE INVENTIONS
 
-It is no exaggeration to say that the modern world, with its science, its debates and its universal schooling, was set in motion by a few thousand small pieces of metal arranged in a wooden frame.
+Printing itself was not new. In China, a craftsman named Bi Sheng had made movable type from baked clay around the year 1040, and in Korea, a Buddhist text was printed with metal type in 1377. Europeans had long printed simple images from carved wooden blocks.
+
+Gutenberg's genius lay in combining many separate improvements into one practical system. The heart of it was a hand mould, a clever adjustable device that allowed a worker to cast individual metal letters quickly and identically, by the thousand. He developed a special alloy of lead, tin and antimony that melted easily, cooled quickly and was tough enough to survive repeated pressing.
+
+He needed a new kind of ink, too. The watery inks of scribes simply ran off metal, so he created an oil-based ink, closer to the varnish used by painters. And for the press itself, he adapted the heavy screw presses that the farmers of the Rhine valley used for squeezing grapes into wine. Each invention was modest. Together, they were revolutionary.
+
+CHAPTER 4: THE BIBLE
+
+Back in Mainz by 1448, Gutenberg needed money, a great deal of it. He borrowed heavily from a wealthy merchant named Johann Fust and set to work on the most ambitious project imaginable: a complete Latin Bible.
+
+The result, finished around 1455, was breathtaking. Its pages were arranged in two columns of forty-two lines, set in a dense, elegant script that imitated the finest handwriting. Around a hundred and eighty copies were made, some on paper and some on vellum, a fine material made from calfskin. A future pope, who saw sample pages at a fair in Frankfurt, wrote that the lettering was so neat and clear that it could be read without glasses.
+
+[MUSIC SWELLS]
+
+And yet, at the very moment of triumph, disaster struck. In 1455, Fust sued Gutenberg for the return of his loans. He won, and he took over much of the workshop, its equipment and its skilled assistant, Peter Schöffer. The man who had launched the printing revolution watched others profit from it.
+
+CHAPTER 5: THE FIRE SPREADS
+
+Gutenberg's invention could not be contained. In 1462, Mainz was attacked and sacked during a bitter struggle between two rival archbishops. Printers fled the burning city, and they carried their secret skills across Europe like seeds on the wind.
+
+Within a few decades, printing presses were operating in more than two hundred towns. In Venice, the scholar and printer Aldus Manutius produced elegant, affordable pocket-sized editions of the classics and introduced the sloping letters we still call italic. In 1476, William Caxton set up the first press in England, in the shadow of Westminster Abbey.
+
+By 1500, European presses had produced millions of books. The price of knowledge collapsed. A book that had once been a luxury for princes and monasteries was now within reach of lawyers, merchants, teachers and students.
+
+As for Gutenberg, the new archbishop of Mainz eventually granted him a modest pension and an honorary place at court, with an annual allowance of grain, wine and clothing. He died in February 1468, probably with little idea of how profoundly he had reshaped the world.
+
+CHAPTER 6: AN EXPLOSION OF IDEAS
+
+The consequences were enormous and often unexpected. In 1517, a monk named Martin Luther wrote ninety-five arguments against the sale of indulgences by the Church. In earlier times, his complaint might have remained a local quarrel. Instead, printers seized on it. Within weeks, copies were circulating across Germany, and within a few years, Luther had become the most published author in Europe. The Protestant Reformation, which split Western Christianity, was powered by the printing press.
+
+Science was transformed, too. When Copernicus published his argument that the Earth moves around the sun, in 1543, hundreds of identical copies allowed scholars across Europe to study exactly the same text, with the same diagrams and the same figures. Mistakes could be spotted, corrected and improved in the next edition. Knowledge could finally accumulate instead of decaying.
+
+Even language changed. Printers wanted to sell to as many readers as possible, so they gradually settled on standard spellings and grammar, helping to shape the national languages of Europe.
+
+CONCLUSION
+
+Of Gutenberg's great Bible, around fifty copies survive today, treasured in libraries from Mainz to Washington. They are among the most valuable books on Earth.
+
+But his true legacy is not any single volume. It is the idea that knowledge can be copied cheaply, accurately and endlessly, and placed in the hands of ordinary people. Every newspaper, every textbook, even the screen you might be reading from now, descends from that idea.
+
+A goldsmith from Mainz died in relative obscurity, outmanoeuvred by his creditors. Yet the clank of his wooden press still echoes, because once knowledge learned to travel, it never stopped.

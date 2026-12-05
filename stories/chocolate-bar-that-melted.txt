@@ -1,25 +1,67 @@
 topic: Everyday inventions
-version: 1
+version: 2
 
 The Chocolate Bar That Melted
 How a radar engineer discovered a new way to cook
 
 [NARRATOR: light and amused. A humming laboratory, a soft pop.]
 
-CHAPTER 1: A STICKY POCKET
+CHAPTER 1: THE BOY WHO TAUGHT HIMSELF
 
-In 1945, an engineer named Percy Spencer was working for the American company Raytheon. During the Second World War, Raytheon built magnetrons, the devices that produce the microwaves used in radar.
+Percy Spencer was born in 1894 in the state of Maine, in the north-east of the United States. His father died when he was a baby, and his mother left soon afterwards. He was raised by an aunt and uncle on a poor farm, and when he was seven, his uncle died too.
 
-One day, Spencer was standing near a working magnetron when he noticed something odd. The chocolate bar in his pocket had melted. Other people had felt warmth near radar equipment, but Spencer was curious enough to find out why.
+At the age of twelve, Percy left school to work, first in a spool mill, and then in a paper mill. When he heard that the mill was going to install electricity, which was still a new and mysterious technology, he taught himself how it worked, and became one of the few people in the area who could install and repair it.
 
-CHAPTER 2: POPCORN AND AN EGG
+At eighteen, after hearing about the radio operators on board the Titanic, he joined the United States Navy to learn about wireless communication. He studied textbooks at night while on watch, teaching himself mathematics, chemistry and physics. He never finished primary school, yet he became one of the most respected engineers in America.
 
-He tried an experiment. He placed some popcorn kernels near the magnetron, and they began to pop around the laboratory. Then he tried an egg, which, according to the story, exploded in the face of a colleague.
+CHAPTER 2: THE HEART OF RADAR
 
-Spencer realised that microwaves make the water molecules inside food vibrate rapidly, and this movement creates heat. The food is warmed from the inside, rather than by flames or hot air from outside.
+In the 1920s, Spencer joined a small electronics company in Massachusetts called Raytheon. By the time the Second World War began, he was one of its leading engineers.
 
-CHAPTER 3: FROM GIANT TO KITCHEN
+During the war, Britain and the United States were racing to improve radar, a technology that uses radio waves to detect enemy planes and ships. At the heart of the best radar systems was a device called a magnetron, a small but powerful tube that produces microwaves, a type of radio wave with a very short wavelength.
 
-In 1947, Raytheon sold the first microwave oven. It was called the Radarange, and it was nearly as tall as a person and weighed about as much as a small piano. It cost thousands of dollars and was used mostly in restaurants, ships and railway carriages.
+Magnetrons were difficult to make. Each one had to be carefully machined by skilled workers, and only a handful could be produced each day. Spencer found a cleverer way to build them, using stamped metal sheets joined together. Raytheon's production rose from around seventeen magnetrons a day to more than two and a half thousand. The company built most of the magnetrons used by the Allies during the war, and Spencer was honoured by the Navy for his work.
 
-It took another twenty years for smaller, cheaper models to fit on a kitchen counter. Today, hundreds of millions of homes have one, all thanks to an engineer who wondered why his chocolate had melted.
+CHAPTER 3: A STICKY POCKET
+
+One day, around 1945, Spencer was standing in front of a working magnetron when he noticed something odd. The chocolate and peanut bar in his trouser pocket had melted into a sticky mess.
+
+Other people had noticed strange heating effects around radar equipment. Some engineers even warmed their hands near the machines. But Spencer was curious. Why had the chocolate melted, when he had felt nothing at all?
+
+He decided to experiment. He sent a colleague out for a bag of popcorn kernels and held them near the magnetron. Within moments, they began to pop and scatter across the laboratory.
+
+[MUSIC SWELLS]
+
+The next morning, he tried an egg. He placed it in a kettle with a hole cut in the side and directed the microwaves at it. A curious colleague leaned in to have a closer look, just as the egg exploded, splattering hot yolk across his face. Spencer had discovered that microwaves could cook food, and very, very quickly.
+
+CHAPTER 4: HOW IT WORKS
+
+What Spencer had found was a new way of heating. A traditional oven heats the air around food, and the heat slowly travels inwards from the surface. Microwaves work differently. They pass into the food and make its water molecules spin and jostle back and forth billions of times every second. This movement creates friction, and friction creates heat.
+
+Because microwaves reach a few centimetres into the food at once, cooking can be much faster. And because the oven's metal walls reflect the microwaves back inside, and a metal mesh in the door blocks them from escaping, the waves stay where they are needed. Your hand on the outside of the door feels nothing, just as Spencer felt nothing while his chocolate melted.
+
+Raytheon filed a patent for cooking food with microwaves on the eighth of October, 1945. As with all patents he filed for the company, Spencer received a small one-off payment of two dollars.
+
+CHAPTER 5: THE GIANT IN THE KITCHEN
+
+The first commercial microwave oven, launched in 1947, was called the Radarange. It looked nothing like the ovens we know today. It stood about one and three quarter metres tall, weighed around three hundred and forty kilograms, and needed water pipes to keep the magnetron cool. It cost about five thousand dollars, as much as a new house in some parts of America.
+
+Only restaurants, hospitals, ships and railway carriages could use such a machine. Some were used to heat meals for travellers on trains, or to warm food in hospital kitchens.
+
+Many people were suspicious of cooking with invisible waves. Chefs complained that meat did not brown properly, and there were fears that microwaves might be dangerous. Engineers kept working to make the ovens smaller, safer and cheaper. The first home model appeared in 1955, but it was still large and expensive, and few families bought one.
+
+CHAPTER 6: FROM GIANT TO COUNTERTOP
+
+The breakthrough came in 1967, when Raytheon, which had bought a home appliance company called Amana, launched a microwave oven small enough to sit on a kitchen counter. It cost just under five hundred dollars. Engineers in Japan, meanwhile, developed smaller and cheaper magnetrons, bringing prices down further.
+
+In the 1970s and 1980s, microwave ovens spread rapidly through homes, especially as more families had two working parents and less time to cook. Food companies began producing ready meals designed for the microwave, and microwave popcorn became a favourite snack, a fitting tribute to Spencer's second experiment.
+
+Today, the vast majority of homes in many countries own a microwave oven. It reheats leftovers, defrosts frozen food, and warms millions of cups of forgotten coffee every day.
+
+CONCLUSION
+
+Percy Spencer retired from Raytheon as a senior vice president and a member of the board of directors. He received an honorary doctorate, and more than three hundred patents carry his name. He died in 1970.
+
+His great discovery was, in one sense, an accident. But accidents happen to many people. What mattered was that Spencer noticed something strange and asked why, instead of simply cleaning his pocket and carrying on.
+
+The boy who left school at twelve turned a weapon of war into one of the most familiar machines in the home. And every time a microwave beeps in a kitchen somewhere, it carries a small echo of a melted chocolate bar.

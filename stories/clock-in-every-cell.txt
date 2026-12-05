@@ -1,29 +1,69 @@
 topic: Science
-version: 1
+version: 2
 
 The Clock in Every Cell
 How our bodies keep time, and what happens when we ignore them
 
 [NARRATOR: calm and gentle. The slow ticking of a clock.]
 
-CHAPTER 1: A DAILY RHYTHM
+CHAPTER 1: THE PLANT IN THE CUPBOARD
 
-Almost every living thing on Earth, from bacteria to blue whales, follows a daily rhythm. Plants open their leaves in the morning and fold them at night. Many animals become active at dawn or dusk. Humans grow sleepy in the evening and alert in the morning.
+In 1729, a French astronomer named Jean-Jacques d'Ortous de Mairan became curious about a plant on his windowsill. It was a mimosa, a delicate plant whose leaves open towards the sun during the day and fold up at night. Everyone assumed the plant was simply responding to light.
 
-These patterns are called circadian rhythms, from the Latin for "about a day". Remarkably, they persist even without any clues from the outside world. In experiments where volunteers lived for weeks without daylight or clocks, they continued to sleep and wake on a cycle of roughly twenty-four hours.
+De Mairan decided to test the idea. He shut the plant away in a dark cupboard, where it could not see the sun at all. To his surprise, the leaves kept opening each morning and closing each evening, almost exactly on schedule, as if the plant could feel the day passing in total darkness.
 
-CHAPTER 2: THE MOLECULES OF TIME
+He reported his observation briefly and then returned to astronomy. But he had stumbled upon one of the deepest secrets of living things. The plant was not merely reacting to the world outside. Somewhere inside it, a clock was ticking.
 
-For a long time, how this internal clock worked was a mystery. The answer came from fruit flies. Three American scientists, Jeffrey Hall, Michael Rosbash and Michael Young, identified a gene that controls the daily rhythm and showed how it works.
+CHAPTER 2: THE MAN IN THE CAVE
 
-The gene produces a protein that slowly builds up inside the cell during the night. When enough has accumulated, it switches off its own production. As the protein breaks down during the day, the gene switches on again, and the cycle repeats. In 2017, the three scientists were awarded the Nobel Prize for their discovery.
+For two centuries, the idea of an internal clock remained a curiosity. Then, in the twentieth century, scientists began testing it on the most complicated subject of all: themselves.
 
-Similar clocks tick in almost every cell of the human body, coordinated by a master clock in the brain that is reset each day by light.
+In July 1962, a young French cave explorer named Michel Siffre descended into an underground glacier in the Alps and stayed there, alone, with no watch, no daylight and no way of knowing the time. He ate when he was hungry and slept when he was tired, telephoning his team on the surface each time he woke up.
 
-CHAPTER 3: OUT OF SYNC
+When his team finally told him the experiment was over, in mid-September, Siffre was astonished. He believed it was still August. He had lost track of almost a month. Yet his body had not been chaotic. It had kept a steady rhythm of sleeping and waking that ran on a cycle of slightly more than twenty-four hours. Without the sun to reset it each day, his inner clock had simply drifted, like a watch that runs a little slow.
 
-When our habits clash with this internal timing, we feel it. Jet lag is the most familiar example: the body's clock is still set to the old time zone, and it takes several days to adjust.
+The rhythm had a name, coined a few years earlier by the scientist Franz Halberg: circadian, from the Latin circa diem, meaning "about a day".
 
-People who work night shifts face a similar mismatch over much longer periods, and research has linked long-term shift work to a higher risk of various health problems. Even late nights spent staring at bright screens can delay the clock and make it harder to fall asleep.
+CHAPTER 3: THE MASTER CLOCK
 
-The lesson is simple, if not always easy to follow. Morning light, regular sleep and darker evenings help keep our clocks in harmony. Our bodies, it turns out, have been keeping time far longer than any watch.
+Where was this clock? The answer lies deep in the brain, just above the place where the nerves from the two eyes cross. There, in a region called the hypothalamus, sits a tiny cluster of around twenty thousand nerve cells, smaller than a grain of rice. Scientists call it the suprachiasmatic nucleus, a mouthful that simply describes its location.
+
+This little cluster acts as the body's master clock, a conductor keeping an orchestra in time. Each morning, light entering the eyes sends a signal that resets it, keeping it in step with the sun. In the evening, as darkness falls, it prompts a gland in the brain to release melatonin, a hormone that tells the body that night has come and it is time to prepare for sleep.
+
+Remarkably, some of the cells that detect this light are not used for vision at all. They contain a special light-sensitive pigment and report only one thing to the brain: whether it is day or night. Even some people who are completely blind can still have their body clocks reset by sunlight.
+
+CHAPTER 4: THE GENES THAT TELL TIME
+
+But how can a clump of cells possibly count the hours? The answer came from an unlikely source: the fruit fly.
+
+In the early 1970s, scientists discovered fruit flies with strange daily rhythms. Some ran on a short day, others on a long one, and some had no rhythm at all. The cause was a single gene, which they named period.
+
+In the 1980s and 1990s, three American scientists, Jeffrey Hall, Michael Rosbash and Michael Young, revealed how it works. The period gene contains instructions for making a protein. As the protein builds up inside the cell during the night, it switches off its own gene. Then, gradually, the protein breaks down, the gene switches back on, and the cycle begins again. The whole loop takes about twenty-four hours: a molecular clock built from a beautiful feedback loop.
+
+[MUSIC SWELLS]
+
+And it is not only in the brain. Almost every cell in the human body carries its own clock, in the liver, the heart, the lungs and the skin. The master clock keeps them synchronised. In 2017, Hall, Rosbash and Young were awarded the Nobel Prize for showing how life keeps time.
+
+CHAPTER 5: WHEN THE CLOCKS FALL OUT OF STEP
+
+Our inner clocks evolved over millions of years in a world lit by the sun and darkened by night. In just over a century, we have overturned that world with electric light, night shifts, glowing screens and flights across time zones.
+
+Jet lag is the most familiar result. Fly from London to New York and the sun tells your brain it is morning, while your liver and stomach still believe it is the middle of the afternoon. Your body becomes a house full of clocks all showing different times.
+
+For people who work through the night, the confusion can last for years. Long-term night-shift work has been linked to a higher risk of heart disease, diabetes and depression, and in 2007 the World Health Organization's cancer agency classified it as a probable cause of cancer. Even the small shift to daylight saving time in spring, when clocks jump forward by just one hour, is followed by a noticeable rise in heart attacks and road accidents in the days afterwards.
+
+CHAPTER 6: LARKS, OWLS AND SLEEPY TEENAGERS
+
+Not everyone's clock runs on the same schedule. Some people, nicknamed larks, wake early and full of energy. Others, the owls, come alive late in the evening. These differences, called chronotypes, are partly written in our genes.
+
+They also change with age. Around puberty, the body clock shifts later, which is why teenagers often struggle to fall asleep before eleven at night and to wake up early. It is not simply laziness. Their biology is genuinely running on a later schedule.
+
+The German scientist Till Roenneberg coined a term for the conflict between our inner clocks and our alarm clocks: social jet lag. Millions of people, he found, live as though they fly across several time zones every weekend, sleeping late on Saturday and forcing themselves awake on Monday. When schools in Seattle moved their start time about an hour later in 2016, researchers found that students slept more, attended more classes and earned better grades.
+
+CONCLUSION
+
+For most of history, people lived by the sun without thinking about it. Now we know that every cell in our bodies carries a memory of the turning Earth, a rhythm built into the chemistry of life itself.
+
+We cannot switch these clocks off, but we can work with them. Morning light, regular sleep, darker evenings and meals at sensible hours all help keep the orchestra in tune.
+
+De Mairan's mimosa, opening its leaves in the darkness of a cupboard, was telling us something three centuries ago that we are only now learning to hear. Life does not simply exist in time. It keeps time, quietly, in every cell.

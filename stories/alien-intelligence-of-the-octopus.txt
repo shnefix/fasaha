@@ -1,27 +1,65 @@
 topic: Nature
-version: 1
+version: 2
 
 The Alien Intelligence of the Octopus
 A clever mind that evolved along a completely different path
 
 [NARRATOR: playful and intrigued. Gentle bubbling water.]
 
-CHAPTER 1: A DIFFERENT KIND OF MIND
+CHAPTER 1: THE MYSTERY OF THE DARK AQUARIUM
 
-When we think of intelligent animals, we usually picture our close relatives: chimpanzees, dolphins, perhaps crows. The octopus belongs to a very different branch of life. It is a mollusc, a relative of snails and clams, and our last common ancestor with it lived more than five hundred million years ago.
+In 2008, the staff of the Sea Star Aquarium in the German town of Coburg faced a baffling problem. Night after night, the electricity in the building was failing. Lights went out, pumps stopped, and the water in the tanks began to warm dangerously. Electricians found nothing wrong with the wiring.
 
-Yet the octopus is remarkably clever. It can solve puzzles, open jars, navigate mazes and recognise individual people.
+So the staff took turns sleeping in the aquarium to catch the culprit. Eventually, they found him. It was Otto, the resident octopus. Apparently annoyed by a bright spotlight shining above his tank, he had climbed onto the rim and squirted a jet of water at the lamp, short-circuiting the power for the entire building.
 
-CHAPTER 2: THINKING WITH ITS ARMS
+Stories like this are surprisingly common. Octopuses have escaped from their tanks, crossed laboratory floors to raid neighbouring tanks for snacks, and returned home before morning, leaving keepers puzzled by disappearing fish. In 2016, an octopus named Inky slipped out of his enclosure at the National Aquarium of New Zealand, squeezed down a drainpipe and escaped to the open sea. Behind every tale is a creature of astonishing intelligence, and one that is profoundly unlike us.
 
-An octopus has around five hundred million neurons, comparable to many mammals. Strikingly, about two-thirds of them are located not in its brain but in its eight arms. Each arm can taste, touch and react on its own, almost as if it had a mind of its own.
+CHAPTER 2: A DIFFERENT ROAD TO A MIND
 
-Octopuses are also masters of disguise. Using special cells in their skin, they can change colour and texture in a fraction of a second, blending perfectly into rocks or coral, even though they are believed to be colour-blind.
+When we think of clever animals, we usually think of our close relatives: chimpanzees, dolphins, dogs, perhaps crows and parrots. All of them are vertebrates, animals with backbones, and they share a common ancestor with us that is at least a few hundred million years old.
 
-CHAPTER 3: ESCAPE ARTISTS
+The octopus belongs to a completely different branch of life. It is a mollusc, a relative of snails, clams and slugs. To find the last ancestor that octopuses and humans share, we must travel back around six hundred million years, to a time when that ancestor was probably a tiny, flat, worm-like creature with only the simplest nervous system.
 
-Aquarium keepers tell many stories of their ingenuity. In 2016, an octopus named Inky made headlines when he slipped out of his tank at the National Aquarium of New Zealand, crawled across the floor and escaped down a drainpipe to the sea.
+From that humble beginning, two separate paths of evolution led to large, complex brains: one to our own, and one to the octopus. The philosopher Peter Godfrey-Smith has said that meeting an octopus may be the closest we will come to meeting an intelligent alien. It is a mind that evolved twice, in two utterly different ways.
 
-Perhaps the most poignant fact about the octopus is how short its life is. Most species live only a year or two. All that intelligence is packed into a brief existence, without parents to teach them.
+CHAPTER 3: A BODY THAT THINKS
 
-Studying the octopus forces us to rethink what intelligence is. It shows that a sophisticated mind can arise more than once, in forms that are truly alien to our own.
+The octopus's body is as strange as its history. It has three hearts and blue blood, coloured by copper rather than iron. It has no bones at all, so it can squeeze through any gap larger than its hard beak, which is about the size of a pea in a small octopus.
+
+Most remarkable is its nervous system. An octopus has around five hundred million nerve cells, roughly as many as a dog. But about two-thirds of them are not in its head. They are in its arms. Each arm can taste what it touches, through thousands of sensitive suckers, and can make many decisions on its own. Scientists have observed arms reaching, grasping and exploring with surprising independence, as if each one had a small mind of its own.
+
+[MUSIC SWELLS]
+
+Imagine being able to think with your fingertips, or having eight assistants who report to you but sometimes act on their own initiative. That is, perhaps, a little like being an octopus.
+
+CHAPTER 4: MASTERS OF DISGUISE
+
+Octopuses are also among the greatest masters of disguise in nature. Their skin is covered in thousands of tiny colour cells, each controlled by muscles. In a fraction of a second, an octopus can change its colour, its pattern, and even the texture of its skin, raising bumps and spikes to match rocks, seaweed or coral.
+
+Strangely, most octopuses appear to be colour-blind. How they match their surroundings so perfectly remains a puzzle. One intriguing possibility is that their skin itself can detect light.
+
+Some species go even further. In 1998, divers in Indonesia discovered the mimic octopus, which impersonates other animals. It can flatten itself and glide along the seabed like a poisonous flatfish, spread its arms to look like a venomous lionfish, or hide six arms in a hole and wave the other two to imitate a sea snake. And in 2009, scientists filmed veined octopuses in Indonesia carrying coconut shells across the seabed, then assembling them into a shelter when danger appeared. It was one of the first clear examples of tool use by an invertebrate.
+
+CHAPTER 5: THE OCTOPUS WHO KNEW YOU
+
+Octopuses can solve puzzles, unscrew the lids of jars to reach food, and learn by watching other octopuses. Many keepers report that individual octopuses have distinct personalities: some shy, some bold, some playful.
+
+They also seem to recognise individual people. At a university laboratory in New Zealand, an octopus took a dislike to one particular member of staff. Every time this person walked past the tank, the octopus squirted a jet of cold water down the back of their neck. It treated everyone else perfectly calmly. In an experiment at the Seattle Aquarium, octopuses quickly learned to tell apart two people dressed in identical uniforms: one who fed them, and one who poked them with a bristly stick.
+
+And yet, despite all this intelligence, most octopuses live astonishingly short lives, often only a year or two. Females guard their eggs devotedly and then die soon after they hatch. One deep-sea octopus was observed guarding her eggs for four and a half years, the longest brooding period known for any animal, without ever leaving to feed.
+
+CHAPTER 6: DO OCTOPUSES FEEL?
+
+If octopuses are so intelligent, can they suffer? In 2021, the British government asked a team of experts, led by the philosopher Jonathan Birch, to review the evidence. They examined hundreds of studies and concluded that octopuses, along with crabs and lobsters, are sentient beings, capable of feeling pain and distress.
+
+The following year, the United Kingdom recognised octopuses as sentient in law. The decision has fuelled a fierce debate about plans to farm octopuses for food, which many scientists argue would cause great suffering to curious, solitary animals that need space and stimulation.
+
+Public affection for octopuses has grown, too. In 2020, the documentary My Octopus Teacher, about a South African filmmaker's year-long friendship with a wild octopus, won an Academy Award and moved millions of viewers around the world.
+
+CONCLUSION
+
+The octopus challenges our idea of what intelligence looks like. For a long time, we imagined that a clever mind must look like ours: a big brain in a skull, controlling an obedient body.
+
+The octopus offers a different answer. Its intelligence is spread throughout its body, short-lived and solitary, shaped by a life of hunting, hiding and escaping in the sea.
+
+If we ever meet intelligent life on another world, it may be stranger than anything we can imagine. But perhaps we should begin by looking more carefully at the alien already living in our own oceans, watching us, quite possibly, with the same curiosity with which we watch it.

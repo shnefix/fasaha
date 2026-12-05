@@ -1,27 +1,65 @@
 topic: Nature
-version: 1
+version: 2
 
 The Cities Under the Sea
 The fragile beauty of coral reefs
 
 [NARRATOR: bright, then sombre. The soft hiss of the ocean.]
 
-CHAPTER 1: BUILT BY TINY ANIMALS
+CHAPTER 1: THE YOUNG NATURALIST'S PUZZLE
 
-Coral reefs look like gardens of colourful rocks, but they are built by animals. Each coral is a colony of tiny creatures called polyps, which produce hard skeletons of limestone. Over thousands of years, these skeletons accumulate into vast structures.
+In 1836, near the end of his five-year voyage around the world aboard HMS Beagle, a young naturalist named Charles Darwin stood on the shore of the Cocos Keeling Islands in the Indian Ocean. Around him, a ring of low, sandy islands enclosed a calm, turquoise lagoon. Beyond the ring, the ocean plunged into darkness thousands of metres deep.
 
-The Great Barrier Reef off the coast of Australia is the largest of them all, stretching for more than two thousand kilometres. It is so large that it can be seen from space.
+The islands were made entirely of coral, the hard skeletons of tiny animals. Darwin knew that reef-building corals can only grow in shallow, sunlit water. So how could a ring of coral rise from the floor of such a deep ocean?
 
-CHAPTER 2: A CROWDED NEIGHBOURHOOD
+His answer was brilliant. The ring, called an atoll, had begun as a reef growing around the shores of a volcanic island. Over immense stretches of time, the volcano had slowly sunk beneath the waves, while the corals kept growing upwards towards the light. Eventually, the volcano disappeared completely, leaving only the living ring of coral behind. More than a century later, in the 1950s, scientists drilled deep into an atoll in the Pacific and finally struck volcanic rock, more than a kilometre beneath the coral. Darwin had been right.
 
-Reefs cover far less than one per cent of the ocean floor, yet they are home to roughly a quarter of all marine species. They are often compared to rainforests for their extraordinary diversity.
+CHAPTER 2: ANIMALS THAT BUILD CITIES
 
-The secret of their success lies in a partnership. Inside the coral's tissues live microscopic algae that use sunlight to produce food, sharing it with their host. The algae also give corals much of their brilliant colour.
+Coral reefs look like colourful rocks or strange underwater plants. In fact, they are built by animals. A coral is a colony of tiny creatures called polyps, each one a soft, tube-shaped body with a ring of tentacles, often no bigger than a grain of rice. Each polyp builds a cup-shaped skeleton of limestone around itself. Over thousands of years, millions of these skeletons pile up into enormous structures.
 
-CHAPTER 3: A WARNING IN WHITE
+The secret of their success is a remarkable partnership. Living inside the tissues of most reef-building corals are microscopic algae. Like plants, the algae use sunlight to make sugar, and they share most of it with their coral hosts. In return, the corals give them shelter and nutrients. The algae also provide many of the reef's brilliant colours.
 
-When the water becomes too warm, this partnership breaks down. Stressed corals expel their algae and turn ghostly white, a process known as bleaching. If temperatures return to normal quickly, corals can recover. If the heat lasts too long, they starve and die.
+This partnership allows corals to thrive in clear tropical waters that are naturally poor in nutrients. And the results can be colossal. The Great Barrier Reef, off the coast of Australia, stretches for more than two thousand kilometres. It is the largest structure built by living things on Earth, and it can be seen from space.
 
-In recent decades, mass bleaching events have become more frequent and more severe as the oceans warm. Scientists warn that the future of many reefs depends on how quickly the world reduces greenhouse gas emissions.
+CHAPTER 3: THE RAINFORESTS OF THE SEA
 
-Coral reefs have existed in various forms for hundreds of millions of years. Whether they flourish in the centuries to come may be decided in our own lifetime.
+Coral reefs cover only a tiny fraction of the ocean floor, far less than one percent. Yet they are home to around a quarter of all marine species. They are often called the rainforests of the sea.
+
+Every crack and crevice of a reef is crowded with life. Clownfish shelter among the stinging tentacles of anemones. Cleaner fish run underwater cleaning stations, where larger fish queue up to have parasites picked from their skin and teeth. Parrotfish crunch on dead coral with their beak-like teeth, and the sand they leave behind helps form the white beaches of tropical islands. Sharks, turtles, octopuses and countless shrimps, crabs and sea slugs make their homes in these underwater cities.
+
+[MUSIC SWELLS]
+
+Once a year, on certain nights after a full moon, many corals on the Great Barrier Reef release clouds of eggs and sperm at the same moment, in a mass spawning that looks like an underwater snowstorm in reverse. Scientists only discovered this spectacular event in the early 1980s.
+
+CHAPTER 4: WHY REEFS MATTER TO US
+
+Reefs are not only beautiful. Hundreds of millions of people depend on them. They provide fish for food and jobs in fishing and tourism. Their structures act as natural breakwaters, absorbing most of the energy of the waves before they reach the shore, protecting coastal towns from storms and erosion.
+
+Reefs are also a treasure chest for medicine. Chemicals found in reef creatures have led to new treatments, including painkillers and drugs used against cancer. Scientists believe many more remain to be discovered.
+
+And yet, despite their size and strength, coral reefs are surprisingly fragile. The partnership at their heart depends on conditions staying within narrow limits, and those limits are now being crossed.
+
+CHAPTER 5: WHEN THE CORALS TURN WHITE
+
+When the water becomes too hot, even by just one or two degrees above normal for a few weeks, the partnership between coral and algae breaks down. Stressed by the heat, the corals expel the algae living inside them. Without their colourful partners, their tissues become transparent, revealing the white skeleton beneath. This is called coral bleaching.
+
+Bleached corals are not dead, but they are starving. If the water cools quickly enough, the algae can return and the coral may recover. If the heat lasts too long, the coral dies, and soon it is covered in a fuzzy layer of seaweed.
+
+As the oceans have warmed, mass bleaching events have become more frequent and more severe. In 2016, a marine heatwave killed around a third of the corals across large parts of the Great Barrier Reef. Further mass bleaching followed in 2017, 2020, 2022 and 2024, when scientists declared the fourth global bleaching event on record, affecting reefs in dozens of countries. The oceans are also absorbing carbon dioxide from the air, becoming more acidic, which makes it harder for corals to build their skeletons.
+
+CHAPTER 6: THE GARDENERS OF THE REEF
+
+Around the world, scientists and volunteers are fighting to save the reefs. In Florida, the marine biologist David Vaughan made an accidental discovery. While moving a coral, he broke it into small pieces, and to his surprise, the tiny fragments grew far faster than the original colony. Today, coral gardeners grow thousands of fragments in underwater nurseries and plant them back onto damaged reefs.
+
+Other researchers are searching for corals that can survive hotter water, such as those in the Red Sea, which seem unusually resistant to heat. Some are even breeding stronger corals in laboratories, giving natural evolution a helping hand.
+
+But scientists agree that these efforts can only buy time. The most important step is to slow climate change itself. Scientific assessments warn that if the world warms by two degrees Celsius, almost all of today's tropical coral reefs could be lost.
+
+CONCLUSION
+
+For millions of years, tiny animals smaller than grains of rice have been quietly building some of the most magnificent structures on our planet, cities of limestone filled with colour and life.
+
+Darwin was amazed by the patience of the corals, growing slowly upwards as volcanoes sank beneath them. Now, for the first time, they face a change that is too fast for patience alone.
+
+The fate of the reefs is still being written. Whether these underwater cities survive this century may depend less on the corals themselves than on the choices made by the people living on land, far above the waves.

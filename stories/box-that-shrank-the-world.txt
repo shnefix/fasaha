@@ -1,5 +1,5 @@
 topic: Everyday inventions
-version: 1
+version: 2
 
 The Box That Shrank the World
 Malcom McLean and the humble shipping container
@@ -8,18 +8,58 @@ Malcom McLean and the humble shipping container
 
 CHAPTER 1: A TRUCK DRIVER WAITS
 
-In the 1930s, a young truck driver from North Carolina named Malcom McLean spent hours waiting at a port while workers unloaded his cargo by hand. Every sack, barrel and crate was lifted separately from the truck and carried on to the ship.
+In 1937, a young truck driver from North Carolina named Malcom McLean drove a load of cotton bales to a port in New Jersey. Then he had to wait. And wait.
 
-It was slow, expensive and easy for goods to be damaged or stolen. McLean wondered why the whole trailer could not simply be lifted on to the ship.
+He sat in his truck for hours, watching as teams of dock workers, called longshoremen, unloaded the trucks ahead of him one item at a time. They carried sacks, boxes, barrels and bales by hand, or lifted them in nets, and swung them up into the hold of a ship, where other workers stacked them carefully, piece by piece. The whole day passed before his cotton was loaded.
 
-CHAPTER 2: THE FIRST VOYAGE
+McLean later said that he thought, sitting there, how much simpler it would be if his whole truck trailer could just be lifted up and put on the ship, without anyone touching what was inside. It was a simple thought. It would take him almost twenty years to make it real, and when he did, it would transform the world.
 
-Twenty years later, McLean had built one of the largest trucking companies in America, and he decided to test his idea. In April 1956, an old tanker called the Ideal X sailed from Newark, New Jersey, to Houston, Texas, carrying fifty-eight metal boxes on its deck.
+CHAPTER 2: THE PROBLEM WITH PORTS
 
-The savings were enormous. Loading loose cargo cost more than five dollars a ton; loading containers cost only a few cents.
+For thousands of years, shipping goods had worked in much the same way. Every item was loaded and unloaded separately. A single ship might carry tens of thousands of different items: crates of whisky, sacks of coffee, rolls of paper, boxes of shoes.
 
-CHAPTER 3: ONE BOX FOR EVERYTHING
+This process, called break-bulk shipping, was slow and expensive. A ship could spend a week or more in port being loaded or unloaded, earning no money. Moving goods through the docks often cost more than carrying them across the ocean. And theft was common. Dock workers joked about their unofficial bonuses, and goods regularly disappeared on the way.
 
-For the system to work everywhere, containers needed to be the same size, so that any crane, ship, train or truck could handle them. In the 1960s, international standards were agreed, and McLean shared his designs so that others could use them.
+Meanwhile, McLean had become a very successful businessman. Starting with a single second-hand truck, he built one of the largest trucking companies in America. But his frustration with the docks never went away.
 
-Today, millions of containers cross the oceans every year, carrying everything from bananas to laptops. Because shipping became so cheap, factories could be on one side of the world and shoppers on the other. A simple steel box quietly made the global economy possible.
+CHAPTER 3: THE FIRST VOYAGE
+
+In the 1950s, America's roads were becoming crowded, and McLean had an idea: why not carry his trailers by sea along the coast, avoiding the traffic? At first, he planned to drive whole trucks onto ships. Then he realised that the wheels and engines wasted space. It would be better to separate the box from the wheels, and stack the boxes.
+
+In 1955, he sold his trucking company and bought a shipping company. He worked with an engineer named Keith Tantlinger to design strong steel boxes with special fittings at their corners, so they could be lifted by cranes, stacked on top of each other and locked together.
+
+[MUSIC SWELLS]
+
+On the twenty-sixth of April, 1956, a converted wartime oil tanker called the Ideal X left Port Newark in New Jersey, carrying fifty-eight steel containers on a platform built over her deck. Five days later, she arrived in Houston, Texas, where the containers were lifted straight onto waiting trucks. McLean calculated that loading cargo the old way cost almost six dollars per tonne. With containers, it cost about sixteen cents.
+
+CHAPTER 4: RESISTANCE
+
+Not everyone welcomed the container. Many shipping companies thought it was a passing fashion. Railways and other ports feared the competition. And the dock workers' unions understood immediately what it meant: if goods were packed into sealed boxes, far fewer workers would be needed to move them.
+
+They were right. Over the following decades, the number of dock workers fell dramatically. Old ports in the hearts of cities, such as Manhattan and the London Docklands, could not handle the huge new ships and cranes. They declined, while new container ports were built on open land elsewhere, at places like Port Elizabeth in New Jersey and Felixstowe in England. Whole communities built around the docks lost their way of life.
+
+There was another problem: every company used containers of different sizes, so a container from one company would not fit on another's ship or truck.
+
+CHAPTER 5: ONE BOX FOR EVERYTHING
+
+The answer was standardisation. In the 1960s, after years of argument, international agreements set standard sizes for containers, mainly lengths of twenty and forty feet, about six and twelve metres, along with standard corner fittings. McLean helped by making his company's patented designs freely available.
+
+Now a container could travel anywhere in the world: on a ship, then a train, then a truck, without ever being opened. Goods could be sealed at a factory in one country and not touched again until they reached a warehouse on another continent.
+
+During the Vietnam War in the 1960s, the American military struggled to supply its troops through crowded, chaotic ports. McLean's company used container ships to bring supplies quickly and efficiently. And on the way back, instead of returning empty, his ships stopped in Japan to collect goods for America. It was an early glimpse of the global trade that was to come.
+
+CHAPTER 6: THE GLOBAL FACTORY
+
+Containers made shipping so cheap that it became possible to make things almost anywhere. A shirt could be designed in one country, made from cotton grown in another and sewn in a third, then sold all over the world. The cost of shipping a television across the ocean became just a few dollars.
+
+Today, the largest container ships are about four hundred metres long, longer than four football pitches, and can carry around twenty-four thousand twenty-foot containers. Ports such as Shanghai and Singapore handle tens of millions of containers every year. Most of the clothes, electronics, toys and furniture in our homes spent part of their journey inside a steel box.
+
+The container has its costs too: lost jobs in old port cities, ships that burn huge amounts of fuel, and global supply chains that can break down when something goes wrong, as happened in 2021, when a single giant container ship got stuck in the Suez Canal for six days.
+
+CONCLUSION
+
+Malcom McLean died in 2001. On the morning of his funeral, container ships around the world sounded their horns in his honour.
+
+He did not invent the idea of putting goods in boxes. Others had tried it before. But he had the vision and determination to rebuild the whole system around it: the ships, the cranes, the ports and the trucks.
+
+The shipping container is perhaps the most unglamorous invention ever made, a plain metal box with no moving parts. Yet it shrank the world, and filled our shops with goods from every corner of it. All because a truck driver, tired of waiting, wondered if there was a better way.

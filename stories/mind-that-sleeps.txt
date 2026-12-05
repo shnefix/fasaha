@@ -1,27 +1,65 @@
 topic: Science
-version: 1
+version: 2
 
 The Mind That Sleeps
 What really happens in the hours we spend unconscious
 
 [NARRATOR: hushed and soothing. Soft rain against a window.]
 
-CHAPTER 1: A THIRD OF OUR LIVES
+CHAPTER 1: A THIRD OF A LIFETIME
 
-We spend roughly a third of our lives asleep. For much of history, this was seen as wasted time, a necessary interruption to the important business of being awake. Yet scientists now believe that sleep is one of the most active and essential things the brain does.
+If you live to the age of ninety, you will have spent around thirty years asleep. A third of your life, lying still in the dark, unaware of the world, defenceless against danger.
 
-In the 1950s, researchers in Chicago noticed that sleepers' eyes darted rapidly beneath their eyelids at certain times of the night. They called this stage rapid eye movement, or REM, sleep. When people were woken during it, they usually reported vivid dreams.
+From the point of view of evolution, that is an extraordinary risk. A sleeping animal cannot hunt, cannot eat, cannot care for its young and cannot run from predators. If sleep were not absolutely essential, nature would surely have got rid of it long ago. And yet almost every animal sleeps in some way, from elephants to fruit flies. Dolphins even sleep with one half of their brain at a time, so they can keep swimming and breathing.
 
-CHAPTER 2: THE NIGHTLY CYCLE
+For most of history, sleep was simply seen as a kind of switching off, the brain resting like an engine turned off for the night. Only in the twentieth century did scientists discover how wrong that was. The sleeping brain, it turns out, is extraordinarily busy.
 
-We now know that sleep moves through a series of stages in cycles of about ninety minutes. In deep sleep, brain waves become slow and powerful, and the body carries out repairs. In REM sleep, the brain becomes almost as active as when we are awake, while most of the body's muscles are temporarily paralysed, which stops us acting out our dreams.
+CHAPTER 2: THE DANCING EYES
 
-Both stages appear to play important roles in memory. During the night, the brain seems to replay and strengthen what we learned during the day, transferring it into long-term storage. Students who sleep after studying generally remember more than those who stay awake.
+In 1951, a graduate student at the University of Chicago named Eugene Aserinsky was studying sleep under the guidance of the famous researcher Nathaniel Kleitman. He was short of money and short of volunteers, so one night he brought his eight-year-old son, Armond, into the laboratory and attached electrodes to his head and around his eyes.
 
-CHAPTER 3: CLEANING THE BRAIN
+As the boy slept, the pens on the recording machine began to swing wildly, tracing rapid movements of the eyes, as if the boy were awake and looking around. Aserinsky at first thought his old machine was broken. But the pattern came again and again throughout the night.
 
-In 2013, research on mice suggested another remarkable function. During sleep, the spaces between brain cells appeared to widen, allowing fluid to flow through and wash away waste products that accumulate during the day. The finding is still being studied, but it hints that sleep may be, in part, a nightly cleaning cycle.
+When volunteers were woken during these periods, they nearly always reported vivid dreams. In 1953, Aserinsky and Kleitman published their discovery: a distinct stage of sleep, which they called rapid eye movement sleep, or REM sleep. Sleep was not a single state. It had a structure, a hidden architecture that nobody had suspected.
 
-Losing sleep has consequences. Even one bad night can impair attention, mood and judgement. Over the long term, chronic sleep deprivation has been linked to a range of health problems.
+CHAPTER 3: THE NIGHT'S JOURNEY
 
-So the next time you feel guilty about an early night, remember that sleep is not idleness. It is your brain doing some of its most important work.
+We now know that a night's sleep is a journey through repeating cycles, each lasting about ninety minutes. We drift first into light sleep, then sink into deep sleep, when brain waves become slow and powerful, breathing deepens and the body repairs itself. Then the brain rises again into REM sleep, where most vivid dreaming happens.
+
+During REM sleep, the brain is almost as active as when we are awake. Yet the body is paralysed, the muscles switched off by signals from the brainstem. This paralysis protects us from acting out our dreams. In the 1960s, the French scientist Michel Jouvet showed that cats with damage to this control system would rise up during REM sleep and appear to stalk, pounce and fight invisible enemies.
+
+Sometimes the system misfires in humans. People who wake during REM sleep may find themselves briefly unable to move, a frightening experience called sleep paralysis, which may lie behind many old legends of demons sitting on sleepers' chests.
+
+CHAPTER 4: THE BOY WHO STAYED AWAKE
+
+What happens when we go without sleep altogether? In 1963, a seventeen-year-old student in San Diego named Randy Gardner decided to find out, as a school science project. Watched by friends, and later by the sleep scientist William Dement, he stayed awake for two hundred and sixty-four hours: eleven full days.
+
+As the days passed, Gardner became moody and forgetful. His speech slurred. He struggled to focus his eyes and to perform simple sums. At times he imagined that he was a famous American football player. When the experiment ended, he slept for about fourteen hours and appeared to recover fully.
+
+[MUSIC SWELLS]
+
+His case is famous partly because he was lucky. Today, scientists know that serious sleep loss is genuinely dangerous. Tired people suffer microsleeps, moments when the brain falls asleep for a few seconds without warning, even while their eyes are open. Drowsy driving causes thousands of deaths on the roads every year. And in rats, total sleep deprivation can be fatal within weeks. Sleep is not a luxury. It is a biological necessity, as basic as food and water.
+
+CHAPTER 5: THE NIGHT SHIFT OF THE BRAIN
+
+Why do we need it so badly? One answer concerns memory. In the 1990s, scientists recorded the brain cells of rats as they learned to run through a maze. Later, while the rats slept, the same cells fired again in the same order, as if the animals were replaying the maze in their sleep.
+
+Sleep seems to be when the brain sorts the day's experiences, strengthening important memories, moving them into long-term storage and discarding the trivial. Students who sleep after learning remember more than those who stay up all night.
+
+In 2013, a team led by the Danish scientist Maiken Nedergaard made another remarkable discovery. During deep sleep, the spaces between brain cells widen, allowing fluid to flow through the brain more freely and wash away waste products that build up during the day. Among these is a sticky protein linked to Alzheimer's disease. The sleeping brain, it seems, takes out its own rubbish.
+
+CHAPTER 6: THE THEATRE OF DREAMS
+
+And then there are dreams: strange, emotional, sometimes absurd stories that the brain tells itself each night. People have searched them for meaning for thousands of years. Ancient Egyptians wrote dream dictionaries. Sigmund Freud believed dreams revealed hidden desires.
+
+Modern science offers more cautious explanations. Dreams may help us process emotions, softening the sting of painful memories. They may let the brain rehearse responses to threats in a safe, simulated world. They may help us find creative connections between unrelated ideas. The chemist Dmitri Mendeleev said that the final arrangement of his periodic table of the elements came to him in a dream.
+
+Or dreams may be partly a side effect, the brain weaving a story from the random sparks of activity that occur as it works through the night. The truth is that, despite all our research, nobody yet knows for certain why we dream.
+
+CONCLUSION
+
+Sleep was once seen as wasted time, a nightly pause in a busy life. Now we know it is one of the most active and important things we do. It repairs the body, sorts our memories, steadies our emotions and cleans the brain.
+
+Yet in modern life, it is often the first thing we sacrifice: for work, for study, for one more episode of a television series. Most adults need seven to nine hours a night, and many get far less.
+
+So tonight, when you close your eyes and drift away, remember that you are not switching off. You are handing your mind over to its night shift, which has been working quietly, every night of your life, while you dream.

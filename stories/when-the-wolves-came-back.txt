@@ -1,27 +1,65 @@
 topic: Nature
-version: 1
+version: 2
 
 When the Wolves Came Back
 How returning a predator reshaped a famous landscape
 
 [NARRATOR: rugged and thoughtful. A distant howl at dusk.]
 
-CHAPTER 1: A LANDSCAPE WITHOUT WOLVES
+CHAPTER 1: THE LAST HOWL
 
-By the 1920s, grey wolves had been deliberately wiped out in Yellowstone National Park in the United States. At the time, they were seen as dangerous pests that threatened livestock and game.
+Yellowstone, in the western United States, became the world's first national park in 1872. It was created to protect its wonders: steaming geysers, boiling mud pools, deep canyons and vast herds of elk and bison roaming across high, open valleys.
 
-Without their main predator, the elk population grew enormously. Large herds grazed heavily on young willow and aspen trees, especially along rivers and streams.
+But not every animal was welcome. Wolves were seen as vicious killers, a threat to livestock and to the elk that visitors came to admire. For decades, park rangers, hunters and government trappers shot, trapped and poisoned them, often with official encouragement and rewards.
 
-CHAPTER 2: THE RETURN
+By 1926, the job was done. In that year, the last known wolf pack in Yellowstone was killed. Across most of the United States, the grey wolf had been wiped out. The howl that had echoed through these mountains for thousands of years fell silent, and for the next seventy years, the park carried on without its top predator. Few people imagined how much that silence would change.
 
-In 1995 and 1996, after years of debate, biologists released wolves captured in Canada into the park. The aim was to restore a missing piece of the ecosystem.
+CHAPTER 2: THE LANDSCAPE THAT CHANGED
 
-The wolves thrived. Their numbers grew, and the elk population fell. Elk also appeared to change their behaviour, spending less time lingering in some exposed areas. In certain places, willows and aspens began to recover, and beavers, which depend on willows, became more common.
+With no wolves to hunt them, the elk population boomed. The animals grew bold and lazy, spending long hours grazing in the river valleys, where the grass was rich and the water close.
 
-CHAPTER 3: A STORY MORE COMPLEX THAN IT SEEMS
+They ate young willow, aspen and cottonwood trees before the saplings could grow tall. Over the decades, the riverbanks became bare and eroded. Beavers, which depend on willows for food and for building their dams, almost disappeared from the northern part of the park. Songbirds that nested in streamside trees declined. Without roots to hold the soil, riverbanks crumbled into the water.
 
-This chain of effects, in which a top predator influences the entire food web, is known as a trophic cascade. Yellowstone became the most famous example in the world, and a popular video claimed that the wolves had even changed the course of rivers.
+Park managers tried to control the elk by shooting or relocating them, but the problem never went away. Some scientists began to argue that something essential was missing from the ecosystem. They suspected it was the wolf.
 
-Many ecologists now urge caution. They point out that other factors, such as drought, hunting outside the park and the growing number of bears and cougars, also played a part, and that recovery has been uneven.
+CHAPTER 3: THE RETURN
 
-The true story, then, is not a simple fairy tale. It is something more interesting: a reminder that ecosystems are intricate webs, where removing or restoring a single species can send ripples in many directions at once.
+The idea of bringing wolves back was bitterly controversial. Ranchers in the surrounding states feared for their cattle and sheep. Hunters worried that wolves would kill the elk they hunted. Many people simply feared the animal of fairy tales. Debate raged for twenty years.
+
+Finally, in January 1995, after long legal battles, a small convoy of trucks drove into Yellowstone carrying fourteen grey wolves captured in Canada. They were placed in large fenced enclosures to settle into their new home. Several weeks later, the gates were opened. At first the wolves hesitated, wary of the open door. Then, one by one, they walked out into the snow.
+
+[MUSIC SWELLS]
+
+More wolves followed the next year. They quickly formed packs, raised pups and began to hunt. For the first time in almost seventy years, wolves howled across the valleys of Yellowstone.
+
+CHAPTER 4: THE RIPPLES SPREAD
+
+What happened next became one of the most famous stories in ecology. Scientists describe it as a trophic cascade: when a change at the top of a food chain ripples down through every level below, like a stone dropped into a pond.
+
+The wolves hunted elk, and the elk population fell. But many researchers believe something just as important happened to the way the elk behaved. With predators around again, elk could no longer graze calmly for hours in open river valleys, where wolves could easily trap them. They became more alert and moved around more. Some ecologists call this "the landscape of fear".
+
+In some areas, willows and aspens began to grow taller again. Beavers returned, building dams that created ponds and wetlands, which in turn provided homes for fish, frogs, otters and birds. Wolves also killed coyotes, which had become unusually numerous, allowing more small mammals to survive, and with them the foxes, hawks and eagles that hunt them.
+
+CHAPTER 5: THE GIFT OF LEFTOVERS
+
+The wolves fed more than themselves. Each time a pack brought down an elk, it left behind a carcass that fed a whole community of other animals. Ravens often arrived within minutes, followed by eagles, magpies and coyotes. Grizzly bears, waking hungry from their winter sleep, chased wolves away from their kills and claimed the meat for themselves.
+
+Scientists noticed that wolf kills spread food more evenly through the year, especially in late winter, when it was scarcest. As winters grew milder with climate change, and fewer elk died naturally from cold and hunger, these leftovers became even more important for the scavengers of Yellowstone.
+
+The wolves also became celebrities. Visitors gathered at dawn with telescopes to watch the packs, and some individual wolves became famous. One female, known to researchers as O-Six, was admired around the world for her skill as a hunter. When she was legally shot by a hunter just outside the park boundary in 2012, her death made headlines.
+
+CHAPTER 6: A MORE COMPLICATED STORY
+
+In 2014, a short video called How Wolves Change Rivers spread across the internet, watched by tens of millions of people. It told the Yellowstone story as a simple, beautiful fairy tale: the wolves returned, and the whole landscape healed.
+
+The truth, many scientists now argue, is more complicated. Elk numbers also fell because of human hunting, drought, harsh winters and growing numbers of bears and cougars. In many places, willows have not recovered at all, because without beavers to raise the water table, the streams had cut deeper and the land had dried out. Some studies suggest that the "landscape of fear" was weaker than first believed.
+
+Most ecologists agree that wolves have played an important role. But they are one part of a complex system, not a magic wand. Nature, it turns out, rarely follows a simple script.
+
+CONCLUSION
+
+Today, around a hundred wolves live inside Yellowstone, and thousands more roam the wider northern Rocky Mountains. They still provoke strong feelings. To some, they are a symbol of wilderness restored. To others, they remain a threat to livelihoods. In 2020, the people of Colorado voted to bring wolves back to their state, and the first ones were released there at the end of 2023.
+
+The story of Yellowstone's wolves teaches a powerful lesson. Every species is woven into a web of connections, and removing one can change a landscape in ways nobody expects.
+
+Seventy years of silence showed what was lost. The howl that returned in 1995 reminds us that sometimes, the best way to heal a wild place is to give it back what it was missing.
